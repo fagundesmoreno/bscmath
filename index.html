@@ -15,7 +15,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #mfil button{border:1px solid var(--bd);background:var(--bg2);padding:4px 12px;border-radius:999px}#mfil button.at{background:var(--a);border-color:var(--a);color:#fff}
 #corpo{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;padding:0 16px 30px}
 @media(max-width:860px){#corpo{grid-template-columns:1fr}#lista{order:2}}
-.sum{font-size:13px;color:var(--mut);padding:8px 0 10px}.lk{background:none;border:0;color:var(--a);padding:0;text-decoration:underline;font-size:13px}
+.sum{font-size:13px;color:var(--mut);padding:8px 0 10px}.sum summary{cursor:pointer;font-weight:600;color:var(--fg,inherit);margin-bottom:4px}.sum details[open] summary{margin-bottom:4px}.sum details{margin-bottom:4px}.lk{background:none;border:0;color:var(--a);padding:0;text-decoration:underline;font-size:13px}
 .un{border-top:1px solid var(--bd);padding:8px 0}.ut{font-weight:600;font-size:13.5px;margin-bottom:4px}.ut span{display:block;font-weight:400;color:var(--mut);font-size:12px}
 .ce{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 8px;border-radius:7px;font-size:14px}.ce:hover{background:var(--bg2)}.ce.at{background:var(--a);color:#fff}
 #tit{font-size:18px;margin:4px 0 4px}#nomes{font-size:13px;color:var(--mut);margin:0 0 8px;min-height:1.2em}#cv{width:100%;display:block;border:1px solid var(--bd);border-radius:12px;touch-action:none}
@@ -122,7 +122,7 @@ function pintar(){
   if(modo==='mapa'){mapaInit();return}
   const cs=C.filter(c=>c.sem===cur.sem),c=cs[cur.ci];while(!c.un[cur.ui].cenas.length)cur.ui++;const un=c.un[cur.ui];cena=un.cenas[cur.si];
   $('#cursos').innerHTML=cs.map((x,i)=>`<button class="${i===cur.ci?'at':''}" onclick="cur.ci=${i};cur.ui=0;cur.si=0;pintar()">${esc(x.nome)}<small>${x.cod}</small></button>`).join('')+(SEMNOTA[cur.sem]?`<small class="sa" style="flex-basis:100%">${SEMNOTA[cur.sem]}</small>`:'');
-  $('#lista').innerHTML=`<div class="sum"><b>Súmula no plano de ensino</b><br>${esc(c.sumula)}<br><button class="lk" onclick="verPlano('${c.cod}')">ver as páginas do plano de ensino</button> <a class="lk" href="planos/${c.cod}.pdf" target="_blank">PDF</a></div>`+
+  $('#lista').innerHTML=`<div class="sum"><details><summary>Súmula no plano de ensino</summary>${esc(c.sumula)}</details><button class="lk" onclick="verPlano('${c.cod}')">ver as páginas do plano de ensino</button> <a class="lk" href="planos/${c.cod}.pdf" target="_blank">PDF</a></div>`+
     c.un.map((u,ui)=>`<div class="un"><div class="ut"><span>Semana ${u.sem}</span>${esc(u.tit)}</div>`+
     (u.cenas.length?u.cenas.map((s,si)=>`<button class="ce ${ui===cur.ui&&si===cur.si?'at':''}" onclick="cur.ui=${ui};cur.si=${si};pintar()">${esc(s.t)}</button>`).join(''):`<small class="sa">${esc(u.cont)}</small>`)+`</div>`).join('');
   $('#tit').textContent=cena.t;$('#nomes').innerHTML=cena.n&&cena.n.length?'<b>Nesta animação:</b> '+cena.n.map(esc).join(' · '):'';$('#noplano').innerHTML=`<b>No plano de ensino (semana ${un.sem}, “${esc(un.tit)}”):</b> ${esc(un.cont)}`;
@@ -499,6 +499,334 @@ un:[
    rot(40,34,'corte por z = 0: circunferência     corte por y = 0: elipse',K.fg,'left',15,1)}
   fim3();{const h=(ST.h||[2])[0];if(S==0)equa(TX`\text{paraboloide: } z=x^2+y^2\q \text{corte pelo plano } z=h:\ \ x^2+y^2=h`,TX`h=${fmt(h)}:\q x^2+y^2=${fmt(h)},\ \text{ circunferência de raio } \sqrt{${fmt(h)}}=${fmt(Math.sqrt(h))}`);else if(S==1)equa(TX`\text{paraboloide: } z=x^2+y^2\q \text{corte pelo plano } y=0:\ \ z=x^2`);else equa(TX`\text{elipsoide: } \frac{x^2}{4}+\frac{y^2}{4}+z^2=1`,TX`\text{corte por } z=0:\ \ x^2+y^2=4\q \text{corte por } y=0:\ \ \frac{x^2}{4}+z^2=1`)}}}]}
 ]});
+
+// Vetores e Geometria Analítica: cenas feitas a partir das Listas de exercícios 1 a 6 de MAT01191 (2026/2).
+// Lista 1: operações e dependência linear; Lista 2: produtos escalar e vetorial; Lista 3: retas;
+// Lista 4: planos; Lista 5: distâncias; Lista 6: cônicas e quádricas. Os números das cenas são os das listas.
+{const cV=C.find(c=>c.id==='vga'),UV=cV.un[0],UP=cV.un[1],UR=cV.un[2],UC=cV.un[3],UQ=cV.un[5];
+const ad=(a,b)=>a.map((x,i)=>x+b[i]),sb=(a,b)=>a.map((x,i)=>x-b[i]),mu=(k,a)=>a.map(x=>k*x),dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+ cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nr=a=>Math.hypot(...a),un=a=>mu(1/(nr(a)||1),a),O=[0,0,0];
+// número como fração quando o denominador é pequeno
+const fr=x=>{for(let d=1;d<=60;d++){const n=Math.round(x*d);if(Math.abs(x*d-n)<1e-7)return[n,d]}return null};
+const fq=(x,dd=2)=>{const r=fr(x);return r?(r[1]===1?fmt(r[0],0):(r[0]<0?'−':'')+Math.abs(r[0])+'/'+r[1]):fmt(x,dd)};
+const ft=(x,dd=2)=>{const r=fr(x);return r?(r[1]===1?fmt(r[0],0):(r[0]<0?'-':'')+'\\frac{'+Math.abs(r[0])+'}{'+r[1]+'}'):fmt(x,dd)};
+const fpt=x=>x<0?'('+ft(x)+')':ft(x);
+const v3=a=>'('+a.map(x=>fq(x)).join('; ')+')',v3t=a=>'('+a.map(x=>ft(x)).join(';\\ ')+')';
+// raiz de um inteiro: k√m
+const rzp=n=>{n=Math.round(n);let k=1,m=n;for(let d=2;d*d<=m;d++)while(m%(d*d)===0){m/=d*d;k*=d}return[k,m]};
+const rz=n2=>{if(Math.abs(n2-Math.round(n2))>1e-7)return fmt(Math.sqrt(n2));const[k,m]=rzp(n2);return m===1?String(k):(k===1?'':k)+'√'+m};
+const rzt=n2=>{if(Math.abs(n2-Math.round(n2))>1e-7)return fmt(Math.sqrt(n2));const[k,m]=rzp(n2);return m===1?String(k):(k===1?'':k)+'\\sqrt{'+m+'}'};
+// 3D: escala pela maior coordenada; reta cortada na caixa; pedaço de plano; ângulo reto
+const c3=(M,o={})=>{M=Math.max(M,1);cena3({esc:(o.k||150)*1.25/M,cx:o.cx??430,cy:o.cy??270});eixos3(M*1.15,['x','y','z'],1);return M};
+const mx3=(...ps)=>Math.max(...ps.flat(3).map(Math.abs));
+const lin3=(P,u,B,c,w=2.5,dash)=>{let t0=-1e9,t1=1e9;for(let i=0;i<3;i++){if(Math.abs(u[i])<1e-12){if(Math.abs(P[i])>B)return;continue}const a=(-B-P[i])/u[i],b=(B-P[i])/u[i];t0=Math.max(t0,Math.min(a,b));t1=Math.min(t1,Math.max(a,b))}if(t0<t1)seg3(ad(P,mu(t0,u)),ad(P,mu(t1,u)),c,w,dash)};
+const base=n=>{const a=Math.abs(n[0])<.8*nr(n)?[1,0,0]:[0,1,0],e1=un(cr(n,a)),e2=un(cr(n,e1));return[e1,e2]};
+const pl3=(n,d,ctr,R,c,al=.22)=>{const k=(dt(n,ctr)+d)/dt(n,n),C0=sb(ctr,mu(k,n)),[e1,e2]=base(n),Q=(a,b)=>ad(C0,ad(mu(a,e1),mu(b,e2)));
+ sup3(Q,-R,R,-R,R,4,4,c,al,null);[[-R,-R,R,-R],[R,-R,R,R],[R,R,-R,R],[-R,R,-R,-R]].forEach(q=>seg3(Q(q[0],q[1]),Q(q[2],q[3]),c,1.2));return C0};
+const ra3=(P,a,b,s,c=K.fg)=>{const A=ad(P,mu(s,un(a))),B=ad(P,mu(s,un(b)));seg3(A,ad(A,mu(s,un(b))),c,1.5);seg3(B,ad(B,mu(s,un(a))),c,1.5)};
+const arc3=(P,a,b,r,c,lab)=>{const A=un(a),Bv=un(b),th=Math.acos(clamp(dt(A,Bv),-1,1)),E=un(sb(Bv,mu(dt(A,Bv),A)));if(th<1e-6)return;par3(t=>ad(P,mu(r,ad(mu(Math.cos(t),A),mu(Math.sin(t),E)))),0,th,c,2.5,24);if(lab)txt3(ad(P,mu(r*1.25,ad(mu(Math.cos(th/2),A),mu(Math.sin(th/2),E)))),lab,c,'center',0,0,14)};
+const L=(i,s,c=K.fg,b=1)=>rot(20,26+22*i,s,c,'left',14,b);
+const sel=(id,nm,y=472,x1=260)=>{tela();const k=Math.round(barra(id,40,x1,y,0,nm.length-1,0,K.e,1));rot(x1+14,y,nm[k],K.e,'left',14,1);return k};
+const bar=(id,mn,mx_,ini,st,lab,y=472,c=K.b)=>{tela();const v=barra(id,40,300,y,mn,mx_,ini,c,st);rot(314,y,lab(v),c,'left',14,1);return v};
+// caminho de setas: termos [coeficiente, vetor, cor]
+const cam3=(T)=>{let p=O;for(const[k,v,c]of T){const q=ad(p,mu(k,v));seta3(p,q,c,'',2);p=q}return p};
+
+// ================= Unidade Vetores (Lista 1) =================
+const u1=[1,1,-1],v1=[2,0,-1],w1=[3,-1,0];
+const IT1=[['(a) 3u',[[3,u1,K.a]],'3\\vec u',27],['(b) −5v',[[-5,v1,K.b]],'-5\\vec v',125],['(c) 2u − w',[[2,u1,K.a],[-1,w1,K.c]],'2\\vec u-\\vec w',14],['(d) u + 5u − 3w',[[1,u1,K.a],[5,u1,K.a],[-3,w1,K.c]],'\\vec u+5\\vec u-3\\vec w',126]];
+const W5=[['3u',mu(3,u1),'3\\vec u'],['−5v',mu(-5,v1),'-5\\vec v'],['2u − w',sb(mu(2,u1),w1),'2\\vec u-\\vec w'],['u + 5u − 3w',sb(mu(6,u1),mu(3,w1)),'6\\vec u-3\\vec w']];
+const CL8=[['(a) (1, 1, 1)',[1,1,1],[3,-4,2]],['(b) (2, 0, 0)',[2,0,0],[1,-1,1]],['(c) (−4, 7, −1)',[-4,7,-1],[15/2,-13/2,1/2]],['(d) (3, −2, 2)',[3,-2,2],[1/2,-5/2,5/2]]];
+const det3=(a,b,c)=>dt(cr(a,b),c);
+const mtx=(a,b,c)=>'\\begin{pmatrix}'+[0,1,2].map(i=>[a,b,c].map(v=>ft(v[i])).join('&')).join('\\\\')+'\\end{pmatrix}';
+const ppd=(a,b,c,col,al=.14)=>{const f=q=>face3(q,col,al,col,1),ab=ad(a,b);f([O,a,ab,b]);f([c,ad(a,c),ad(ab,c),ad(b,c)]);f([O,a,ad(a,c),c]);f([b,ab,ad(ab,c),ad(b,c)]);f([O,b,ad(b,c),c]);f([a,ab,ad(ab,c),ad(a,c)])};
+
+UV.cenas.push(
+{id:'l1ops',n:['norma','3u','vetor unitário'],t:'Lista 1: múltiplos, somas, norma e vetor unitário no espaço',p:[
+ 'Lista 1, questão 2. Os vetores da lista: u = (1, 1, −1), v = (2, 0, −1) e w = (3, −1, 0), desenhados a partir da origem. A norma de um vetor é o comprimento da seta: |u| = √(1² + 1² + (−1)²) = √3, |v| = √5 e |w| = √10. Arraste o fundo para girar a figura.',
+ 'Questão 1. Arraste a barra para escolher o item. Cada parcela é desenhada a partir da ponta da anterior; a seta verde, da origem até o fim do caminho, é o resultado: (a) 3u = (3, 3, −3); (b) −5v = (−10, 0, 5); (c) 2u − w = (−1, 3, −2); (d) u + 5u − 3w = (−3, 9, −6). A norma do resultado (questão 2) aparece em cima.',
+ 'Questão 3. O vetor unitário de mesma direção e sentido de u é u ÷ |u|, de norma 1: u ÷ √3 = (1/√3, 1/√3, −1/√3), v ÷ √5 = (2/√5, 0, −1/√5) e w ÷ √10 = (3/√10, −1/√10, 0). As três setas grossas ficam sobre as setas de u, v e w e terminam na esfera de raio 1 (os três círculos cinza).'],
+ d(){if(S===0){c3(3.4);seta3(O,u1,K.a,'u');seta3(O,v1,K.b,'v');seta3(O,w1,K.c,'w');
+   L(0,'u = (1; 1; −1)   norma |u| = √3 ≈ '+fmt(Math.sqrt(3)),K.a);L(1,'v = (2; 0; −1)   norma |v| = √5 ≈ '+fmt(Math.sqrt(5)),K.b);L(2,'w = (3; −1; 0)   norma |w| = √10 ≈ '+fmt(Math.sqrt(10)),K.c);fim3();
+   equa(TX`|\vec u|=\sqrt{1^2+1^2+(-1)^2}=\sqrt3\q |\vec v|=\sqrt{2^2+0^2+(-1)^2}=\sqrt5\q |\vec w|=\sqrt{3^2+(-1)^2+0^2}=\sqrt{10}`);return}
+  if(S===1){const k=sel('it1',IT1.map(x=>x[0])),it=IT1[k];let pts=[O],p=O;for(const[c,v]of it[1]){p=ad(p,mu(c,v));pts.push(p)}c3(mx3(pts));
+   seta3(O,u1,K.a,'u',1.2);seta3(O,v1,K.b,'v',1.2);seta3(O,w1,K.c,'w',1.2);const R=cam3(it[1]);seta3(O,mu(ap(1),R),K.d,it[0].slice(4),3.5);
+   L(0,it[0].slice(4)+' = '+v3(R),K.d);L(1,'norma |'+it[0].slice(4)+'| = '+rz(dt(R,R))+' ≈ '+fmt(nr(R)),K.d);fim3();
+   equa(TX`\vec u=(1;\ 1;\ -1)\q \vec v=(2;\ 0;\ -1)\q \vec w=(3;\ -1;\ 0)`,TX`${it[2]}=${v3t(R)}\q |${it[2]}|=\sqrt{${R.map(x=>fpt(x)+'^2').join('+')}}=\sqrt{${it[3]}}=${rzt(it[3])}`);return}
+  c3(2);[0,1.5708,0].forEach((a,i)=>par3(t=>i===0?[Math.cos(t),Math.sin(t),0]:i===1?[Math.cos(t),0,Math.sin(t)]:[0,Math.cos(t),Math.sin(t)],0,6.2832,K.grid,1.2,48));
+  [[u1,K.a,'u'],[v1,K.b,'v'],[w1,K.c,'w']].forEach(([a,c,l])=>{seta3(O,a,c,l,1.2);seta3(O,mu(ap(2),un(a)),c,'',4)});txt3(un(u1),'vetor unitário de u',K.a,'left',10,-14);
+  L(0,'u ÷ |u| = ('+un(u1).map(x=>fmt(x,3)).join('; ')+')',K.a);L(1,'v ÷ |v| = ('+un(v1).map(x=>fmt(x,3)).join('; ')+')',K.b);L(2,'w ÷ |w| = ('+un(w1).map(x=>fmt(x,3)).join('; ')+')',K.c);fim3();
+  equa(TX`\frac{\vec u}{|\vec u|}=\left(\tfrac{1}{\sqrt3};\ \tfrac{1}{\sqrt3};\ -\tfrac{1}{\sqrt3}\right)\q \frac{\vec v}{|\vec v|}=\left(\tfrac{2}{\sqrt5};\ 0;\ -\tfrac{1}{\sqrt5}\right)\q \frac{\vec w}{|\vec w|}=\left(\tfrac{3}{\sqrt{10}};\ -\tfrac{1}{\sqrt{10}};\ 0\right)`)}},
+
+{id:'l1li',n:['linearmente independentes','combinação linear','ortogonal'],t:'Lista 1: dependência linear e combinação linear de u, v e w',p:[
+ 'Lista 1, questão 4. u, v e w são linearmente independentes quando nenhum deles é combinação linear dos outros dois, isto é, quando os três não estão num mesmo plano. Teste: o determinante da matriz com u, v e w nas colunas é diferente de 0. Aqui o determinante é −2: o paralelepípedo de lados u, v e w tem volume |−2| = 2.',
+ 'Questão 5. Arraste a barra para trocar w por um dos vetores da questão 1. Com 3u ou −5v no lugar de w, o terceiro vetor fica no plano de u e v (plano cinza), o determinante é 0 e os três são linearmente dependentes. Com 2u − w (determinante 2) ou u + 5u − 3w (determinante 6), continuam linearmente independentes.',
+ 'Questão 8. Como u, v e w são linearmente independentes, todo vetor do espaço é combinação linear deles de um único jeito. Arraste a barra para escolher o vetor: o caminho anda α vezes u (azul), depois β vezes v (laranja), depois γ vezes w (verde) e termina no vetor escolhido. (a) (1, 1, 1) = 3u − 4v + 2w; (b) (2, 0, 0) = u − v + w; (c) (−4, 7, −1) = 15/2 u − 13/2 v + 1/2 w; (d) (3, −2, 2) = 1/2 u − 5/2 v + 5/2 w.',
+ 'Questões 9 e 10. Dois vetores são ortogonais quando o produto escalar deles é 0. u · v = 3, v · w = 6 e w · u = 2: nenhuma dupla é ortogonal. Um vetor ortogonal a u é (1, −1, 0), porque 1 · 1 + 1 · (−1) + (−1) · 0 = 0 (marca de ângulo reto). Questão 6: (1, 0, 0) não é múltiplo de u + 5u − 3w = (−3, 9, −6), então os dois são linearmente independentes. Questão 7: quatro vetores do espaço são sempre linearmente dependentes, então nenhum vetor é linearmente independente com u, v e w juntos.'],
+ d(){if(S<2){let w=w1,nm='w',wt='\\vec w';if(S===1){const k=sel('w5',W5.map(x=>'w trocado por '+x[0]));[nm,w,wt]=W5[k]}const D=det3(u1,v1,w);c3(mx3([w,ad(ad(u1,v1),w)]),{k:130});
+   if(Math.abs(D)<1e-9)pl3(cr(u1,v1),0,O,mx3([w,u1,v1])*1.1,K.mut,.18);else ppd(u1,v1,w,K.e);seta3(O,u1,K.a,'u');seta3(O,v1,K.b,'v');seta3(O,w,K.c,nm);
+   L(0,'determinante = '+fq(D),K.fg);L(1,Math.abs(D)<1e-9?'linearmente dependentes: o terceiro vetor está no plano de u e v':'linearmente independentes (volume '+fq(Math.abs(D))+')',Math.abs(D)<1e-9?K.d:K.c);fim3();
+   equa(TX`\det\big(\vec u\ \ \vec v\ \ ${wt}\big)=\det${mtx(u1,v1,w)}=${ft(D)}`+(Math.abs(D)<1e-9?TX`\q\Rightarrow\ \text{linearmente dependentes}`:TX`\neq0\q\Rightarrow\ \text{linearmente independentes}`));return}
+  if(S===2){const k=sel('cl8',CL8.map(x=>x[0])),[nm,T,c]=CL8[k];const p1=mu(c[0],u1),p2=ad(p1,mu(c[1],v1));c3(mx3([p1,p2,T]),{k:140});
+   seta3(O,u1,K.a,'u',1.2);seta3(O,v1,K.b,'v',1.2);seta3(O,w1,K.c,'w',1.2);const q=ap(2);cam3([[c[0]*Math.min(1,q*3),u1,K.a]]);if(q>1/3)cam3([[c[0],u1,K.a],[c[1]*Math.min(1,q*3-1),v1,K.b]]);if(q>2/3)cam3([[c[0],u1,K.a],[c[1],v1,K.b],[c[2]*(q*3-2),w1,K.c]]);
+   pt3(T,K.d,nm.slice(4));L(0,'combinação linear: '+nm.slice(4)+' = '+fq(c[0])+' u '+(c[1]<0?'− ':'+ ')+fq(Math.abs(c[1]))+' v '+(c[2]<0?'− ':'+ ')+fq(Math.abs(c[2]))+' w',K.d);fim3();
+   equa(TX`\alpha\,\vec u+\beta\,\vec v+\gamma\,\vec w=(\alpha+2\beta+3\gamma;\ \alpha-\gamma;\ -\alpha-\beta)`,TX`${v3t(T)}=${ft(c[0])}\,\vec u${c[1]<0?'':'+'}${ft(c[1])}\,\vec v${c[2]<0?'':'+'}${ft(c[2])}\,\vec w`);return}
+  const z=[1,-1,0];c3(3.4);seta3(O,u1,K.a,'u');seta3(O,v1,K.b,'v');seta3(O,w1,K.c,'w');seta3(O,mu(ap(3),z),K.d,'(1; −1; 0)');ra3(O,u1,z,.35,K.d);
+  L(0,'u · v = 3     v · w = 6     w · u = 2: nenhuma dupla é ortogonal',K.fg);L(1,'u · (1; −1; 0) = 0: (1; −1; 0) é ortogonal a u',K.d);fim3();
+  equa(TX`\vec u\cdot\vec v=1\cdot2+1\cdot0+(-1)(-1)=3\q \vec v\cdot\vec w=6\q \vec w\cdot\vec u=2`,TX`\vec u\cdot(1;\ -1;\ 0)=1-1+0=0`)}}
+);
+
+// ================= Unidade Produtos (Lista 2) =================
+const A1=[['(a)',[1,0,1],[-2,10,2],'\\frac{\\pi}{2}'],['(b)',[3,3,0],[2,1,-2],'\\frac{\\pi}{4}']];
+const VE=[['(a)',[6,-2,-4],[-1,-2,1]],['(b)',[7,0,-5],[1,2,-1]],['(c)',[1,-3,1],[1,1,4]],['(d)',[2,1,2],[4,2,4]]];
+UP.cenas.push(
+{id:'l2ang',n:['θ','u · v'],t:'Lista 2: ângulo entre vetores e vetores ortogonais',p:[
+ 'Lista 2, questão 1. O ângulo θ entre u e v, entre 0 e π radianos, sai de cos θ = (u · v) ÷ (|u| · |v|). Arraste a barra para trocar o item. (a) u = (1, 0, 1), v = (−2, 10, 2): u · v = −2 + 0 + 2 = 0, cos θ = 0 e θ = π/2. (b) u = (3, 3, 0), v = (2, 1, −2): u · v = 9, |u| = 3√2, |v| = 3, cos θ = 9 ÷ (9√2) = √2/2 e θ = π/4.',
+ 'Questão 3. u = (x, 0, 3) e v = (1, x, 3) são ortogonais quando u · v = 0: x · 1 + 0 · x + 3 · 3 = x + 9 = 0, ou seja, x = −9. Arraste x: θ passa por π/2 exatamente em x = −9.',
+ 'Questão 7. (a) Verdadeiro: u · u = |u|², e |u|² = 0 só quando u é o vetor nulo. (b) Falso: u = (1, 0, 0) e v = (0, 1, 0) não são nulos e u · v = 0 (ângulo reto na origem).'],
+ d(){let u,v,lab='';if(S===0){const k=sel('a1',A1.map(x=>'item '+x[0]));[lab,u,v]=A1[k]}else if(S===1){const x=bar('x3',-14,4,-4,.5,x=>'x = '+fmt(x,1));u=[x,0,3];v=[1,x,3]}else{u=[1,0,0];v=[0,1,0]}
+  const M=c3(mx3([u,v]),{k:140}),p=dt(u,v),th=Math.acos(clamp(p/(nr(u)*nr(v)||1),-1,1));seta3(O,u,K.a,'u');seta3(O,v,K.b,'v');
+  if(Math.abs(p)<1e-9)ra3(O,u,v,M*.15,K.d);else arc3(O,u,v,M*.25,K.d,'θ');
+  L(0,'u = '+v3(u)+'     v = '+v3(v),K.fg);L(1,'u · v = '+fq(p)+'     θ = '+fmt(th,4)+' rad = '+fmt(th*180/Math.PI,1)+'°',K.d);if(S===2)L(2,'u ≠ 0, v ≠ 0 e u · v = 0',K.d);fim3();
+  if(S===0)equa(TX`\cos\theta=\frac{\vec u\cdot\vec v}{|\vec u|\,|\vec v|}`,TX`\vec u\cdot\vec v=${u.map((x,i)=>fpt(x)+'\\cdot'+fpt(v[i])).join('+')}=${ft(p)}\q \cos\theta=${fmt(Math.cos(th),4)}\q \theta=${A1[Math.round(BV.a1||0)][3]}`);
+  else if(S===1)equa(TX`\vec u\cdot\vec v=x\cdot1+0\cdot x+3\cdot3=x+9`,TX`x=${fmt(u[0],1)}:\q \vec u\cdot\vec v=${fmt(p,1)}`+(Math.abs(p)<1e-9?TX`\q\Rightarrow\ \vec u\perp\vec v`:''));
+  else equa(TX`\vec u\cdot\vec u=|\vec u|^2\q \vec u\cdot\vec u=0\iff\vec u=\vec 0`,TX`(1;\ 0;\ 0)\cdot(0;\ 1;\ 0)=0`)}},
+
+{id:'l2proj',n:['projeção','p','q'],t:'Lista 2: projeção ortogonal e decomposição de um vetor',p:[
+ 'Lista 2, questão 10. A projeção ortogonal de v sobre u é o vetor proj_u v = ((u · v) ÷ (u · u)) · u: ele está na reta de u, e v − proj_u v é ortogonal a u. Com v = (1, −1, 2) e u = (3, −1, 1): u · v = 6, u · u = 11 e proj_u v = 6/11 · u = (18/11, −6/11, 6/11). O segmento tracejado vai da ponta de v até a ponta da projeção e forma ângulo reto com u.',
+ 'Questão 11. v = (−1, −3, 2) = p + q, com p paralelo a u = (0, 1, 3) e q ortogonal a u. p é a projeção de v sobre u: p = ((v · u) ÷ (u · u)) · u = 3/10 · u = (0, 3/10, 9/10). q = v − p = (−1, −33/10, 11/10), e q · u = −33/10 + 33/10 = 0.',
+ 'Questão 12. Os vetores da questão 10. Arraste λ: o vetor λu muda de comprimento e de sentido, e a projeção de v sobre λu continua igual à projeção de v sobre u, porque ((λu · v) ÷ (λu · λu)) · λu = (λ · λ ÷ λ²) · ((u · v) ÷ (u · u)) · u e λ · λ ÷ λ² = 1. O valor λ = 0 fica fora da barra.'],
+ d(){if(S===1){const v=[-1,-3,2],u=[0,1,3],p=mu(dt(u,v)/dt(u,u),u),q=sb(v,p);c3(3.6);lin3(O,u,4,K.mut,1,[3,5]);seta3(O,u,K.a,'u',1.5);seta3(O,v,K.b,'v');seta3(O,mu(ap(1),p),K.c,'p',4);if(ap(1)>.9){seta3(p,v,K.d,'q',3);ra3(p,u,q,.4,K.fg)}
+   L(0,'p = (v · u ÷ u · u) · u = 3/10 · u = '+v3(p),K.c);L(1,'q = v − p = '+v3(q)+'     q · u = '+fq(dt(q,u)),K.d);fim3();
+   equa(TX`\vec p=\frac{\vec v\cdot\vec u}{\vec u\cdot\vec u}\,\vec u=\frac{3}{10}\,(0;\ 1;\ 3)=${v3t(p)}`,TX`\vec q=\vec v-\vec p=${v3t(q)}\q \vec q\cdot\vec u=0`);return}
+  const v=[1,-1,2],u0=[3,-1,1];let lam=1;if(S===2){lam=bar('lam',-2,2,1.5,.25,x=>'λ = '+fmt(x));if(Math.abs(lam)<1e-9)lam=.25}const u=mu(lam,u0),k=dt(u,v)/dt(u,u),p=mu(k,u);
+  c3(Math.max(3.2,nr(u)),{k:140});lin3(O,u0,6,K.mut,1,[3,5]);seta3(O,u,K.a,S===2?'λu':'u',S===2?3:2);seta3(O,v,K.b,'v');const q=S===0?ap(0):1;seta3(O,mu(q,p),K.c,'proj',4);
+  if(q>.9){seg3(v,p,K.d,1.5,[4,4]);ra3(p,mu(-1,u0),sb(v,p),.3,K.fg)}L(0,(S===2?'λu':'u')+' = '+v3(u)+'     v = (1; −1; 2)',K.fg);L(1,'projeção de v sobre '+(S===2?'λu':'u')+' = '+v3(p),K.c);fim3();
+  equa(TX`\text{proj}_{\vec u}\,\vec v=\frac{\vec u\cdot\vec v}{\vec u\cdot\vec u}\,\vec u`,S===2?TX`\lambda=${fmt(lam)}:\q \frac{${fmt(dt(u,v))}}{${fmt(dt(u,u),4)}}\cdot ${vtx(u)}=${v3t(p)}`:TX`\frac{6}{11}\,(3;\ -1;\ 1)=${v3t(p)}`)}},
+
+{id:'l2vet',n:['u ∧ v','v ∧ u','área'],t:'Lista 2: produto vetorial e área',p:[
+ 'Lista 2, questão 15. Para u = (u₁, u₂, u₃) e v = (v₁, v₂, v₃), u ∧ v = (u₂v₃ − u₃v₂, u₃v₁ − u₁v₃, u₁v₂ − u₂v₁). Arraste a barra para trocar o item. u ∧ v é ortogonal a u e a v, e v ∧ u = −(u ∧ v): a seta de v ∧ u tem o mesmo comprimento e o sentido oposto. No item (d), v = 2u: os dois estão na mesma reta e u ∧ v = (0, 0, 0).',
+ 'Questão 14. |u ∧ v| = |u| · |v| · sen θ é a área do paralelogramo de lados u e v. Com |a| = 1, |b| = 2 e ângulo de 60° entre a e b, u = a + b e v = a − b. Pela distributividade, (a + b) ∧ (a − b) = −(a ∧ b) + b ∧ a = −2 (a ∧ b), então |u ∧ v| = 2 · 1 · 2 · sen 60° = 2√3. O paralelogramo de u e v (verde) tem o dobro da área do paralelogramo de a e b (azul). Questão 13: 2 · 3 · sen 30° = 3.',
+ 'Questões 16 e 17. Arraste a barra. A área do paralelogramo ABCD é |AB ∧ AD| = |(5, −6, −1)| = √62 ≈ 7,87. A área do triângulo ABC é metade da área do paralelogramo de lados AB e AC: |AB ∧ AC| ÷ 2 = |(3, 3, −1)| ÷ 2 = √19/2 ≈ 2,18.'],
+ d(){if(S===0){const k=sel('ve',VE.map(x=>'item '+x[0])),[,u,v]=VE[k],w=cr(u,v);c3(mx3([u,v,w]),{k:140});face3([O,u,ad(u,v),v],K.e,.2,K.e,1);seta3(O,u,K.a,'u');seta3(O,v,K.b,'v');
+   if(nr(w)>1e-9){seta3(O,mu(ap(0),w),K.c,'u ∧ v',3.5);seta3(O,mu(-ap(0),w),K.d,'v ∧ u',3.5);ra3(O,u,w,nr(w)*.08,K.fg)}
+   L(0,'u ∧ v = '+v3(w),K.c);L(1,'v ∧ u = '+v3(mu(-1,w)),K.d);L(2,'área do paralelogramo = |u ∧ v| = '+rz(dt(w,w))+' ≈ '+fmt(nr(w)),K.e);fim3();
+   equa(TX`\vec u\wedge\vec v=(u_2v_3-u_3v_2;\ u_3v_1-u_1v_3;\ u_1v_2-u_2v_1)\q \vec v\wedge\vec u=-\vec u\wedge\vec v`,TX`${v3t(u)}\wedge${v3t(v)}=(${fpt(u[1])}\cdot${fpt(v[2])}-${fpt(u[2])}\cdot${fpt(v[1])};\ ${fpt(u[2])}\cdot${fpt(v[0])}-${fpt(u[0])}\cdot${fpt(v[2])};\ ${fpt(u[0])}\cdot${fpt(v[1])}-${fpt(u[1])}\cdot${fpt(v[0])})=${v3t(w)}`);return}
+  if(S===1){const a=[1,0,0],b=[1,Math.sqrt(3),0],u=ad(a,b),v=sb(a,b);c3(3.6,{k:140});face3([O,u,ad(u,v),v],K.c,.25*ap(1),K.c,1.5);face3([O,a,ad(a,b),b],K.a,.4,K.a,1.5);
+   seta3(O,a,K.a,'a');seta3(O,b,K.a,'b');seta3(O,u,K.c,'u = a + b');seta3(O,v,K.c,'v = a − b');seta3(O,cr(a,b),K.a,'a ∧ b',3);seta3(O,mu(ap(1),cr(u,v)),K.c,'u ∧ v',3);
+   L(0,'área do paralelogramo de a e b = |a ∧ b| = 1 · 2 · sen 60° = √3 ≈ '+fmt(Math.sqrt(3)),K.a);L(1,'área do paralelogramo de u e v = |u ∧ v| = 2√3 ≈ '+fmt(2*Math.sqrt(3)),K.c);fim3();
+   equa(TX`(\vec a+\vec b)\wedge(\vec a-\vec b)=\vec a\wedge\vec a-\vec a\wedge\vec b+\vec b\wedge\vec a-\vec b\wedge\vec b=-2\,(\vec a\wedge\vec b)`,TX`|\vec u\wedge\vec v|=2\,|\vec a|\,|\vec b|\sen 60^\circ=2\cdot1\cdot2\cdot\frac{\sqrt3}{2}=2\sqrt3`);return}
+  const k=sel('ar',['questão 16: paralelogramo ABCD','questão 17: triângulo ABC']),P=k?[[-1,1,0],[0,1,3]]:[[1,1,-1],[2,1,4]],w=cr(P[0],P[1]),A=[0,0,0];c3(mx3([P[0],P[1],ad(P[0],P[1])]),{k:140});
+  if(k===0)face3([A,P[0],ad(P[0],P[1]),P[1]],K.e,.3,K.e,1.5);else face3([A,P[0],P[1]],K.e,.3,K.e,1.5);seta3(A,P[0],K.a,'AB');seta3(A,P[1],K.b,k?'AC':'AD');seta3(A,mu(.4*ap(2),w),K.c,'AB ∧ '+(k?'AC':'AD'),3);pt3(A,K.fg,'A');
+  L(0,'AB ∧ '+(k?'AC':'AD')+' = '+v3(w),K.c);L(1,'área '+(k?'do triângulo = |AB ∧ AC| ÷ 2 = √19/2 ≈ '+fmt(nr(w)/2):'do paralelogramo = |AB ∧ AD| = √62 ≈ '+fmt(nr(w))),K.e);fim3();
+  equa(k?TX`\text{área do triângulo }ABC=\frac{|\overrightarrow{AB}\wedge\overrightarrow{AC}|}{2}=\frac{|(3;\ 3;\ -1)|}{2}=\frac{\sqrt{19}}{2}`:TX`\text{área do paralelogramo }ABCD=|\overrightarrow{AB}\wedge\overrightarrow{AD}|=|(5;\ -6;\ -1)|=\sqrt{62}`)}},
+
+{id:'l2orto',n:['u ∧ v','x'],t:'Lista 2: vetores ortogonais a dois vetores dados',p:[
+ 'Lista 2, questão 5. u ∧ v é ortogonal a u = (2, 3, −1) e a v = (2, −4, 6): u ∧ v = (14, −14, −14), de norma 14√3. Os vetores ortogonais a u e a v são os múltiplos de (1, −1, −1) (reta tracejada). Os de norma 3√3 são (3, −3, −3) e (−3, 3, 3). (b) O ângulo com i = (1, 0, 0) é agudo quando o produto escalar com i é positivo: (3, −3, −3) · i = 3 > 0, então (3, −3, −3).',
+ 'Questão 20. Ortogonais a (1, 1, 0) e a (−1, 0, 1): os múltiplos de (1, 1, 0) ∧ (−1, 0, 1) = (1, −1, 1), de norma √3. Os de norma √3 são (1, −1, 1) e (−1, 1, −1). Com j = (0, 1, 0): (1, −1, 1) · j = −1 (ângulo obtuso) e (−1, 1, −1) · j = 1 (ângulo agudo). Resposta: x = (−1, 1, −1).',
+ 'Questão 6. u é ortogonal a v = (4, −1, 5) e a w = (1, −2, 3), então u = k · (v ∧ w) = k · (7, −7, −7). Arraste k: u · (1, 1, 1) = 7k − 7k − 7k = −7k, que vale −1 quando k = 1/7. Resposta: u = (1, −1, −1).',
+ 'Questão 19. Os x com x ∧ (i + k) = 2(i + j − k) formam uma reta (laranja): x = (t − 2, 2, t), para cada número t. Arraste t: |x|² = (t − 2)² + 4 + t² = 2t² − 4t + 8, que vale 6 só em t = 1. Resposta: x = (−1, 2, 1), na esfera de raio √6.'],
+ d(){if(S<2){const[a,b,N,e,en]=S===0?[[2,3,-1],[2,-4,6],3*Math.sqrt(3),[1,0,0],'i']:[[1,1,0],[-1,0,1],Math.sqrt(3),[0,1,0],'j'],w=cr(a,b),s=mu(N/nr(w),w),M=c3(mx3([a,b,s]),{k:140});
+   lin3(O,w,M*1.15,K.mut,1.2,[4,4]);seta3(O,a,K.a,S?'(1; 1; 0)':'u');seta3(O,b,K.b,S?'(−1; 0; 1)':'v');seta3(O,e,K.fg,en,2);const ok=dt(s,e)>0?s:mu(-1,s),no=mu(-1,ok);
+   seta3(O,mu(ap(S),ok),K.c,S?'x':'(3; −3; −3)',3.5);seta3(O,mu(ap(S),no),K.d,'',2);ra3(O,a,w,M*.1,K.fg);
+   L(0,(S?'(1; 1; 0) ∧ (−1; 0; 1)':'u ∧ v')+' = '+v3(w),K.fg);L(1,'norma '+(S?'√3':'3√3')+': '+v3(ok)+' e '+v3(no),K.fg);L(2,'ângulo agudo com '+en+': '+v3(ok)+' ('+v3(ok)+' · '+en+' = '+fq(dt(ok,e))+' > 0)',K.c);fim3();
+   equa(S?TX`(1;\ 1;\ 0)\wedge(-1;\ 0;\ 1)=(1;\ -1;\ 1)\q \vec x=\pm(1;\ -1;\ 1)\q (-1;\ 1;\ -1)\cdot\vec j=1>0`:TX`\vec u\wedge\vec v=(14;\ -14;\ -14)\q \pm\frac{3\sqrt3}{14\sqrt3}\,(14;\ -14;\ -14)=\pm(3;\ -3;\ -3)\q (3;\ -3;\ -3)\cdot\vec i=3>0`);return}
+  if(S===2){const v=[4,-1,5],w=[1,-2,3],n=cr(v,w),k=bar('k6',-.5,.5,-.25,1/28,x=>'k = '+fq(x)),u=mu(k,n),M=c3(6,{k:140});lin3(O,n,M*1.15,K.mut,1.2,[4,4]);seta3(O,v,K.a,'v');seta3(O,w,K.b,'w');
+   seta3(O,u,K.c,'u = k · (v ∧ w)',3.5);const p=dt(u,[1,1,1]);L(0,'v ∧ w = (7; −7; −7)     u = '+v3(u),K.c);L(1,'u · (1; 1; 1) = '+fq(p)+(Math.abs(p+1)<1e-9?'   = −1: é o u procurado':''),Math.abs(p+1)<1e-9?K.d:K.fg);fim3();
+   equa(TX`\vec u=k\,(\vec v\wedge\vec w)=k\,(7;\ -7;\ -7)\q \vec u\cdot(1;\ 1;\ 1)=-7k`,TX`k=${ft(k)}:\q \vec u=${v3t(u)}\q \vec u\cdot(1;\ 1;\ 1)=${ft(p)}`);return}
+  const t=bar('t19',-2,4,3,.25,x=>'t = '+fmt(x)),x=[t-2,2,t],M=c3(4.2,{k:140});lin3([-2,2,0],[1,0,1],M*1.15,K.b,2.5);[0,1,2].forEach(i=>par3(s=>{const r=Math.sqrt(6);return i===0?[r*Math.cos(s),r*Math.sin(s),0]:i===1?[r*Math.cos(s),0,r*Math.sin(s)]:[0,r*Math.cos(s),r*Math.sin(s)]},0,6.2832,K.grid,1.2,48));
+  seta3(O,[1,0,1],K.a,'i + k',2);seta3(O,x,K.c,'x',3.5);const n2=dt(x,x);L(0,'x = (t − 2; 2; t) = '+v3(x),K.c);L(1,'|x|² = '+fq(n2)+(Math.abs(n2-6)<1e-9?' = 6: |x| = √6':''),Math.abs(n2-6)<1e-9?K.d:K.fg);fim3();
+  equa(TX`\vec x=(t-2;\ 2;\ t)\q \vec x\wedge(\vec i+\vec k)=(2;\ 2;\ -2)\q |\vec x|^2=2t^2-4t+8`,TX`t=${fmt(t)}:\q |\vec x|^2=${fmt(n2,4)}`)}}
+);
+
+// ================= Unidade Retas e planos (Listas 3, 4 e 5) =================
+const PR=[['10a',[1,1,0],[1,2,3],[2,3,3],[3,2,1]],['10b',[1,0,1],[2,1,3],[-1,-1,-2],[4,2,6]],['10c',[2,4,11],[-4,5,0],[0,1,0],[2,-2,1]],['10d',[2,-2,0],[3,4,1],[0,0,3],[4,2,2]],
+ ['11a',[1,-1,1],[-2,1,-1],[3,3,0],[2,-1,1]],['11b',[-3,1,0],[2,4,1],[-3,1,0],[2,4,1]],['11c',[8,1,9],[2,-1,3],[3,-4,4],[1,-2,2]],['11d',[-3,2,1],[1,2,3],[0,2,2],[1,1,-1]]];
+// pontos mais próximos de r: P + λu e s: Q + μv
+const prox=(P,u,Q,v)=>{const w0=sb(P,Q),a=dt(u,u),b=dt(u,v),c=dt(v,v),d=dt(u,w0),e=dt(v,w0),den=a*c-b*b;if(Math.abs(den)<1e-12)return null;const l=(b*e-c*d)/den,m=(a*e-b*d)/den;return[ad(P,mu(l,u)),ad(Q,mu(m,v))]};
+const posr=(P,u,Q,v)=>{const x=cr(u,v);if(nr(x)<1e-9)return nr(cr(sb(Q,P),u))<1e-9?'coincidentes':'paralelas';return Math.abs(dt(sb(Q,P),x))<1e-9?'concorrentes':'reversas'};
+const rp3=(P,u,Q,v,B)=>{lin3(P,u,B,K.a,3);lin3(Q,v,B,K.b,3);pt3(P,K.a,'r');pt3(Q,K.b,'s');const t=posr(P,u,Q,v),f=prox(P,u,Q,v);
+ if(t==='concorrentes')pt3(f[0],K.d,'ponto '+v3(f[0]),6);if(t==='reversas'){seg3(f[0],f[1],K.d,3);pt3(f[0],K.d);pt3(f[1],K.d)}return[t,f]};
+UR.cenas.push(
+{id:'l3reta',n:['B','C','D','X = B + λ · BC'],t:'Lista 3: equações vetorial, paramétrica e simétrica da reta',p:[
+ 'Lista 3, questão 1. A reta BC passa por B = (−5, 2, 3) e tem vetor diretor BC = C − B = (9, −9, −9). Forma vetorial: X = B + λ · BC. Forma paramétrica: x = −5 + 9λ, y = 2 − 9λ, z = 3 − 9λ. Forma simétrica: (x + 5)/9 = (y − 2)/(−9) = (z − 3)/(−9). Arraste λ: λ = 0 dá B e λ = 1 dá C.',
+ 'D = (3, 1, 4) está na reta se existe um único λ com B + λ · BC = D. Pela coordenada x, −5 + 9λ = 3 dá λ = 8/9; pela coordenada y, 2 − 9λ = 1 dá λ = 1/9. Os dois valores são diferentes, então D não pertence à reta. O ponto da reta com λ = 8/9 é (3, −6, −5): tem a mesma coordenada x de D e outras coordenadas y e z.'],
+ d(){const B=[-5,2,3],Cc=[4,-7,-6],v=sb(Cc,B),l=S===0?bar('l31',-.5,1.5,.4,.05,x=>'λ = '+fmt(x)):8/9,X=ad(B,mu(l,v)),M=c3(8,{k:150});lin3(B,v,M*1.1,K.mut,1.5);pt3(B,K.a,'B');pt3(Cc,K.a,'C');seta3(B,ad(B,mu(.3,v)),K.a,'BC',2);
+  pt3(X,K.b,S===0?'X = B + λ · BC':'λ = 8/9: (3; −6; −5)');if(S===1){const D=[3,1,4];pt3(D,K.d,'D = (3; 1; 4)');seg3(D,X,K.d,1.5,[4,4])}
+  L(0,'X = '+v3(X),K.b);if(S===1)L(1,'x: λ = 8/9     y: λ = 1/9     λ diferentes: D fora da reta',K.d);fim3();
+  if(S===0)equa(TX`X=(-5;\ 2;\ 3)+\lambda\,(9;\ -9;\ -9)\q \begin{cases}x=-5+9\lambda\\ y=2-9\lambda\\ z=3-9\lambda\end{cases}\q \frac{x+5}{9}=\frac{y-2}{-9}=\frac{z-3}{-9}`,TX`\lambda=${fmt(l)}:\q X=${vtx(X)}`);
+  else equa(TX`-5+9\lambda=3\Rightarrow\lambda=\frac89\q 2-9\lambda=1\Rightarrow\lambda=\frac19\q \frac89\neq\frac19\ \Rightarrow\ D\notin BC`)}},
+
+{id:'l3pos',n:['r','s'],t:'Lista 3: posição relativa de duas retas',p:[
+ 'Lista 3, questões 10 e 11. Arraste a barra para trocar o par de retas r: X = P + λu (azul) e s: X = Q + μv (laranja). Se u ∧ v = 0, as retas são paralelas, ou coincidentes quando Q está em r. Se u ∧ v ≠ 0 e o produto misto (Q − P) · (u ∧ v) é 0, elas estão num mesmo plano e são concorrentes. Se o produto misto é diferente de 0, são reversas, e o segmento rosa liga os pontos mais próximos das duas. Respostas: 10a concorrentes em (2, 3, 3); 10b coincidentes; 10c concorrentes em (22, −21, 11); 10d reversas; 11a paralelas; 11b coincidentes; 11c concorrentes em (−2, 6, −6); 11d reversas.',
+ 'Questão 13. r: X = (1, 0, 2) + λ(2, 1, 3) e s: X = (0, 1, −1) + λ(1, m, 2m). Os vetores diretores nunca são paralelos: seria preciso m = 1/2 e 2m = 3/2 ao mesmo tempo. O produto misto vale 6 − 9m: as retas são concorrentes só para m = 2/3, no ponto (−9, −5, −13), e reversas para todo outro m. Arraste m.',
+ 'Questão 16. A perpendicular comum a r: X = (2, 0, −1) + λ(1, 1, 1) e s: X = (2, 0, 0) + λ(−1, 1, 0) passa pelos pontos mais próximos das duas retas, (7/3, 1/3, −2/3) em r e (2, 0, 0) em s. O vetor diretor dela, (−1/3, −1/3, 2/3), é paralelo a (1, 1, −2) = −(u ∧ v): a reta é X = (2, 0, 0) + λ(1, 1, −2).'],
+ d(){let P,u,Q,v,nm;if(S===0){const k=sel('pr',PR.map(x=>'questão '+x[0]));[nm,P,u,Q,v]=PR[k]}else if(S===1){const m=bar('m13',-1,2,0,1/6,x=>'m = '+fq(x));P=[1,0,2];u=[2,1,3];Q=[0,1,-1];v=[1,m,2*m]}else{P=[2,0,-1];u=[1,1,1];Q=[2,0,0];v=[-1,1,0]}
+  const f=prox(P,u,Q,v),M=c3(mx3([P,Q,...(f||[])])*1.35,{k:150}),[t]=rp3(P,u,Q,v,M*1.1);if(S===2)lin3(f[1],sb(f[0],f[1]),M*1.1,K.d,1.5,[5,4]);
+  const x=cr(u,v),mi=dt(sb(Q,P),x);L(0,'u ∧ v = '+v3(x)+'     produto misto (Q − P) · (u ∧ v) = '+fq(mi),K.fg);L(1,'retas '+t+(t==='concorrentes'?' em '+v3(f[0]):t==='reversas'?': distância '+fmt(nr(sb(f[0],f[1])),3):''),K.d);if(S===2)L(2,'perpendicular comum: de '+v3(f[0])+' a '+v3(f[1]),K.d);fim3();
+  equa(TX`r:\ X=${v3t(P)}+\lambda\,${v3t(u)}\q s:\ X=${v3t(Q)}+\mu\,${v3t(v)}`,TX`\vec u\wedge\vec v=${v3t(x)}\q (Q-P)\cdot(\vec u\wedge\vec v)=${ft(mi)}\q\Rightarrow\ \text{${t}}`)}},
+
+{id:'l4plano',n:['π','vetor normal'],t:'Lista 4: plano por um ponto e dois vetores; vetor normal e equação geral',p:[
+ 'Lista 4, questão 1a. O plano π contém A = (1, 2, 0) e é paralelo a u = (1, 1, 0) e v = (2, 3, −1). Forma vetorial: X = A + λu + μv. Forma paramétrica: x = 1 + λ + 2μ, y = 2 + λ + 3μ, z = −μ. Arraste λ e μ: o ponto X anda pelo plano.',
+ 'Vetor normal: n = u ∧ v = (−1, 1, 1) é ortogonal a u e a v, então é ortogonal ao plano. Para todo ponto X = (x, y, z) de π, n · (X − A) = 0: −(x − 1) + (y − 2) + z = 0, ou seja, −x + y + z − 1 = 0 (equação geral).',
+ 'Questão 2. Arraste a barra. (a) A = (1, 0, 1), B = (0, 1, −1), paralelo a CD = (−1, −1, −1): n = AB ∧ CD = (−3, 1, 2), equação −3x + y + 2z + 1 = 0. (b) A = (1, 0, 1), B = (2, 1, −1), C = (1, −1, 0): n = AB ∧ AC = (−3, 1, −1), equação −3x + y − z + 4 = 0. (c) P = (1, 0, −1) e a reta (x − 1)/2 = y/3 = 2 − z, que passa por (1, 0, 2) com vetor diretor (2, 3, −1): n = (0, 0, −3) ∧ (2, 3, −1) = (9, −6, 0), equação 3x − 2y − 3 = 0.'],
+ d(){if(S<2){const A=[1,2,0],u=[1,1,0],v=[2,3,-1],n=cr(u,v);let l=.5,m=.5;if(S===0){l=bar('l4',-1.5,1.5,.5,.25,x=>'λ = '+fmt(x),440);m=bar('m4',-1.5,1.5,.5,.25,x=>'μ = '+fmt(x),472)}const X=ad(A,ad(mu(l,u),mu(m,v)));c3(4,{k:150});
+   const Q=(a,b)=>ad(A,ad(mu(a,u),mu(b,v)));sup3(Q,-1.5,1.5,-1.5,1.5,6,6,K.a,.18,null);[[-1.5,-1.5,1.5,-1.5],[1.5,-1.5,1.5,1.5],[1.5,1.5,-1.5,1.5],[-1.5,1.5,-1.5,-1.5]].forEach(q=>seg3(Q(q[0],q[1]),Q(q[2],q[3]),K.a,1.2));txt3(Q(1.5,1.5),'π',K.a,'left',8,-8,16);
+   pt3(A,K.fg,'A');seta3(A,ad(A,u),K.b,'u');seta3(A,ad(A,v),K.b,'v');if(S===0){pt3(X,K.c,'X');seg3(A,ad(A,mu(l,u)),K.c,1.5,[4,4]);seg3(ad(A,mu(l,u)),X,K.c,1.5,[4,4])}
+   if(S===1){seta3(A,ad(A,mu(1.6*ap(1),n)),K.d,'vetor normal n',3.5);ra3(A,u,n,.35,K.d)}L(0,S===0?'X = A + λu + μv = '+v3(X):'n = u ∧ v = (−1; 1; 1)',S?K.d:K.c);if(S===1)L(1,'equação geral de π: −x + y + z − 1 = 0',K.d);fim3();
+   equa(S===0?TX`X=(1;\ 2;\ 0)+\lambda\,(1;\ 1;\ 0)+\mu\,(2;\ 3;\ -1)\q \begin{cases}x=1+\lambda+2\mu\\ y=2+\lambda+3\mu\\ z=-\mu\end{cases}`:TX`\vec n=\vec u\wedge\vec v=(-1;\ 1;\ 1)\q \vec n\cdot(X-A)=0`,S===0?TX`\lambda=${fmt(l)},\ \mu=${fmt(m)}:\q X=${vtx(X)}`:TX`-(x-1)+(y-2)+z=0\q\Rightarrow\q -x+y+z-1=0`);return}
+  const k=sel('p2',['questão 2a','questão 2b','questão 2c']),D=[{A:[1,0,1],u:[-1,1,-2],v:[-1,-1,-1],n:[-3,1,2],d:1,lu:'AB',lv:'CD',e:'-3x+y+2z+1=0',pts:[['A',[1,0,1]],['B',[0,1,-1]]]},
+   {A:[1,0,1],u:[1,1,-2],v:[0,-1,-1],n:[-3,1,-1],d:4,lu:'AB',lv:'AC',e:'-3x+y-z+4=0',pts:[['A',[1,0,1]],['B',[2,1,-1]],['C',[1,-1,0]]]},{A:[1,0,2],u:[0,0,-3],v:[2,3,-1],n:[9,-6,0],d:-9,lu:'',lv:'vetor diretor',e:'9x-6y-9=0\\ \\Leftrightarrow\\ 3x-2y-3=0',pts:[['P',[1,0,-1]],['(1; 0; 2)',[1,0,2]]]}][k];
+  c3(3.4,{k:150});const C0=pl3(D.n,D.d,D.A,2.4,K.a);txt3(C0,'π',K.a,'left',60,-40,16);D.pts.forEach(([l,p])=>pt3(p,K.fg,l));if(k===2)lin3(D.A,D.v,3.6,K.b,2);seta3(D.A,ad(D.A,D.u),K.b,D.lu);seta3(D.A,ad(D.A,D.v),K.b,D.lv);
+  seta3(D.A,ad(D.A,mu(1.4/nr(D.n),D.n)),K.d,'vetor normal',3.5);L(0,'n = '+v3(D.n),K.d);fim3();equa(TX`\vec n=${v3t(D.n)}\q \vec n\cdot(X-${vtx(D.A)})=0`,TX`${D.e}`)}},
+
+{id:'l4rp',n:['r','π'],t:'Lista 4: reta e plano: transversal, paralela ou contida',p:[
+ 'Lista 4, questões 7 e 9. Arraste a barra para trocar o caso. A reta r: X = P + λu (laranja) e o plano π: ax + by + cz + d = 0, de vetor normal n = (a, b, c). Se n · u ≠ 0, r é transversal a π e corta o plano num único ponto: o λ sai de substituir P + λu na equação. Se n · u = 0, r é paralela a π: fica contida em π quando P satisfaz a equação e, quando P não satisfaz, não tem ponto comum com π. Respostas: 7a contida; 7b ponto (5, 4, 3); 7c paralela; 9a ponto (1, 0, −1); 9b paralela.',
+ 'Questão 11. r: (x − 1)/m = y/2 = z/m tem vetor diretor (m, 2, m) e π: x + my + z = 0 tem vetor normal (1, m, 1). n · u = m + 2m + m = 4m: r é transversal a π para todo m ≠ 0. Em m = 0 o vetor diretor é (0, 2, 0), ortogonal a n, e r é paralela a π. Arraste m.'],
+ d(){let P,u,n,d,nm,e;const RP=[['7a',[-1,-1,1],[1,-1,0],[1,1,1],1,'x+y+z+1=0'],['7b',[3,2,-1],[1,1,2],[1,2,-1],-10,'x+2y-z=10'],['7c',[-1,-1,0],[1,-1,0],[2,2,1],1,'2x+2y+z+1=0'],['9a',[1,1,0],[0,1,1],[1,-1,-1],-2,'x-y-z=2'],['9b',[-2,1,-3],[3,1,3],[3,-6,-1],0,'3x-6y-z=0']];
+  if(S===0){const k=sel('rp',RP.map(x=>'questão '+x[0]));[nm,P,u,n,d,e]=RP[k]}else{const m=bar('m11',-2,2,1,.25,x=>'m = '+fmt(x));P=[1,0,0];u=[m,2,m];n=[1,m,1];d=0;e='x'+(m<0?'-':'+')+fmt(Math.abs(m))+'y+z=0'}
+  const nu=dt(n,u),vP=dt(n,P)+d,X=Math.abs(nu)>1e-9?ad(P,mu(-vP/nu,u)):null,M=c3(Math.max(3,mx3([P,X||P])*1.1),{k:150}),C0=pl3(n,d,X||P,M*.85,K.a);txt3(C0,'π',K.a,'left',70,-50,16);
+  lin3(P,nr(u)>1e-9?u:[1,0,0],M*1.15,K.b,3);pt3(P,K.b,'r');seta3(C0,ad(C0,mu(M*.5/nr(n),n)),K.d,'n',3);const tp=X?'transversal':Math.abs(vP)<1e-9?'contida em π':'paralela a π, sem ponto comum';if(X)pt3(X,K.d,'ponto '+v3(X),6);
+  L(0,'n · u = '+fq(nu),K.fg);L(1,'r '+tp,K.d);fim3();equa(TX`r:\ X=${v3t(P)}+\lambda\,${v3t(u)}\q \pi:\ ${e}`,TX`\vec n\cdot\vec u=${ft(nu)}`+(X?TX`\q \text{ponto } ${v3t(X)}`:TX`\q \text{P na equação: } ${ft(vP)}\ \Rightarrow\ \text{${Math.abs(vP)<1e-9?'contida':'paralela'}}`))}},
+
+{id:'l4pp',n:['π₁','π₂'],t:'Lista 4: dois planos: interseção, ângulo e perpendicularidade',p:[
+ 'Lista 4, questão 8. Arraste a barra. Dois planos com vetores normais n₁ e n₂ não paralelos se cortam numa reta, de vetor diretor n₁ ∧ n₂. (a) z − 1 = 0 e y − 2x + 2 = 0: n₁ ∧ n₂ = (0, 0, 1) ∧ (−2, 1, 0) = (−1, −2, 0), e a reta é x = λ, y = −2 + 2λ, z = 1. (b) x − y + 3z = 1 e 2x − 2y + 6z = 2 são a mesma equação multiplicada por 2: planos coincidentes. (c) 3x − 4y + 2z = 4 e −15x + 20y − 10z = 9: n₂ = −5 · n₁ e 9 ≠ −5 · 4, então os planos são paralelos, sem ponto comum.',
+ 'Questão 24a. O ângulo entre dois planos é o ângulo entre os vetores normais, tomado entre 0 e π/2: cos θ = |n₁ · n₂| ÷ (|n₁| · |n₂|). Com n₁ = (2, 1, −1) e n₂ = (1, −1, 3): |2 − 1 − 3| ÷ (√6 · √11) = 2 ÷ √66, e θ ≈ 1,32 radiano (cerca de 75,7°).',
+ 'Questão 20. π₁: 2x + y + 3z + 1 = 0 tem n₁ = (2, 1, 3); π₂: X = (1, 1, 1) + λ(1, 1, 0) + μ(2, −1, m) tem n₂ = (1, 1, 0) ∧ (2, −1, m) = (m, −m, −3). n₁ ∧ n₂ nunca é o vetor nulo, então os planos são sempre concorrentes. Eles são perpendiculares quando n₁ · n₂ = 2m − m − 9 = m − 9 = 0: m = 9. Arraste m.'],
+ d(){let n1,d1,n2,d2,e1,e2;const P8=[[[0,0,1],-1,[-2,1,0],2,'z-1=0','y-2x+2=0'],[[1,-1,3],-1,[2,-2,6],-2,'x-y+3z=1','2x-2y+6z=2'],[[3,-4,2],-4,[-15,20,-10],-9,'3x-4y+2z=4','-15x+20y-10z=9']];
+  if(S===0){const k=sel('p8',['questão 8a','questão 8b','questão 8c']);[n1,d1,n2,d2,e1,e2]=P8[k]}else if(S===1){[n1,d1,n2,d2,e1,e2]=[[2,1,-1],-1,[1,-1,3],-10,'2x+y-z-1=0','x-y+3z-10=0']}
+  else{const m=bar('m20',-3,12,2,1,x=>'m = '+fmt(x,0));n1=[2,1,3];d1=1;n2=[m,-m,-3];d2=-dt(n2,[1,1,1]);e1='2x+y+3z+1=0';e2=fmt(m,0)+'x'+(m<0?'+':'-')+fmt(Math.abs(m),0)+'y-3z'+(d2<0?'-':'+')+fmt(Math.abs(d2),0)+'=0'}
+  const x=cr(n1,n2),c=Math.abs(dt(n1,n2))/(nr(n1)*nr(n2)),th=Math.acos(clamp(c,0,1));let X0=null;if(nr(x)>1e-9){const a=dt(n1,n1),b=dt(n1,n2),cc=dt(n2,n2),den=a*cc-b*b,al=(-d1*cc+d2*b)/den,be=(-d2*a+d1*b)/den;X0=ad(mu(al,n1),mu(be,n2))}
+  const M=c3(3.2,{k:150}),ctr=X0||O,A1=pl3(n1,d1,ctr,2.3,K.a),A2=pl3(n2,d2,ctr,2.3,K.b,.18);txt3(A1,'π₁',K.a,'left',60,-30,16);txt3(A2,'π₂',K.b,'left',-70,30,16);
+  if(X0){lin3(X0,x,M*1.1,K.c,3.5);seta3(X0,ad(X0,mu(1.2/nr(n1),n1)),K.a,'n₁',2.5);seta3(X0,ad(X0,mu(1.2/nr(n2),n2)),K.b,'n₂',2.5);if(S>0)arc3(X0,n1,n2,.6,K.d,'θ')}
+  const tp=X0?(Math.abs(dt(n1,n2))<1e-9?'concorrentes e perpendiculares':'concorrentes'):(Math.abs(d2-dt(n1,n2)/dt(n1,n1)*d1)<1e-9?'coincidentes':'paralelos');
+  L(0,'n₁ = '+v3(n1)+'     n₂ = '+v3(n2)+'     n₁ ∧ n₂ = '+v3(x),K.fg);L(1,'planos '+tp+(X0?'     ângulo θ = '+fmt(th,3)+' rad = '+fmt(th*180/Math.PI,1)+'°':''),K.d);fim3();
+  equa(TX`\pi_1:\ ${e1}\q \pi_2:\ ${e2}\q \vec n_1\wedge\vec n_2=${v3t(x)}`,TX`\cos\theta=\frac{|\vec n_1\cdot\vec n_2|}{|\vec n_1|\,|\vec n_2|}=\frac{${fmt(Math.abs(dt(n1,n2)),0)}}{${fmt(nr(n1),3)}\cdot ${fmt(nr(n2),3)}}=${fmt(c,4)}`)}},
+
+{id:'l5dpl',n:['d(P, π)'],t:'Lista 5: distância de ponto a plano e entre dois planos',p:[
+ 'Lista 5, questão 4. A distância do ponto P = (x₀, y₀, z₀) ao plano π: ax + by + cz + d = 0 é o comprimento do segmento de P até o plano na direção do vetor normal n = (a, b, c): d(P, π) = |ax₀ + by₀ + cz₀ + d| ÷ |n|. Arraste a barra. (a) P = (0, 0, −6), π: x − 2y − 2z − 6 = 0: |0 − 0 + 12 − 6| ÷ 3 = 2. (b) P = (1, 1, 15/6), π: 4x − 6y + 12z + 21 = 0: |4 − 6 + 30 + 21| ÷ 14 = 7/2.',
+ 'Questão 8. Arraste a barra. (a) π₁: 2x − y + 2z + 9 = 0 e π₂: 4x − 2y + 4z − 21 = 0, ou 2x − y + 2z − 21/2 = 0, têm o mesmo vetor normal (2, −1, 2): são paralelos, e a distância é |9 − (−21/2)| ÷ 3 = 13/2. (b) π₁: x + y + z = 5/2 e π₂: X = (2, 1, 2) + λ(−1, 0, 3) + μ(1, 1, 0), de vetor normal (−1, 0, 3) ∧ (1, 1, 0) = (−3, 3, −1), que não é paralelo a (1, 1, 1): os planos se cortam numa reta, e a distância entre eles é 0.'],
+ d(){if(S===0){const k=sel('d4',['questão 4a','questão 4b']),[P,n,d]=k?[[1,1,15/6],[4,-6,12],21]:[[0,0,-6],[1,-2,-2],-6],v=dt(n,P)+d,F=sb(P,mu(v/dt(n,n),n)),M=c3(mx3([P,F])*1.2,{k:150});
+   const C0=pl3(n,d,F,M*.8,K.a);txt3(C0,'π',K.a,'left',70,-40,16);pt3(P,K.b,'P = '+v3(P));pt3(F,K.fg);seg3(P,mu(1,F),K.d,3.5);ra3(F,sb(P,F),base(n)[0],.3*M/3,K.fg);txt3(ad(F,mu(.5,sb(P,F))),'d(P, π) = '+fq(Math.abs(v)/nr(n)),K.d,'left',10,0);
+   L(0,'n = '+v3(n)+'     |n| = '+fq(nr(n)),K.fg);L(1,'d(P, π) = |'+fq(v)+'| ÷ '+fq(nr(n))+' = '+fq(Math.abs(v)/nr(n)),K.d);fim3();
+   equa(TX`d(P,\pi)=\frac{|a x_0+b y_0+c z_0+d|}{\sqrt{a^2+b^2+c^2}}`,TX`\frac{|${fmt(n[0],0)}\cdot${fpt(P[0])}${n[1]<0?'':'+'}${fmt(n[1],0)}\cdot${fpt(P[1])}${n[2]<0?'':'+'}${fmt(n[2],0)}\cdot${fpt(P[2])}${d<0?'':'+'}${fmt(d,0)}|}{${fq(nr(n))}}=${ft(Math.abs(v)/nr(n))}`);return}
+  const k=sel('d8',['questão 8a','questão 8b']);c3(5,{k:150});if(k===0){const n=[2,-1,2],A1=pl3(n,9,O,4,K.a),A2=pl3(n,-21/2,O,4,K.b,.18);txt3(A1,'π₁',K.a,'left',70,-30,16);txt3(A2,'π₂',K.b,'left',70,-30,16);seg3(A1,A2,K.d,3.5);
+   txt3(ad(A1,mu(.5,sb(A2,A1))),'d(π₁, π₂) = 13/2',K.d,'left',10,0);L(0,'mesmo vetor normal (2; −1; 2): planos paralelos',K.fg);L(1,'d(π₁, π₂) = |9 − (−21/2)| ÷ 3 = 13/2',K.d);fim3();equa(TX`\pi_1:\ 2x-y+2z+9=0\q \pi_2:\ 2x-y+2z-\frac{21}{2}=0`,TX`d(\pi_1,\pi_2)=\frac{|9-(-\frac{21}{2})|}{\sqrt{2^2+1^2+2^2}}=\frac{13}{2}`)}
+  else{const n1=[1,1,1],n2=[-3,3,-1],d2=-dt(n2,[2,1,2]),x=cr(n1,n2),a=dt(n1,n1),b=dt(n1,n2),cc=dt(n2,n2),den=a*cc-b*b,al=(2.5*cc+d2*b)/den,be=(-d2*a-2.5*b)/den,X0=ad(mu(al,n1),mu(be,n2));
+   const A1=pl3(n1,-2.5,X0,3.5,K.a),A2=pl3(n2,d2,X0,3.5,K.b,.18);txt3(A1,'π₁',K.a,'left',70,-30,16);txt3(A2,'π₂',K.b,'left',-70,30,16);lin3(X0,x,5.5,K.c,3.5);
+   L(0,'n₁ = (1; 1; 1)     n₂ = (−3; 3; −1): não paralelos',K.fg);L(1,'os planos se cortam numa reta: d(π₁, π₂) = 0',K.d);fim3();equa(TX`\vec n_2=(-1;\ 0;\ 3)\wedge(1;\ 1;\ 0)=(-3;\ 3;\ -1)\q \vec n_1\wedge\vec n_2=${v3t(x)}\neq\vec 0`,TX`d(\pi_1,\pi_2)=0`)}}},
+
+{id:'l5dret',n:['d(P, r)','d(r, s)'],t:'Lista 5: distância de ponto a reta e entre duas retas',p:[
+ 'Lista 5, questão 2. A distância do ponto P à reta r: X = A + λu é a altura do paralelogramo de lados u e AP: d(P, r) = |AP ∧ u| ÷ |u|. Arraste a barra. (a) P = (0, −1, 0) e r: x = 2y − 3 = 2z − 1, que passa por A = (0, 3/2, 1/2) com u = (2, 1, 1): d = √5 ≈ 2,24. (b) P = (1, 0, 1) e r: x = 2y = 3z, que passa pela origem com u = (6, 3, 2): d = √34/7 ≈ 0,83.',
+ 'Questão 6. Arraste a barra. (a) r: X = (2, 1, 0) + λ(1, −1, 1) e s: x + y + z = 2x − y − 1 = 0, que passa por (0, −1, 1) com vetor diretor (1, 1, 1) ∧ (2, −1, 0) = (1, 2, −3). As retas são reversas e a distância é |produto misto| ÷ |u ∧ v| = 7/√26 ≈ 1,37 (segmento rosa). (b) r: x = (y − 3)/2 = z − 2 e s: x − 3 = (y + 1)/2 = z − 2 têm o mesmo vetor diretor (1, 2, 1): são paralelas, e a distância é a distância de um ponto de s a r, 5√30/6 ≈ 4,56.',
+ 'Questão 1. r: 2y + z = x + y = 2. Com y = t: x = 2 − t e z = 2 − 2t, então X = (2 − t, t, 2 − 2t). Arraste t: |X − A|² com A = (0, 2, 1) vale (2 − t)² + (t − 2)² + (1 − 2t)² = 6t² − 12t + 9, que é 9 em t = 0 e em t = 2. Os pontos são (2, 0, 2) e (0, 2, −2).'],
+ d(){if(S===0){const k=sel('dr2',['questão 2a','questão 2b']),[P,A,u]=k?[[1,0,1],[0,0,0],[6,3,2]]:[[0,-1,0],[0,1.5,.5],[2,1,1]],AP=sb(P,A),F=ad(A,mu(dt(AP,u)/dt(u,u),u)),dd=nr(cr(AP,u))/nr(u),M=c3(3,{k:150});
+   lin3(A,u,M*1.15,K.b,3);txt3(ad(A,mu(.35,u)),'r',K.b,'left',8,-10,16);pt3(A,K.b,'A');pt3(P,K.a,'P');face3([A,ad(A,mu(.5,u)),ad(P,mu(.5,u)),P],K.e,.22,K.e,1);seg3(P,F,K.d,3.5);ra3(F,u,sb(P,F),.2,K.fg);
+   L(0,'AP ∧ u = '+v3(cr(AP,u)),K.fg);L(1,'d(P, r) = |AP ∧ u| ÷ |u| = '+fmt(dd,4),K.d);fim3();equa(TX`d(P,r)=\frac{|\overrightarrow{AP}\wedge\vec u|}{|\vec u|}`,TX`\frac{|${v3t(cr(AP,u))}|}{|${v3t(u)}|}=${k?'\\frac{\\sqrt{34}}{7}':'\\sqrt5'}\approx ${fmt(dd)}`);return}
+  if(S===1){const k=sel('dr6',['questão 6a','questão 6b']),[P,u,Q,v]=k?[[0,3,2],[1,2,1],[3,-1,2],[1,2,1]]:[[2,1,0],[1,-1,1],[0,-1,1],[1,2,-3]],M=c3(4.2,{k:150}),[t,f]=rp3(P,u,Q,v,M*1.1);let dd;
+   if(t==='paralelas'){const F=ad(P,mu(dt(sb(Q,P),u)/dt(u,u),u));seg3(Q,F,K.d,3.5);dd=nr(sb(Q,F))}else dd=nr(sb(f[0],f[1]));L(0,'retas '+t,K.fg);L(1,'d(r, s) = '+fmt(dd,4),K.d);fim3();
+   equa(k?TX`d(r,s)=d(Q,r)=\frac{|\overrightarrow{PQ}\wedge\vec u|}{|\vec u|}=\frac{|(-4;\ -3;\ 10)|}{\sqrt6}=\frac{5\sqrt{30}}{6}`:TX`d(r,s)=\frac{|(Q-P)\cdot(\vec u\wedge\vec v)|}{|\vec u\wedge\vec v|}=\frac{|(-2;\ -2;\ 1)\cdot(1;\ 4;\ 3)|}{\sqrt{26}}=\frac{7}{\sqrt{26}}`);return}
+  const t=bar('t1',-1,3,1,.25,x=>'t = '+fmt(x)),X=[2-t,t,2-2*t],A=[0,2,1],M=c3(3.6,{k:150}),q=dt(sb(X,A),sb(X,A));lin3([2,0,2],[-1,1,-2],M*1.15,K.b,3);txt3([2.5,-.5,3],'r',K.b,'left',8,-10,16);
+  [0,1,2].forEach(i=>par3(s=>{const v=i===0?[3*Math.cos(s),3*Math.sin(s),0]:i===1?[3*Math.cos(s),0,3*Math.sin(s)]:[0,3*Math.cos(s),3*Math.sin(s)];return ad(A,v)},0,6.2832,K.grid,1.2,48));
+  pt3(A,K.a,'A');pt3(X,K.c,'X');seg3(A,X,Math.abs(q-9)<1e-9?K.d:K.c,2.5);L(0,'X = (2 − t; t; 2 − 2t) = '+v3(X),K.c);L(1,'|X − A|² = 6t² − 12t + 9 = '+fq(q)+(Math.abs(q-9)<1e-9?': distância 3':''),Math.abs(q-9)<1e-9?K.d:K.fg);fim3();
+  equa(TX`|X-A|^2=(2-t)^2+(t-2)^2+(1-2t)^2=6t^2-12t+9`,TX`t=${fmt(t)}:\q |X-A|^2=${fmt(q,4)}`)}}
+);
+
+// ================= Unidade Cônicas (Lista 6) =================
+// cônica: E (semieixos A em x, B em y), H (eixo 'x' ou 'y', a, b), P (eixo 'x': (y−k)² = q(x−h); eixo 'y': (x−h)² = q(y−k)), pt, vz
+const ele=(T,h,k)=>{const o={f:[],v:[],as:null,dr:null};if(T.t==='E'){const A=T.A,B=T.B,c=Math.sqrt(Math.abs(A*A-B*B));if(A>=B){o.f=[[h-c,k],[h+c,k]];o.v=[[h-A,k],[h+A,k],[h,k-B],[h,k+B]]}else{o.f=[[h,k-c],[h,k+c]];o.v=[[h,k-B],[h,k+B],[h-A,k],[h+A,k]]}o.a=Math.max(A,B);o.b=Math.min(A,B);o.c=c}
+ if(T.t==='H'){const{a,b}=T,c=Math.hypot(a,b);o.a=a;o.b=b;o.c=c;if(T.ax==='x'){o.f=[[h-c,k],[h+c,k]];o.v=[[h-a,k],[h+a,k]];o.as=b/a}else{o.f=[[h,k-c],[h,k+c]];o.v=[[h,k-a],[h,k+a]];o.as=a/b}}
+ if(T.t==='P'){const p=T.q/4;o.v=[[h,k]];if(T.ax==='x'){o.f=[[h+p,k]];o.dr=['x',h-p]}else{o.f=[[h,k+p]];o.dr=['y',k-p]}}return o};
+const tam=(T)=>T.t==='E'?Math.max(T.A,T.B):T.t==='H'?Math.hypot(T.a,T.b)*1.05:T.t==='P'?Math.max(2,Math.abs(T.q)*.75):2;
+const desC=(T,h,k,c,w=3,dash)=>{if(T.t==='E')par(t=>h+T.A*Math.cos(t),t=>k+T.B*Math.sin(t),c,0,6.2832,w);
+ if(T.t==='H'){const U=Math.acosh(Math.max(1.5,(V.x1-V.x0)/(T.a||1)));[-1,1].forEach(s=>T.ax==='x'?par(t=>h+s*T.a*Math.cosh(t),t=>k+T.b*Math.sinh(t),c,-U,U,w):par(t=>h+T.b*Math.sinh(t),t=>k+s*T.a*Math.cosh(t),c,-U,U,w))}
+ if(T.t==='P'){const R=V.y1-V.y0;T.ax==='x'?par(t=>h+t*t/T.q,t=>k+t,c,-R,R,w):par(t=>h+t,t=>k+t*t/T.q,c,-R*1.7,R*1.7,w)}if(T.t==='pt')pt(h,k,c,'',6)};
+const ptC=(T,h,k,s)=>T.t==='E'?[h+T.A*Math.cos(s*Math.PI),k+T.B*Math.sin(s*Math.PI)]:T.t==='H'?(()=>{const sg=s<0?-1:1,u=(Math.abs(s)*2-1)*1.6;return T.ax==='x'?[h+sg*T.a*Math.cosh(u),k+T.b*Math.sinh(u)]:[h+T.b*Math.sinh(u),k+sg*T.a*Math.cosh(u)]})():T.t==='P'?(()=>{const t=s*Math.max(2,Math.abs(T.q)*.9);return T.ax==='x'?[h+t*t/T.q,k+t]:[h+t,k+t*t/T.q]})():[h,k];
+const vis=(cx,cy,R)=>{const k=1.62;plano(cx-R*k,cx+R*k,cy-R,cy+R,{sx:nice(2*R),sy:nice(2*R)})};
+const marca=(T,h,k,o,cv=K.fg)=>{o.v.forEach(p=>pt(p[0],p[1],K.fg,'',4));o.f.forEach((p,i)=>pt(p[0],p[1],K.d,o.f.length>1?'F'+(i?'₂':'₁'):'foco',5));
+ if(o.as!=null){fn(x=>k+o.as*(x-h),K.mut,V.x0,V.x1,1.5,[6,4]);fn(x=>k-o.as*(x-h),K.mut,V.x0,V.x1,1.5,[6,4]);nome(V.x1-(V.x1-V.x0)*.12,k+o.as*(V.x1-(V.x1-V.x0)*.12-h),'assíntotas',K.mut,'right',-6,-10)}
+ if(o.dr){o.dr[0]==='x'?seg(o.dr[1],V.y0,o.dr[1],V.y1,K.mut,2,[6,4]):seg(V.x0,o.dr[1],V.x1,o.dr[1],K.mut,2,[6,4]);o.dr[0]==='x'?nome(o.dr[1],V.y1-(V.y1-V.y0)*.08,'diretriz',K.mut,'left',6,0):nome(V.x0+(V.x1-V.x0)*.06,o.dr[1],'diretriz',K.mut,'left',0,-10)}};
+const E6=[['(a)',{t:'E',A:5,B:3},'\\frac{x^2}{25}+\\frac{y^2}{9}=1','b=3,\\ c=4,\\ a^2=9+16=25'],['(b)',{t:'E',A:13,B:12},'\\frac{x^2}{169}+\\frac{y^2}{144}=1','c=5,\\ a=13,\\ b^2=169-25=144'],
+ ['(c)',{t:'E',A:Math.sqrt(3),B:Math.sqrt(2)},'\\frac{x^2}{3}+\\frac{y^2}{2}=1','c=1,\\ b=\\sqrt2,\\ a^2=2+1=3'],['(d)',{t:'E',A:3,B:7},'\\frac{x^2}{9}+\\frac{y^2}{49}=1','c^2=40,\\ b^2=9,\\ a^2=49']];
+UC.cenas.push(
+{id:'l6elip',n:['F₁','F₂','a','b','c'],t:'Lista 6: equação reduzida da elipse e a relação a² = b² + c²',p:[
+ 'Lista 6, questão 1. Elipse com centro na origem e focos F₁ e F₂ no eixo x: x²/a² + y²/b² = 1, com vértices (±a, 0), extremos do eixo menor (0, ±b) e focos (±c, 0), onde a² = b² + c². O triângulo retângulo tem catetos b e c e hipotenusa a: a distância de um extremo do eixo menor a um foco é a. Arraste a barra. (a) eixo menor 6 e distância focal 8: b = 3, c = 4, a = 5. (b) c = 5 e a = 13: b = 12. (c) c = 1 e (0, √2) é extremo do eixo menor: b = √2, a² = 2 + 1 = 3. (d) focos no eixo y: x²/b² + y²/a² = 1, com c² = 40.',
+ 'Questão 1d. Com a² = b² + 40, o ponto (√5, 14/3) satisfaz 5/b² + (196/9)/(b² + 40) = 1, que dá b² = 9 e a² = 49: x²/9 + y²/49 = 1. Arraste o ponto sobre a elipse: a soma das distâncias aos focos (0, ±√40) é sempre 2a = 14. No ponto (√5, 14/3), 5/9 + 4/9 = 1.'],
+ d(){const k=S===0?sel('e6',E6.map(x=>'item '+x[0])):3,[,T,eq,rel]=E6[k];let s=.3;if(S===1)s=bar('s6',-1,1,.3,.01,x=>'ponto sobre a elipse',472,K.c);const o=ele(T,0,0);vis(0,0,tam(T)*1.18);desC(T,0,0,K.a);marca(T,0,0,o);
+  const mv=T.A>=T.B?[0,o.b]:[o.b,0],F=o.f[1];poli([[0,0],mv,F],K.e,K.e,1.5,.15);nome(mv[0]/2,mv[1]/2,'b',K.e,'right',-6,0);nome(F[0]/2,F[1]/2,'c',K.e,'left',4,14);nome((mv[0]+F[0])/2,(mv[1]+F[1])/2,'a',K.e,'left',8,-6);
+  if(S===0)rot(80,34,'a = '+fmt(o.a)+'     b = '+fmt(o.b)+'     c = '+fmt(o.c)+'     a² = b² + c²: '+fmt(o.a**2)+' = '+fmt(o.b**2)+' + '+fmt(o.c**2),K.fg,'left',14,1);
+  else{const X=ptC(T,0,0,s),d1=Math.hypot(X[0]-o.f[0][0],X[1]-o.f[0][1]),d2=Math.hypot(X[0]-F[0],X[1]-F[1]);seg(...o.f[0],...X,K.c,2);seg(...F,...X,K.d,2);pt(X[0],X[1],K.c,'',6);pt(Math.sqrt(5),14/3,K.fg,'(√5; 14/3)');rot(80,34,fmt(d1)+' + '+fmt(d2)+' = '+fmt(d1+d2),K.fg,'left',16,1)}
+  equa(TX`${eq}`,S===0?TX`${rel}`:TX`\frac{5}{b^2}+\frac{196/9}{b^2+40}=1\ \Rightarrow\ b^2=9,\ a^2=49\q \frac{5}{9}+\frac{(14/3)^2}{49}=\frac59+\frac49=1`)}},
+
+{id:'l6hip',n:['assíntotas','A₁','A₂'],t:'Lista 6: equação reduzida da hipérbole e as assíntotas',p:[
+ 'Lista 6, questão 2. Hipérbole com centro na origem e focos no eixo x: x²/a² − y²/b² = 1, com vértices A₁ = (−a, 0) e A₂ = (a, 0), focos (±c, 0), c² = a² + b², e assíntotas y = ±(b/a)x, as diagonais do retângulo de lados 2a e 2b. Arraste a barra. (a) a = 2 e c = 3: b² = 9 − 4 = 5, x²/4 − y²/5 = 1. (b) a = 15 e assíntotas y = ±(4/5)x: b = (4/5) · 15 = 12, x²/225 − y²/144 = 1. (c) assíntotas y = ±x: a equação é x² − y² = k; o ponto (5, 9) dá k = 25 − 81 = −56, ou seja, y²/56 − x²/56 = 1, com focos no eixo y.',
+ 'O item (a) com a definição: arraste o ponto sobre a hipérbole. O módulo da diferença das distâncias aos focos (−3, 0) e (3, 0) é sempre 2a = 4.'],
+ d(){const H=[['(a)',{t:'H',ax:'x',a:2,b:Math.sqrt(5)},'\\frac{x^2}{4}-\\frac{y^2}{5}=1','c^2=a^2+b^2:\\ 9=4+5'],['(b)',{t:'H',ax:'x',a:15,b:12},'\\frac{x^2}{225}-\\frac{y^2}{144}=1','\\frac ba=\\frac45,\\ b=12,\\ c^2=225+144=369'],['(c)',{t:'H',ax:'y',a:Math.sqrt(56),b:Math.sqrt(56)},'\\frac{y^2}{56}-\\frac{x^2}{56}=1','x^2-y^2=k,\\ k=5^2-9^2=-56']];
+  const k=S===0?sel('h6',H.map(x=>'item '+x[0])):0,[,T,eq,rel]=H[k];let s=.7;if(S===1)s=bar('sh',-1,1,.7,.01,x=>'ponto sobre a hipérbole',472,K.c);const o=ele(T,0,0);vis(0,0,tam(T)*1.25);
+  const ra=T.ax==='x'?[T.a,T.b]:[T.b,T.a];poli([[-ra[0],-ra[1]],[ra[0],-ra[1]],[ra[0],ra[1]],[-ra[0],ra[1]]],K.e,K.e,1,.08);desC(T,0,0,K.a);marca(T,0,0,o);o.v.forEach((p,i)=>nome(p[0],p[1],i?'A₂':'A₁',K.fg,'left',6,-12));
+  if(S===0)rot(80,34,'a = '+fmt(o.a)+'     b = '+fmt(o.b)+'     c = '+fmt(o.c)+'     assíntotas y = ±'+fmt(o.as)+' x',K.fg,'left',14,1);
+  else{const X=ptC(T,0,0,s),d1=Math.hypot(X[0]-o.f[0][0],X[1]-o.f[0][1]),d2=Math.hypot(X[0]-o.f[1][0],X[1]-o.f[1][1]);seg(...o.f[0],...X,K.c,2);seg(...o.f[1],...X,K.d,2);pt(X[0],X[1],K.c,'',6);rot(80,34,'| '+fmt(d1)+' − '+fmt(d2)+' | = '+fmt(Math.abs(d1-d2)),K.fg,'left',16,1)}
+  equa(TX`${eq}`,TX`${rel}`)}},
+
+{id:'l6class',n:['foco','vértice'],t:'Lista 6: classificar a cônica pela equação',p:[
+ 'Lista 6, questões 3 e 4. Arraste a barra para trocar a equação. Para classificar, a equação é reescrita na forma reduzida: x²/A + y²/B = 1, com A e B positivos, é elipse; x²/A − y²/B = 1 ou y²/B − x²/A = 1 é hipérbole; y² = kx ou x² = ky é parábola com vértice na origem e foco (k/4, 0) ou (0, k/4). Os elementos aparecem no gráfico. Questão 3: (a) foco (8, 0) dá y² = 32x; (b) diretriz y = 2 dá x² = −8y. Questão 4: (b) x²/4 + y²/2 = 0 só vale em (0, 0): um ponto; (d) 9x² + 4y² = −36 não tem solução: conjunto vazio.',
+ 'A mesma equação com a definição da cônica. Arraste o ponto: na elipse, a soma das distâncias aos focos é 2a; na hipérbole, o módulo da diferença é 2a; na parábola, a distância ao foco é igual à distância à diretriz.'],
+ d(){const r2=Math.SQRT2,Q4=[['3a',{t:'P',ax:'x',q:32},'y^2=32x','\\text{parábola: foco }(8;\\ 0),\\ \\text{diretriz } x=-8'],['3b',{t:'P',ax:'y',q:-8},'x^2=-8y','\\text{parábola: foco }(0;\\ -2),\\ \\text{diretriz } y=2'],
+   ['4a',{t:'E',A:2*r2,B:2*Math.sqrt(3)},'x^2+\\frac{2y^2}{3}=8\\ \\Leftrightarrow\\ \\frac{x^2}{8}+\\frac{y^2}{12}=1','\\text{elipse: vértices }(0;\\ \\pm2\\sqrt3),\\ (\\pm2\\sqrt2;\\ 0),\\ \\text{focos }(0;\\ \\pm2),\\ \\text{eixos } 4\\sqrt3 \\text{ e } 4\\sqrt2'],
+   ['4b',{t:'pt'},'\\frac{x^2}{4}+\\frac{y^2}{2}=0','\\text{só o ponto }(0;\\ 0)'],['4c',{t:'P',ax:'y',q:-6},'x^2+6y=0\\ \\Leftrightarrow\\ x^2=-6y','\\text{parábola: vértice }(0;\\ 0),\\ \\text{foco }(0;\\ -\\tfrac32),\\ \\text{diretriz } y=\\tfrac32'],
+   ['4d',{t:'vz'},'9x^2+4y^2+36=0\\ \\Leftrightarrow\\ 9x^2+4y^2=-36','\\text{nenhum ponto: conjunto vazio}'],['4e',{t:'H',ax:'x',a:1,b:.5},'x^2-4y^2=1\\ \\Leftrightarrow\\ \\frac{x^2}{1}-\\frac{y^2}{1/4}=1','\\text{hipérbole: vértices }(\\pm1;\\ 0),\\ \\text{focos }(\\pm\\tfrac{\\sqrt5}{2};\\ 0),\\ \\text{assíntotas } y=\\pm\\tfrac x2'],
+   ['4f',{t:'E',A:3,B:Math.sqrt(5)},'5x^2+9y^2=45\\ \\Leftrightarrow\\ \\frac{x^2}{9}+\\frac{y^2}{5}=1','\\text{elipse: vértices }(\\pm3;\\ 0),\\ (0;\\ \\pm\\sqrt5),\\ \\text{focos }(\\pm2;\\ 0),\\ \\text{eixos } 6 \\text{ e } 2\\sqrt5'],
+   ['4g',{t:'P',ax:'x',q:-8},'y^2+8x=0\\ \\Leftrightarrow\\ y^2=-8x','\\text{parábola: vértice }(0;\\ 0),\\ \\text{foco }(-2;\\ 0),\\ \\text{diretriz } x=2'],
+   ['4h',{t:'E',A:5,B:3},'\\left(\\frac{3x}{5}\\right)^2+y^2=9\\ \\Leftrightarrow\\ \\frac{x^2}{25}+\\frac{y^2}{9}=1','\\text{elipse: vértices }(\\pm5;\\ 0),\\ (0;\\ \\pm3),\\ \\text{focos }(\\pm4;\\ 0),\\ \\text{eixos } 10 \\text{ e } 6'],
+   ['4i',{t:'H',ax:'y',a:3,b:5},'\\frac{9x^2}{25}-y^2+9=0\\ \\Leftrightarrow\\ \\frac{y^2}{9}-\\frac{x^2}{25}=1','\\text{hipérbole: vértices }(0;\\ \\pm3),\\ \\text{focos }(0;\\ \\pm\\sqrt{34}),\\ \\text{assíntotas } y=\\pm\\tfrac{3x}{5}'],
+   ['4j',{t:'P',ax:'x',q:4},'y^2=4x','\\text{parábola: vértice }(0;\\ 0),\\ \\text{foco }(1;\\ 0),\\ \\text{diretriz } x=-1']];
+  const k=sel('c4',Q4.map(x=>'questão '+x[0]),472,300),[,T,eq,el]=Q4[k];let s=.35;if(S===1&&T.t!=='pt'&&T.t!=='vz')s=bar('sc',-1,1,.35,.01,x=>'ponto sobre a cônica',440,K.c);const o=ele(T,0,0);vis(0,0,tam(T)*1.25);desC(T,0,0,K.a);if(T.t!=='pt'&&T.t!=='vz')marca(T,0,0,o);
+  if(T.t==='P')nome(0,0,'vértice',K.fg,'right',-6,-8);const tp={E:'elipse',H:'hipérbole',P:'parábola',pt:'um ponto',vz:'conjunto vazio'}[T.t];rot(80,34,tp,K.a,'left',16,1);
+  if(S===1&&T.t!=='pt'&&T.t!=='vz'){const X=ptC(T,0,0,s);pt(X[0],X[1],K.c,'',6);if(T.t==='P'){const F=o.f[0],dF=Math.hypot(X[0]-F[0],X[1]-F[1]),dD=o.dr[0]==='x'?Math.abs(X[0]-o.dr[1]):Math.abs(X[1]-o.dr[1]);seg(...F,...X,K.c,2);o.dr[0]==='x'?seg(X[0],X[1],o.dr[1],X[1],K.d,2):seg(X[0],X[1],X[0],o.dr[1],K.d,2);rot(80,56,'distância ao foco '+fmt(dF)+'     distância à diretriz '+fmt(dD),K.fg,'left',14,1)}
+   else{const d1=Math.hypot(X[0]-o.f[0][0],X[1]-o.f[0][1]),d2=Math.hypot(X[0]-o.f[1][0],X[1]-o.f[1][1]);seg(...o.f[0],...X,K.c,2);seg(...o.f[1],...X,K.d,2);rot(80,56,T.t==='E'?fmt(d1)+' + '+fmt(d2)+' = '+fmt(d1+d2):'| '+fmt(d1)+' − '+fmt(d2)+' | = '+fmt(Math.abs(d1-d2)),K.fg,'left',14,1)}}
+  equa(TX`${eq}`,TX`${el}`)}},
+
+{id:'l6trans',n:['centro'],t:'Lista 6: completar quadrados: cônica com centro fora da origem',p:[
+ 'Lista 6, questão 5. Arraste a barra para trocar a equação. Completando quadrados, a equação fica na forma reduzida com x − h e y − k no lugar de x e y. A curva tracejada é a cônica da forma reduzida com centro (ou vértice) na origem.',
+ 'A cônica dada é a tracejada transladada pelo vetor (h, k): o centro (ou o vértice, na parábola) vai da origem para (h, k), e os vértices e focos andam junto. (a) circunferência de centro (1, −1) e raio 1. (b) parábola de vértice (−2, 7/2) e foco (−2, 10/3). (c) hipérbole de centro (1, 3), vértices (1, 3 ± √7) e focos (1, 3 ± √(21/2)). (d) elipse de centro (−1, 1/2), vértices (−1 ± √2/2, 1/2) e (−1, 1/2 ± 1/2), focos (−3/2, 1/2) e (−1/2, 1/2). (e) elipse de centro (1, −1), vértices (1 ± √(31/2), −1) e (1, −1 ± √62/3), focos (1 ± √(155/18), −1). (f) parábola de vértice (−9/2, −3) e foco (−4, −3). (g) hipérbole de centro (1, 3), vértices (0, 3) e (2, 3), focos (1 ± √2, 3).'],
+ d(){const Q5=[['5a',{t:'E',A:1,B:1},1,-1,'x^2+y^2-2x+2y+1=0','(x-1)^2+(y+1)^2=1'],['5b',{t:'P',ax:'y',q:-2/3},-2,3.5,'3x^2+12x+2y+5=0','(x+2)^2=-\\frac23\\left(y-\\frac72\\right)'],
+   ['5c',{t:'H',ax:'y',a:Math.sqrt(7),b:Math.sqrt(3.5)},1,3,'2x^2-y^2-4x+6y=0','\\frac{(y-3)^2}{7}-\\frac{(x-1)^2}{7/2}=1'],['5d',{t:'E',A:Math.SQRT1_2,B:.5},-1,.5,'x^2+2y^2+2x-2y+1=0','\\frac{(x+1)^2}{1/2}+\\frac{(y-\\frac12)^2}{1/4}=1'],
+   ['5e',{t:'E',A:Math.sqrt(15.5),B:Math.sqrt(62/9)},1,-1,'4x^2+9y^2-8x+18y-49=0','\\frac{(x-1)^2}{31/2}+\\frac{(y+1)^2}{62/9}=1'],['5f',{t:'P',ax:'x',q:2},-4.5,-3,'y^2-2x+6y=0','(y+3)^2=2\\left(x+\\frac92\\right)'],
+   ['5g',{t:'H',ax:'x',a:1,b:1},1,3,'x^2-y^2-2x+6y-9=0','(x-1)^2-(y-3)^2=1']];
+  const k=sel('c5',Q5.map(x=>'questão '+x[0])),[,T,h,kk,e0,e1]=Q5[k],q=S===0?0:ap(1),R=(tam(T)+Math.hypot(h,kk)/2)*1.12;vis(h/2,kk/2,R);desC(T,0,0,K.mut,1.5);
+  const hh=h*q,kq=kk*q;desC(T,hh,kq,K.a,3);seta(0,0,hh,kq,K.e,'',2);const o=ele(T,hh,kq);if(S===1&&q>.95)marca(T,hh,kq,o);pt(hh,kq,K.e,S?(T.t==='P'?'vértice':'centro'):'');
+  rot(80,34,(T.t==='P'?'vértice':'centro')+' (h; k) = ('+fq(h)+'; '+fq(kk)+')',K.e,'left',15,1);
+  equa(TX`${e0}\q\Leftrightarrow\q ${e1}`,S===1?TX`(h;\ k)=(${ft(h)};\ ${ft(kk)})`+(o.f.length?TX`\q \text{foco${o.f.length>1?'s':''}: }`+o.f.map(p=>'('+fmt(p[0])+';\\ '+fmt(p[1])+')').join(',\\ '):''):TX`\text{centro ou vértice na origem antes da translação}`)}}
+);
+
+// ================= Unidade Quádricas (Lista 6) =================
+UQ.cenas.push(
+{id:'l6quad',n:['elipse','circunferência'],t:'Lista 6: quádricas cortadas por planos',p:[
+ 'Lista 6, questão 6. Arraste a barra para trocar a quádrica. O corte por um plano coordenado se obtém fixando a variável do plano na equação da quádrica, e o resultado é uma cônica. (a) 4x² + y² + z² = 9 (elipsoide): y = 0 dá a elipse 4x² + z² = 9; z = −1 dá a elipse 4x² + y² = 8. (b) z = 4x² + y² (paraboloide elíptico): x = 0 dá a parábola z = y²; z = 1 dá a elipse 4x² + y² = 1. (c) 4x² + z² − y² = 9 (hiperboloide de uma folha): x = 0 dá a hipérbole z² − y² = 9; z = 1 dá a hipérbole 4x² − y² = 8. (d) −x² + y² + z² = 0 (cone): y = 0 dá as retas z = x e z = −x; y = 1 dá a hipérbole x² − z² = 1. (e) z = x² − 4y² (paraboloide hiperbólico): x = 0 dá a parábola z = −4y²; x = 1 dá a parábola z = 1 − 4y².',
+ 'Questões 7 e 8. Arraste a barra. O elipsoide 3x² + y² + 2z² = 1: com x = 0 sobra a elipse y² + 2z² = 1 e com y = 0 sobra a elipse 3x² + 2z² = 1. O cone elíptico x² + 2y² = z²: com z = 1 sobra a elipse x² + 2y² = 1 e com z = −2 sobra a elipse x² + 2y² = 4.',
+ 'Questões 9 e 10. Arraste a barra. Os paraboloides z = x² + y² e z = 4 − x² − y² se encontram onde x² + y² = 4 − x² − y², ou seja, x² + y² = 2, na altura z = 2: uma circunferência de raio √2. A esfera x² + y² + z² = 4 e a folha superior do cone z = √(x² + y²) se encontram onde z² + z² = 4, ou seja, z = √2 e x² + y² = 2: também uma circunferência de raio √2.'],
+ d(){const C=Math.cos,Sn=Math.sin,ch=Math.cosh,sh=Math.sinh,TP=6.2832,r2=Math.SQRT2,ret=(ax,v,a,b,c)=>{const Pq=(p,q)=>ax==='x'?[v,p,q]:ax==='y'?[p,v,q]:[p,q,v];face3([Pq(-a,-b),Pq(a,-b),Pq(a,b),Pq(-a,b)],c,.12,c,1)};
+  let it,M;if(S===0){const k=sel('q6',['(a) 4x² + y² + z² = 9','(b) 4x² + y² − z = 0','(c) 4x² + z² − y² = 9','(d) −x² + y² + z² = 0','(e) x² − 4y² − z = 0'],472,300);
+   it=[{M:3.2,sf:[(u,v)=>[1.5*C(v)*C(u),3*C(v)*Sn(u),3*Sn(v)],0,TP,-1.5708,1.5708,20,10],c1:['y',0,t=>[1.5*C(t),0,3*Sn(t)],0,TP,'elipse 4x² + z² = 9'],c2:['z',-1,t=>[r2*C(t),2*r2*Sn(t),-1],0,TP,'elipse 4x² + y² = 8'],e:['4x^2+z^2=9','4x^2+y^2=8']},
+    {M:2.6,sf:[(r,t)=>[r*C(t)/2,r*Sn(t),r*r],0,1.5,0,TP,6,20],c1:['x',0,y=>[0,y,y*y],-1.5,1.5,'parábola z = y²'],c2:['z',1,t=>[C(t)/2,Sn(t),1],0,TP,'elipse 4x² + y² = 1'],e:['z=y^2','4x^2+y^2=1']},
+    {M:4,sf:[(s,t)=>[1.5*ch(s)*C(t),3*sh(s),3*ch(s)*Sn(t)],-.9,.9,0,TP,8,20],c1:['x',0,null,0,0,'hipérbole z² − y² = 9'],c2:['z',1,null,0,0,'hipérbole 4x² − y² = 8'],e:['z^2-y^2=9','4x^2-y^2=8']},
+    {M:2.5,sf:[(s,t)=>[s,s*C(t),s*Sn(t)],-2,2,0,TP,8,20],c1:['y',0,null,0,0,'retas z = x e z = −x'],c2:['y',1,null,0,0,'hipérbole x² − z² = 1'],e:['z^2=x^2','x^2-z^2=1']},
+    {M:3,sf:[(x,y)=>[x,y,x*x-4*y*y],-1.6,1.6,-.8,.8,10,10],c1:['x',0,y=>[0,y,-4*y*y],-.8,.8,'parábola z = −4y²'],c2:['x',1,y=>[1,y,1-4*y*y],-.8,.8,'parábola z = 1 − 4y²'],e:['z=-4y^2','z=1-4y^2']}][k]}
+  else if(S===1){const k=sel('q78',['questão 7: elipsoide 3x² + y² + 2z² = 1','questão 8: cone x² + 2y² = z²'],472,300);const a=1/Math.sqrt(3),c=Math.SQRT1_2;
+   it=k===0?{M:1.2,sf:[(u,v)=>[a*C(v)*C(u),C(v)*Sn(u),c*Sn(v)],0,TP,-1.5708,1.5708,20,10],c1:['x',0,t=>[0,C(t),c*Sn(t)],0,TP,'elipse y² + 2z² = 1'],c2:['y',0,t=>[a*C(t),0,c*Sn(t)],0,TP,'elipse 3x² + 2z² = 1'],e:['y^2+2z^2=1','3x^2+2z^2=1']}
+    :{M:2.4,sf:[(s,t)=>[s*C(t),s*Sn(t)*Math.SQRT1_2,s],-2.2,2.2,0,TP,10,20],c1:['z',1,t=>[C(t),Sn(t)*Math.SQRT1_2,1],0,TP,'elipse x² + 2y² = 1'],c2:['z',-2,t=>[2*C(t),2*Sn(t)*Math.SQRT1_2,-2],0,TP,'elipse x² + 2y² = 4'],e:['x^2+2y^2=1','x^2+2y^2=4']}}
+  else{const k=sel('q910',['questão 9: dois paraboloides','questão 10: esfera e cone'],472,300);c3(2.4,{k:140,cy:330});const r=Math.SQRT2;
+   if(k===0){sup3((rr,t)=>[rr*C(t),rr*Sn(t),rr*rr],0,r,0,TP,5,20,K.a,.25);sup3((rr,t)=>[rr*C(t),rr*Sn(t),4-rr*rr],0,r,0,TP,5,20,K.b,.25);par3(t=>[r*C(t),r*Sn(t),2],0,TP,K.d,4);txt3([0,-r,2],'circunferência x² + y² = 2, z = 2',K.d,'right',-8,16)}
+   else{sup3((v,t)=>[2*Sn(v)*C(t),2*Sn(v)*Sn(t),2*C(v)],0,Math.PI/4,0,TP,5,20,K.a,.25);sup3((rr,t)=>[rr*C(t),rr*Sn(t),rr],0,r,0,TP,5,20,K.b,.25);par3(t=>[r*C(t),r*Sn(t),r],0,TP,K.d,4);txt3([0,-r,r],'circunferência x² + y² = 2, z = √2',K.d,'right',-8,16)}
+   L(0,k===0?'z = x² + y² e z = 4 − x² − y²':'x² + y² + z² = 4 e z = √(x² + y²)',K.fg);fim3();equa(k===0?TX`x^2+y^2=4-x^2-y^2\ \Rightarrow\ x^2+y^2=2,\ z=2`:TX`z^2+z^2=4\ \Rightarrow\ z=\sqrt2,\ x^2+y^2=2`);return}
+  c3(it.M,{k:150});sup3(...it.sf,K.a,.22);
+  [[it.c1,K.b],[it.c2,K.d]].forEach(([cc,col],i)=>{const[ax,v,f,a,b,lab]=cc;ret(ax,v,it.M,it.M,col);if(f)par3(f,a,b,col,4);
+   else if(S===0&&cc===it.c1&&lab.startsWith('hipérbole z²'))[-1,1].forEach(s=>par3(y=>[0,y,s*Math.sqrt(9+y*y)],-2.4,2.4,col,4));
+   else if(lab.startsWith('hipérbole 4x²'))[-1,1].forEach(s=>par3(y=>[s*Math.sqrt(2+y*y/4),y,1],-2.4,2.4,col,4));
+   else if(lab.startsWith('retas'))[-1,1].forEach(s=>par3(x=>[x,0,s*x],-2,2,col,4));
+   else if(lab.startsWith('hipérbole x²'))[-1,1].forEach(s=>par3(u=>[s*ch(u),1,sh(u)],-1.3,1.3,col,4));
+   L(i,'plano '+ax+' = '+fmt(v,0)+':  '+lab,col)});fim3();equa(TX`\text{corte } ${it.c1[0]}=${it.c1[1]}:\ ${it.e[0]}\q \text{corte } ${it.c2[0]}=${it.c2[1]}:\ ${it.e[1]}`)}}
+);
+}
 
 function tela(){painel(0,0,0,0);Object.assign(V,{x0:0,x1:W,y0:H,y1:0})}
 function barra(id,xa,xb,y,mn,mx,ini,c,st){seg(xa,y,xb,y,K.mut,2);const q=v=>xa+(v-mn)/(mx-mn)*(xb-xa);
@@ -4548,6 +4876,42 @@ LIG.push(
 ['mea.raizp','algI.primos','A irracionalidade de √p usa o teorema fundamental da aritmética: cada natural tem uma única fatoração em primos.','',1],
 ['mea.conj','mea.raizp','A cena dos conjuntos numéricos afirma que √2 não é p ÷ q; esta demonstra o mesmo para todo primo p.',''],
 ['mea.contrap','mea.raizp','Supor √p = m ÷ n e chegar a uma contradição é uma demonstração por absurdo, da mesma unidade de dedução da contraposição.','']
+);
+
+// Ligações das cenas feitas a partir das Listas 1 a 6 de MAT01191 (src/11b-vga.js).
+// Primeiro id = base matemática, segundo = aplicação; quinto elemento 1 = mesmo assunto em duas cadeiras.
+LIG.push(
+['vga.soma','vga.l1ops','A soma, o múltiplo k·u e o módulo do plano valem coordenada a coordenada no espaço, com uma terceira coordenada.',''],
+['vga.comb','vga.l1li','Três vetores do espaço são base exatamente quando são linearmente independentes; aí todo vetor tem coordenadas únicas α, β e γ.',''],
+['vga.misto','vga.l1li','O determinante da matriz com u, v e w nas colunas é o produto misto: volume 0 é o caso linearmente dependente.',''],
+['vga.l1li','al.colunas','O teste de independência de u, v e w é o das colunas de uma matriz 3 × 3 em Álgebra Linear.','',1],
+['vga.l1li','al.det','Os vetores são linearmente independentes exatamente quando o determinante da matriz com eles nas colunas é diferente de 0.',''],
+['vga.escalar','vga.l2ang','O ângulo entre u e v sai de cos θ = (u · v) ÷ (|u| · |v|), a interpretação do produto escalar.',''],
+['vga.escalar','vga.l2proj','A projeção de v sobre u tem comprimento (u · v) ÷ |u| e a direção de u.',''],
+['vga.l2proj','al.proj','A projeção ortogonal sobre a reta de u é o caso de dimensão 1 da projeção sobre um subespaço.','',1],
+['vga.vetorial','vga.l2vet','|u ∧ v| é a área do paralelogramo de lados u e v; a metade é a área do triângulo.',''],
+['vga.vetorial','vga.l2orto','u ∧ v é ortogonal a u e a v, então os vetores ortogonais aos dois são os múltiplos de u ∧ v.',''],
+['vga.l2vet','fis1.torque','O torque r × F é um produto vetorial, ortogonal ao braço r e à força F.',''],
+['vga.reta','vga.l3reta','A reta por um ponto com um vetor diretor, X = P + λv, vale no espaço com três coordenadas.',''],
+['vga.l3reta','vga.l3pos','Duas retas X = P + λu e Q + μv são comparadas pelo produto vetorial u ∧ v e pelo produto misto (Q − P) · (u ∧ v).',''],
+['vga.misto','vga.l3pos','Produto misto 0 significa P, Q, u e v num mesmo plano: retas concorrentes ou paralelas; diferente de 0, retas reversas.',''],
+['vga.vetorial','vga.l4plano','O vetor normal de um plano paralelo a u e a v é u ∧ v.',''],
+['vga.l4plano','vga.l4rp','A reta corta o plano num ponto quando o vetor diretor não é ortogonal ao vetor normal.',''],
+['vga.planos','vga.l4pp','Dois planos se cortam numa reta de vetor diretor n₁ ∧ n₂; o ângulo entre eles é o ângulo entre os vetores normais.','',1],
+['vga.l4plano','al.planos3','A equação geral ax + by + cz + d = 0 é uma linha de um sistema linear; dois ou três planos formam um sistema de Álgebra Linear.',''],
+['vga.l4pp','al.sistema','A interseção de dois planos é o conjunto solução de um sistema de duas equações lineares em três incógnitas.',''],
+['vga.escalar','vga.l5dpl','A distância de P ao plano é o módulo da projeção de P − A sobre o vetor normal n.',''],
+['vga.reta','vga.l5dret','A distância de um ponto à reta é a área do paralelogramo dividida por |v|, no plano e no espaço.','',1],
+['vga.l3pos','vga.l5dret','A distância entre retas reversas é o comprimento da perpendicular comum.',''],
+['vga.conicas','vga.l6elip','A soma das distâncias aos focos é 2a, e a relação a² = b² + c² sai do extremo do eixo menor.',''],
+['vga.conicas','vga.l6hip','O módulo da diferença das distâncias aos focos é 2a, e c² = a² + b².',''],
+['vga.conicas','vga.l6class','A equação reduzida diz se a cônica é elipse, hipérbole ou parábola.',''],
+['vga.l6class','vga.l6trans','Completar quadrados leva a equação com termos em x e y à forma reduzida com x − h e y − k.',''],
+['mea.parab','vga.l6trans','A forma a(x − x_v)² + y_v da parábola é o completamento de quadrado com vértice (x_v, y_v).',''],
+['vga.l6trans','al.formas','Sem o termo xy, completar quadrados basta; com o termo xy, a mudança de base da Álgebra Linear vem antes.',''],
+['vga.quadricas','vga.l6quad','O corte de uma quádrica por um plano coordenado é uma cônica, obtida fixando uma variável.',''],
+['vga.l6quad','calB.extremos','O paraboloide z = 4x² + y² tem mínimo na origem e o paraboloide hiperbólico z = x² − 4y² tem ponto de sela.',''],
+['vga.l6quad','calB.parciais','Os cortes x = 0 e y = 0 de uma superfície z = f(x, y) são as curvas cujas inclinações são as derivadas parciais.','']
 );
 
 let MP={q:'',res:null,rl:null,lista:[],sel:null,hov:null,hk:'',fil:'todas',nos:[],cab:[],sep:[],w:0,h:0,ok:false};
