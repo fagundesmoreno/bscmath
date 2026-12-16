@@ -967,6 +967,570 @@ uC.cenas.push(
   rot(70,34,'|AB| = '+fmt(cmod(v),3)+'   |AC₁| = '+fmt(cmod(u1),3)+'   |BC₁| = '+fmt(cmod([C1[0]-B[0],C1[1]-B[1]]),3),K.d,'left',14,1);
   equa(TX`C_1=A+(B-A)\,(\cos 60^\circ+i\,\sen 60^\circ)`+(S?TX`\q C_2=A+(B-A)\,(\cos 60^\circ-i\,\sen 60^\circ)`:''),TX`C_1=(${ct(A)})+(${ct(v)})\Big(\tfrac12+\tfrac{\sqrt3}{2}\,i\Big)=${ct(C1,3)}`+(S?TX`\q C_2=${ct(C2,3)}`:''))}});}
 
+// Matemática Elementar: cenas feitas a partir das Listas de exercícios 1 a 7 de MAT01123 (2026/2).
+// Conjuntos e indução (Listas 1 e 2), dedução (Lista 3), funções afins (Lista 4), quadráticas (Lista 5)
+// e a inversa lida no gráfico (Lista 6, questão 6). Os números das cenas são os das listas.
+{const cM=C.find(c=>c.id==='mea'),U0=cM.un[0],U1=cM.un[1],U6=cM.un.find(u=>/Dedução/.test(u.tit));
+const TL=()=>{painel(0,0,0,0);Object.assign(V,{x0:0,x1:W,y0:0,y1:H})}; // pixels com y para cima (arraste livre)
+const mono=(px,py,s,c=K.fg,sz=20,al='left')=>{g.font=sz+'px ui-monospace,Menlo,Consolas,monospace';g.fillStyle=c;g.textAlign=al;g.textBaseline='middle';g.fillText(s,px,py)};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+const Q=(n,d)=>{if(d<0){n=-n;d=-d}const k=gcd(n,d);return[n/k,d/k]};
+const qs=q=>q[1]===1?String(q[0]).replace('-','−'):(q[0]<0?'−':'')+Math.abs(q[0])+'/'+q[1];
+const qt=q=>q[1]===1?String(q[0]):(q[0]<0?'-':'')+'\\frac{'+Math.abs(q[0])+'}{'+q[1]+'}';
+const nf=v=>Number.isInteger(v)?String(v).replace('-','−'):fmt(v,2);
+const pc=(a,b,c)=>(a===1?'':a===-1?'−':nf(a))+'x²'+(b?(b<0?' − ':' + ')+(Math.abs(b)===1?'':nf(Math.abs(b)))+'x':'')+(c?(c<0?' − ':' + ')+nf(Math.abs(c)):'');
+const ptx=(a,b,c)=>pc(a,b,c).replace(/−/g,'-').replace('x²','x^2');
+const ord=a=>a.join(' ∪ ');
+
+// ---------- Lista 1: diagrama de Venn ----------
+const RG=[[1,0,0],[1,1,0],[1,1,1],[1,0,1],[0,1,0],[0,1,1],[0,0,1],[0,0,0]]; // regiões 1 a 8 da lista: pertence a X, a Y, a Z
+const VCs=[[0,-.55],[-.6,.45],[.6,.45]];
+const VPos=(()=>{const s=RG.map(()=>[0,0,0]);for(let x=-1.95;x<=1.95;x+=.025)for(let y=-1.6;y<=1.6;y+=.025){const m=VCs.map(c=>Math.hypot(x-c[0],y-c[1])<1?1:0),r=RG.findIndex(q=>q.every((v,i)=>v===m[i]));s[r][0]+=x;s[r][1]+=y;s[r][2]++}
+ return s.map((q,i)=>i===7?[1.72,-1.42]:[q[0]/q[2],q[1]/q[2]])})();
+const regs=f=>RG.map((q,i)=>f(...q)?i+1:0).filter(x=>x);
+function venn(cx,cy,R,f,cor){const cs=VCs.map(c=>[cx+c[0]*R,cy+c[1]*R]),bx=[cx-2*R,cy-1.65*R,4*R,3.3*R];
+ if(f)RG.forEach((q,r)=>{if(!f(...q))return;g.save();cs.forEach((c,i)=>{g.beginPath();if(!q[i])g.rect(...bx);g.moveTo(c[0]+R,c[1]);g.arc(c[0],c[1],R,0,2*Math.PI);g.clip(q[i]?'nonzero':'evenodd')});
+  g.globalAlpha=.4;g.fillStyle=cor||K.b;g.fillRect(...bx);g.restore()});
+ g.strokeStyle=K.fg;g.lineWidth=1.5;g.strokeRect(...bx);cs.forEach(c=>{g.beginPath();g.arc(c[0],c[1],R,0,7);g.stroke()});
+ const fs=R>80?17:14;rot(cx-.98*R,cy-1.38*R,'X',K.fg,'center',fs,1);rot(cx-1.8*R,cy+.45*R,'Y',K.fg,'center',fs,1);rot(cx+1.8*R,cy+.45*R,'Z',K.fg,'center',fs,1);
+ VPos.forEach((p,i)=>rot(cx+p[0]*R,cy+p[1]*R,String(i+1),K.mut,'center',R>80?15:12,1));return cs}
+const Q3=[['(Xᶜ ∪ Y)ᶜ',(x,y,z)=>!(!x||y),TX`(X^c\cup Y)^c`],['(Xᶜ ∩ Y) ∪ (X ∩ Zᶜ)',(x,y,z)=>(!x&&y)||(x&&!z),TX`(X^c\cap Y)\cup(X\cap Z^c)`],['(X ∪ Y)ᶜ ∩ Z',(x,y,z)=>!(x||y)&&z,TX`(X\cup Y)^c\cap Z`]];
+const Q4=[[['(X ∪ Y) ∩ Z',(x,y,z)=>(x||y)&&z,[['X ∪ Y',(x,y)=>x||y],['Z',(x,y,z)=>z]],'interseção'],['(X ∩ Z) ∪ (Y ∩ Z)',(x,y,z)=>(x&&z)||(y&&z),[['X ∩ Z',(x,y,z)=>x&&z],['Y ∩ Z',(x,y,z)=>y&&z]],'reunião'],TX`(X\cup Y)\cap Z=(X\cap Z)\cup(Y\cap Z)`],
+ [['X ∪ (Y ∩ Z)ᶜ',(x,y,z)=>x||!(y&&z),[['X',x=>x],['(Y ∩ Z)ᶜ',(x,y,z)=>!(y&&z)]],'reunião'],['X ∪ Yᶜ ∪ Zᶜ',(x,y,z)=>x||!y||!z,[['X',x=>x],['Yᶜ',(x,y)=>!y],['Zᶜ',(x,y,z)=>!z]],'reunião'],TX`X\cup(Y\cap Z)^c=X\cup Y^c\cup Z^c`]];
+
+U0.cenas.push(
+ {id:'venn',n:['X','Y','Z','P','regiões 1 a 8'],t:'Diagrama de Venn com três conjuntos: as oito regiões',p:[
+  'Lista 1, questão 3. O diagrama de Venn mostra os conjuntos X, Y e Z e divide o retângulo em oito regiões, numeradas como na lista. Cada região é formada pelos pontos que estão numa combinação fixa de X, Y e Z: a região 2, por exemplo, tem os pontos que estão em X e em Y e não estão em Z. Arraste o ponto P. Pintado: X ∩ Y = 2 ∪ 3.',
+  'Questão 3, itens i a iii. Arraste a barra para trocar o conjunto. Xᶜ, o complementar de X, é formado pelos pontos do retângulo que não estão em X. Para cada região, um ponto dela basta para decidir se ela entra no conjunto.',
+  'Questão 4a. Escritos como reunião de regiões numeradas, os dois lados de (X ∪ Y) ∩ Z = (X ∩ Z) ∪ (Y ∩ Z) dão a mesma lista, 3 ∪ 4 ∪ 6. Os dois lados são formados pelas mesmas regiões, então são o mesmo conjunto.',
+  'Questão 4b. X ∪ (Y ∩ Z)ᶜ e X ∪ Yᶜ ∪ Zᶜ são, os dois, a reunião de todas as regiões menos a 6.'],
+ d(){tela();let q=0;if(S===1){q=barra('q3',60,300,470,0,2,0,K.b,1);rot(320,470,'item '+['i','ii','iii'][q],K.b,'left',15,1)}
+  if(S<2){const f=S?Q3[q][1]:(x,y)=>x&&y,cs=venn(400,215,95,f);
+   if(S===0){TL();const P=arr('P',560,H-150,{c:K.e}),px=P[0],py=H-P[1],m=cs.map(c=>Math.hypot(px-c[0],py-c[1])<95?1:0),r=RG.findIndex(z=>z.every((v,i)=>v===m[i]))+1,
+     dentro=['X','Y','Z'].filter((s,i)=>m[i]),fora=['X','Y','Z'].filter((s,i)=>!m[i]);tela();rot(px+14,py-14,'P',K.e,'left',15,1);
+    rot(60,420,'P está em: '+(dentro.join(', ')||'nenhum dos três')+(fora.length?'   ·   P não está em: '+fora.join(', '):'')+'   →   região '+r,K.e,'left',15,1);
+    rot(60,450,'X ∩ Y (pintado) = 2 ∪ 3',K.b,'left',15,1);rot(740,450,'regiões 1 a 8: números cinza',K.mut,'right',13);equa(TX`X\cap Y=2\cup 3`,TX`P\ \text{está na região}\ ${r}`)}
+   else{const rs=regs(Q3[q][1]);rot(60,430,Q3[q][0]+' = '+ord(rs),K.b,'left',17,1);equa(TX`${Q3[q][2]}=${rs.join('\\cup ')}`)}return}
+  const P=Q4[S-2];[P[0],P[1]].forEach((e,k)=>{const cx=200+400*k;venn(cx,195,60,e[1]);rot(cx,40,e[0],K.b,'center',16,1);
+   e[2].forEach((p,i)=>rot(cx-150,325+i*26,p[0]+' = '+ord(regs(p[1])),K.fg,'left',14));rot(cx-150,325+e[2].length*26,e[3]+': '+ord(regs(e[1])),K.b,'left',15,1)});
+  rot(400,465,'os dois lados: '+ord(regs(P[0][1])),K.c,'center',16,1);equa(P[2],TX`${regs(P[0][1]).join('\\cup ')}=${regs(P[1][1]).join('\\cup ')}`)}},
+
+ {id:'quant',n:['U','A','x','n'],t:'Quantificadores: “para todo” e “existe” em linguagem de conjuntos',p:[
+  'Lista 1, questão 2a e 2b. U é o conjunto-universo: aqui, os 12 pontos do retângulo. A é o conjunto dos elementos x de U que satisfazem a condição P(x): os pontos azuis. Arraste a barra para mudar quantos elementos A tem. “Para todo x, P(x)” é o mesmo que A = U. “Existe x com P(x)” é o mesmo que A ≠ ∅ (A não é o conjunto vazio). A negação de “para todo x, P(x)” é “existe x com P(x) falsa”, ou seja, Aᶜ ≠ ∅. A negação de “existe x com P(x)” é “para todo x, P(x) é falsa”, ou seja, A = ∅.',
+  'Questão 2c, primeira sentença: existe um número real x tal que x² = −1. Arraste x pela reta. A curva é o gráfico de x², que fica sempre na altura 0 ou acima; a reta tracejada está na altura −1. O conjunto A = {x real: x² = −1} é vazio, e a sentença é falsa. Negação: para todo número real x, x² ≠ −1 (verdadeira).',
+  'Segunda sentença: para todo número inteiro n, vale n² > n. Verde: os inteiros n com n² > n. Vermelho: n = 0 (0² = 0) e n = 1 (1² = 1). A ≠ U, então a sentença é falsa. Negação: existe um número inteiro n com n² ≤ n (n = 0 e n = 1 servem).',
+  'Terceira sentença: para todo número real x, tem-se x > 1 ou x² < 1. Faixa verde: o conjunto A dos x em que a condição vale, A = (−1; 1) ∪ (1; ∞). Faixa vermelha: os x com x ≤ 1 e x² ≥ 1, que são x ≤ −1 e x = 1. Arraste x. A sentença é falsa. Negação: existe um número real x com x ≤ 1 e x² ≥ 1.',
+  'Quarta sentença: para todo número real x existe um número natural n tal que n > x. Arraste x: para cada x, o número natural n marcado é o menor natural maior que x. A sentença é verdadeira. Aqui o n é escolhido depois do x e pode depender dele.',
+  'Quinta sentença: existe um número natural n tal que, para todo número real x, tem-se n > x. Agora o n é escolhido antes e tem de servir para todos os x. Arraste n: o número real x = n já falha, porque n > n é falso. Nenhum n serve, e a sentença é falsa. Negação: para todo número natural n existe um número real x com n ≤ x. A quarta e a quinta sentenças têm as mesmas palavras em ordem diferente.'],
+ d(){tela();const px=x=>400+80*x,py=y=>320-40*y,y0=320,tick=()=>{for(let k=-4;k<=4;k++){seg(px(k),y0-5,px(k),y0+5,K.mut,1.5);rot(px(k),y0+22,String(k).replace('-','−'),K.mut,'center',13)}},vf=b=>b?'verdadeira':'falsa';
+  if(S===0){const k=barra('kA',60,360,465,0,12,5,K.a,1);rot(380,465,'número de elementos de A = '+k,K.a,'left',14,1);ret(80,50,640,200,K.fg,null);rot(100,70,'U',K.fg,'left',17,1);rot(700,70,'A = pontos azuis',K.a,'right',15,1);
+   for(let i=0;i<12;i++){const x=150+(i%6)*100,y=120+Math.floor(i/6)*80;g.fillStyle=i<k?K.a:K.mut;g.beginPath();g.arc(x,y,i<k?10:6,0,7);g.fill()}
+   [['(1) para todo x, P(x):   A = U',k===12],['(2) existe x com P(x):   A ≠ ∅',k>0],['negação de (1): existe x com P(x) falsa:   Aᶜ ≠ ∅',k<12],['negação de (2): para todo x, P(x) é falsa:   A = ∅',k===0]].forEach((l,i)=>rot(80,280+i*36,l[0]+'   →   '+vf(l[1]),l[1]?K.c:K.d,'left',15,1));
+   equa(TX`A=\{x\in U:\ P(x)\}\q \forall x,\ P(x)\ \Leftrightarrow\ A=U\q \exists x:\ P(x)\ \Leftrightarrow\ A\neq\varnothing`,TX`A\ \text{tem}\ ${k}\ \text{de 12 elementos}:\q A=U\ \text{é ${vf(k===12)}}\q A\neq\varnothing\ \text{é ${vf(k>0)}}`);return}
+  if(S===1){const x=barra('x1',px(-4),px(4),y0,-4,4,1.3,K.a,.01);tick();g.strokeStyle=K.b;g.lineWidth=2.5;g.beginPath();for(let i=0;i<=200;i++){const u=-2.55+5.1*i/200;i?g.lineTo(px(u),py(u*u)):g.moveTo(px(u),py(u*u))}g.stroke();
+   seg(px(-4.5),py(-1),px(4.5),py(-1),K.d,1.5,[6,4]);rot(px(4.4),py(-1)+16,'altura −1',K.d,'right',13,1);rot(px(-2.4),py(5.6),'gráfico de x²',K.b,'left',14,1);
+   if(Math.abs(x)<2.55){seg(px(x),y0,px(x),py(x*x),K.b,1.5,[3,3]);pt(px(x),py(x*x),K.b,'',5)}
+   rot(60,40,'x = '+fmt(x)+'    x² = '+fmt(x*x)+' ≥ 0, diferente de −1',K.fg,'left',16,1);rot(60,440,'A = {x real: x² = −1} = ∅   →   “existe x real com x² = −1” é falsa',K.d,'left',15,1);
+   equa(TX`\exists x\in\mathbb{R}:\ x^2=-1\q(\text{falsa})\q \text{negação: }\forall x\in\mathbb{R},\ x^2\neq -1`,TX`x=${fmt(x)}:\q x^2=${fmt(x*x)}\ge 0`);return}
+  if(S===2){seg(px(-4.6),y0,px(4.6),y0,K.mut,2);tick();for(let k=-4;k<=4;k++){const ok=k*k>k;g.fillStyle=ok?K.c:K.d;g.beginPath();g.arc(px(k),y0,9,0,7);g.fill();rot(px(k),y0-36,(k*k)+(ok?' > ':' ≤ ')+String(k).replace('-','−'),ok?K.c:K.d,'center',13,1)}
+   rot(60,60,'em cima de cada inteiro n: a comparação de n² com n',K.mut,'left',14);rot(60,420,'A = {n inteiro: n² > n} = todos os inteiros menos 0 e 1   →   A ≠ U',K.d,'left',15,1);rot(60,450,'“para todo inteiro n, n² > n” é falsa',K.d,'left',15,1);
+   equa(TX`\forall n\in\mathbb{Z},\ n^2>n\q(\text{falsa})\q \text{negação: }\exists n\in\mathbb{Z}:\ n^2\le n`,TX`0^2=0\le 0\q 1^2=1\le 1`);return}
+  if(S===3){const x=barra('x3',px(-4),px(4),y0,-4,4,.5,K.a,.01);tick();const yb=y0-26;seg(px(-1),yb,px(4.5),yb,K.c,8);seg(px(-4.5),yb,px(-1),yb,K.d,8);g.fillStyle=K.d;g.beginPath();g.arc(px(1),yb,6,0,7);g.fill();
+   g.fillStyle=K.bg;g.beginPath();g.arc(px(-1)+7,yb,3,0,7);g.fill();rot(px(2.6),yb-24,'A: condição vale',K.c,'center',14,1);rot(px(-2.7),yb-24,'condição falha',K.d,'center',14,1);
+   const c1=x>1,c2=x*x<1;rot(60,60,'x = '+fmt(x)+':   x > 1 é '+vf(c1)+';   x² = '+fmt(x*x)+(c2?' < 1 é verdadeira':' < 1 é falsa')+'   →   a condição '+(c1||c2?'vale':'falha'),c1||c2?K.c:K.d,'left',15,1);
+   rot(60,440,'A = (−1; 1) ∪ (1; ∞) ≠ ℝ   →   a sentença é falsa',K.d,'left',15,1);
+   equa(TX`\forall x\in\mathbb{R},\ (x>1\ \text{ou}\ x^2<1)\q(\text{falsa})\q \text{negação: }\exists x\in\mathbb{R}:\ x\le 1\ \text{e}\ x^2\ge 1`,TX`x=${fmt(x)}:\q x^2=${fmt(x*x)}`);return}
+  if(S===4){const x=barra('x4',px(-4),px(3.9),y0,-4,3.9,-1.4,K.a,.01),n=x<1?1:Math.floor(x)+1;tick();for(let k=1;k<=4;k++){g.fillStyle=K.b;g.beginPath();g.arc(px(k),y0,k===n?9:5,0,7);g.fill()}
+   g.strokeStyle=K.b;g.lineWidth=2;g.beginPath();g.arc(px(n),y0,15,0,7);g.stroke();seta(px(x),y0-50,px(n),y0-50,K.b,'',2);rot(px(n),y0-72,'n = '+n,K.b,'center',15,1);rot(px(x),y0-30,'x',K.a,'center',15,1);
+   rot(60,60,'pontos laranja: números naturais 1, 2, 3, 4',K.mut,'left',14);rot(60,440,'para x = '+fmt(x)+' existe n = '+n+' com n > x   →   a sentença é verdadeira',K.c,'left',15,1);
+   equa(TX`\forall x\in\mathbb{R}\ \exists n\in\mathbb{N}:\ n>x\q(\text{verdadeira})`,TX`x=${fmt(x)}:\q n=${n}>${fmt(x)}`);return}
+  const n=barra('n5',60,300,465,1,4,2,K.b,1);rot(320,465,'n = '+n,K.b,'left',15,1);seg(px(-4.6),y0,px(4.6),y0,K.mut,2);tick();seg(px(n),y0-26,px(4.5),y0-26,K.d,8);rot(px(n),y0-50,'x ≥ n: n > x falha',K.d,'left',14,1);
+  g.fillStyle=K.b;g.beginPath();g.arc(px(n),y0,9,0,7);g.fill();rot(px(n),y0+46,'x = n = '+n,K.d,'center',15,1);
+  rot(60,60,'n = '+n+':   o número real x = '+n+' não satisfaz n > x ('+n+' > '+n+' é falso)',K.d,'left',15,1);rot(60,410,'nenhum n natural serve   →   a sentença é falsa',K.d,'left',15,1);
+  equa(TX`\exists n\in\mathbb{N}\ \forall x\in\mathbb{R}:\ n>x\q(\text{falsa})\q \text{negação: }\forall n\in\mathbb{N}\ \exists x\in\mathbb{R}:\ n\le x`,TX`n=${n}:\q x=${n}\ \Rightarrow\ ${n}>${n}\ \text{é falso}`)}},
+
+// ---------- Lista 2: indução ----------
+ {id:'fatorial',n:['n!','2ⁿ','caso inicial n = 4','passo de indução'],t:'Indução: n! > 2ⁿ para todo n ≥ 4',p:[
+  'Lista 2, questão 1. Para cada n de 1 a 9, a barra azul representa n! = 1 · 2 · … · n e a barra laranja representa 2ⁿ (os valores estão escritos em cima). A altura de cada barra é o logaritmo na base 10 do valor (log₁₀ 1000 = 3): subir 1 na altura multiplica o valor por 10. Para n = 1, 2 e 3, n! é menor que 2ⁿ; de n = 4 em diante, n! é maior.',
+  'Caso inicial da indução: para n = 4, 4! = 24 e 2⁴ = 16, e 24 > 16.',
+  'Passo de indução, com a dica da lista, (n + 1)! = (n + 1) · n!. Suponha n! > 2ⁿ para um n ≥ 4. Então (n + 1)! = (n + 1) · n! > (n + 1) · 2ⁿ > 2 · 2ⁿ = 2ⁿ⁺¹, porque n + 1 ≥ 5 > 2. Na escala logarítmica, multiplicar vira somar altura: a seta azul (multiplicar por n + 1) sobe mais que a seta laranja (multiplicar por 2). Arraste a barra para trocar n.'],
+ d(){tela();const n=S===2?barra('nf',60,360,472,4,8,5,K.d,1):4;if(S===2)rot(380,472,'n = '+n,K.d,'left',15,1);
+  painel(60,20,40,S===2?82:46);plano(.4,9.6,0,6.6,{sx:1,sy:1,x:'n',y:'log₁₀ do valor'});const F=[1];for(let k=1;k<=10;k++)F[k]=F[k-1]*k;const lg=Math.log10,w=.34;
+  seg(3.5,0,3.5,6.6,K.mut,1.5,[6,4]);txt(3.4,6.3,'n! < 2ⁿ',K.mut,'right',14,1);txt(3.6,6.3,'n! > 2ⁿ',K.mut,'left',14,1);
+  for(let k=1;k<=9;k++){const hf=lg(F[k]),h2=lg(2**k),top=Math.max(hf,h2);g.globalAlpha=S===1?(k===4?1:.25):S===2?(k===n||k===n+1?1:.25):1;
+   ret(k-w,0,w,hf,K.a,K.a,.55);ret(k,0,w,h2,K.b,K.b,.55);txt(k,top+.55,String(F[k]),K.a,'center',11,1);txt(k,top+.25,String(2**k),K.b,'center',11,1);g.globalAlpha=1}
+  rot(80,30,'azul: n!',K.a,'left',14,1);rot(160,30,'laranja: 2ⁿ',K.b,'left',14,1);
+  if(S===1){nome(4,lg(24)+.9,'caso inicial n = 4:  24 > 16',K.d,'center',0,0)}
+  if(S===2){seta(n-w/2,lg(F[n]),n+1-w/2,lg(F[n+1]),K.a,'');seta(n+w/2,lg(2**n),n+1+w/2,lg(2**(n+1)),K.b,'');nome(n+.5,(lg(F[n])+lg(F[n+1]))/2,'× '+(n+1),K.a,'right',-8,-8);nome(n+.5,(lg(2**n)+lg(2**(n+1)))/2,'× 2',K.b,'left',10,10);
+   rot(300,30,'passo de indução: de n = '+n+' para n + 1 = '+(n+1),K.d,'left',14,1)}
+  equa(S<2?TX`n!=1\cdot 2\cdots n\q n!>2^n\ \text{para}\ n\ge 4`:TX`(n+1)!=(n+1)\cdot n!>(n+1)\cdot 2^n>2\cdot 2^n=2^{n+1}`,S===0?TX`3!=6<8=2^3\q 4!=24>16=2^4\q 5!=120>32=2^5`:S===1?TX`4!=24>16=2^4`:TX`n=${n}:\q ${F[n+1]}=${n+1}\cdot ${F[n]}>${n+1}\cdot ${2**n}=${(n+1)*2**n}>2\cdot ${2**n}=${2**(n+1)}`)}},
+
+ {id:'forte',n:['3a + 5b','casos iniciais 8, 9 e 10','n − 2','n + 1'],t:'Indução forte: todo número n ≥ 8 é 3a + 5b',p:[
+  'Lista 2, questão 5. Cada quadrado é um número de 1 a 30. Verde: o número pode ser escrito como 3a + 5b com a e b naturais ou zero. Vermelho: não pode (1, 2, 4 e 7). Embaixo, o número escolhido na barra aparece dividido em blocos de 3 (azuis) e de 5 (laranja). Casos iniciais da dica da lista: 8 = 3 + 5, 9 = 3 + 3 + 3 e 10 = 5 + 5.',
+  'Passo da indução forte. Hipótese: todo k com 8 ≤ k ≤ n é 3a + 5b (quadrados com contorno). Para n + 1, a dica escreve n + 1 = (n − 2) + 3. Com n ≥ 10, vale 8 ≤ n − 2 ≤ n, então n − 2 está na hipótese; os blocos de n − 2 mais um bloco de 3 (rosa) dão n + 1. Arraste a barra para trocar n.',
+  'O passo volta três números, de n + 1 para n − 2. Por isso a indução precisa de três casos iniciais: as setas de + 3 que saem de 8, de 9 e de 10 formam três cadeias, e juntas passam por todos os números a partir de 8. O 7 fica de fora: 7 não é 3a + 5b.'],
+ d(){tela();const cw=24,cx=k=>40+(k-1)*cw+11,cy=S===2?170:110,rep=k=>{for(let b=0;5*b<=k;b++)if((k-5*b)%3===0)return[(k-5*b)/3,b];return null},
+   dec=k=>{if(k<8){const r=rep(k);return r?[...Array(r[1]).fill(5),...Array(r[0]).fill(3)]:null}const b0=[8,9,10][(k-8)%3];return[...({8:[5,3],9:[3,3,3],10:[5,5]})[b0],...Array((k-b0)/3).fill(3)]},
+   blocos=(bl,y,ult)=>{let x=40;bl.forEach((v,i)=>{const c=ult&&i===bl.length-1?K.d:v===5?K.b:K.a;g.globalAlpha=.55;g.fillStyle=c;g.fillRect(x,y,v*cw-3,30);g.globalAlpha=1;g.strokeStyle=c;g.lineWidth=1.5;g.strokeRect(x,y,v*cw-3,30);rot(x+(v*cw-3)/2,y+15,String(v),K.fg,'center',13,1);x+=v*cw});return x},
+   arco=(a,b,h,c)=>{const x1=cx(a),x2=cx(b),y=cy-13;g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.moveTo(x1,y);g.quadraticCurveTo((x1+x2)/2,y-2*h,x2,y);g.stroke();g.fillStyle=c;g.beginPath();g.moveTo(x2,y+1);g.lineTo(x2-6,y-8);g.lineTo(x2+3,y-10);g.fill()};
+  let n=S===0?barra('nb',60,360,470,1,30,8,K.e,1):S===1?barra('np',60,360,470,10,29,12,K.d,1):0;
+  for(let k=1;k<=30;k++){const ok=!!rep(k);g.globalAlpha=S===1&&k>n+1?.35:1;g.fillStyle=ok?K.c:K.d;g.globalAlpha*=.35;g.fillRect(cx(k)-11,cy-11,22,22);g.globalAlpha=S===1&&k>n+1?.35:1;
+   if(S===1&&k>=8&&k<=n){g.strokeStyle=K.fg;g.lineWidth=2;g.strokeRect(cx(k)-11,cy-11,22,22)}rot(cx(k),cy,String(k),K.fg,'center',11,1);g.globalAlpha=1}
+  if(S===0){rot(380,470,'número escolhido: '+n,K.e,'left',15,1);rot(40,40,'casos iniciais 8, 9 e 10:   8 = 3 + 5    9 = 3 + 3 + 3    10 = 5 + 5',K.fg,'left',15,1);
+   const bl=dec(n);if(bl){blocos(bl,200,0);rot(40,260,n+' = '+bl.join(' + ')+'   →   '+n+' = 3a + 5b com a = '+bl.filter(v=>v===3).length+' e b = '+bl.filter(v=>v===5).length,K.fg,'left',15,1)}
+   else rot(40,215,n+' não é 3a + 5b: nenhuma soma de blocos de 3 e de 5 dá '+n,K.d,'left',15,1);
+   const r=rep(n);equa(TX`n=3a+5b,\q a,\,b\in\{0,1,2,\dots\}`,r?TX`${n}=${r[0]}\cdot 3+${r[1]}\cdot 5`:TX`${n}\ \text{não é}\ 3a+5b`);return}
+  if(S===1){arco(n-2,n+1,28,K.d);rot((cx(n-2)+cx(n+1))/2,cy-48,'+ 3',K.d,'center',14,1);rot(cx(n-2),cy+26,'n − 2',K.a,'center',13,1);rot(cx(n+1),cy+26,'n + 1',K.d,'center',13,1);
+   const b1=dec(n-2),b2=dec(n+1);rot(40,200,'n − 2 = '+(n-2)+' = '+b1.join(' + '),K.fg,'left',15,1);blocos(b1,220,0);rot(40,290,'n + 1 = '+(n+1)+' = ('+b1.join(' + ')+') + 3',K.fg,'left',15,1);blocos([...b1,3],310,1);
+   rot(380,470,'n = '+n,K.d,'left',15,1);const r=rep(n-2);equa(TX`n+1=(n-2)+3`,TX`${n+1}=${n-2}+3=(${r[0]}\cdot 3+${r[1]}\cdot 5)+3=${r[0]+1}\cdot 3+${r[1]}\cdot 5`);return}
+  [[8,K.a,20],[9,K.b,34],[10,K.e,48]].forEach(([s,c,h])=>{for(let k=s;k+3<=30;k+=3)arco(k,k+3,h,c)});rot(40,40,'três cadeias: 8, 11, 14, …   9, 12, 15, …   10, 13, 16, …',K.fg,'left',15,1);
+  rot(cx(7),cy+30,'7 não é 3a + 5b',K.d,'center',13,1);equa(TX`8,\,11,\,14,\,\dots\q 9,\,12,\,15,\,\dots\q 10,\,13,\,16,\,\dots`,TX`7\ \text{não é}\ 3a+5b`)}},
+
+ {id:'geom',n:['rⁱ','soma 1 + r + … + rⁿ','(rⁿ⁺¹ − 1) ÷ (r − 1)','rⁿ⁺¹'],t:'Indução: 1 + r + r² + … + rⁿ = (rⁿ⁺¹ − 1) ÷ (r − 1)',p:[
+  'Lista 2, questão 2. As barras azuis têm alturas 1, r, r², …, rⁿ. A pilha do meio é essas barras empilhadas: sua altura é a soma 1 + r + … + rⁿ. A barra verde tem altura (rⁿ⁺¹ − 1) ÷ (r − 1). Arraste as barras de r e de n: a pilha e a barra verde têm sempre a mesma altura. A fórmula pede r ≠ 1, porque com r = 1 o denominador r − 1 vale 0.',
+  'Caso inicial n = 0: o lado esquerdo é r⁰ = 1, e o lado direito é (r¹ − 1) ÷ (r − 1) = 1.',
+  'Passo de indução, com a dica da lista: somar rⁿ⁺¹ aos dois lados. A barra rosa rⁿ⁺¹ entra na pilha e em cima da barra verde. Do lado direito, (rⁿ⁺¹ − 1) ÷ (r − 1) + rⁿ⁺¹ = (rⁿ⁺¹ − 1 + rⁿ⁺² − rⁿ⁺¹) ÷ (r − 1) = (rⁿ⁺² − 1) ÷ (r − 1): é a fórmula com n + 1 no lugar de n.'],
+ d(){tela();let r=barra('rg',60,300,472,.2,2,1.5,K.a,.05);if(Math.abs(r-1)<.01)r=1.05;rot(318,472,'r = '+fmt(r),K.a,'left',15,1);
+  const n=S===1?0:barra('ng',440,660,472,1,7,4,K.e,1);if(S!==1)rot(678,472,'n = '+n,K.e,'left',15,1);
+  const sm=(r**(n+1)-1)/(r-1),nx=r**(n+1),top=S===2?sm+nx:sm;painel(60,20,40,86);plano(-1.1,n+4.7,0,top*1.12,{sx:1,x:'i'});
+  for(let i=0;i<=n;i++)ret(i-.35,0,.7,r**i,K.a,K.a,.5);nome(0,1,'rⁱ',K.a,'center',0,-12);
+  const xs=n+1.6,xg=n+3;let h=0;for(let i=0;i<=n;i++){ret(xs-.35,h,.7,r**i,K.a,K.a,i%2?.3:.55);h+=r**i}ret(xg-.35,0,.7,sm,K.c,K.c,.5);
+  if(S===2){ret(n+1-.35,0,.7,nx,K.d,K.d,.5);ret(xs-.35,sm,.7,nx,K.d,K.d,.5);ret(xg-.35,sm,.7,nx,K.d,K.d,.5);nome(n+1,nx,'rⁿ⁺¹',K.d,'center',0,-12)}
+  nome(xs,top,'soma 1 + r + … + rⁿ',K.a,'right',-4,-14);nome(xg,top,'(rⁿ⁺¹ − 1) ÷ (r − 1)',K.c,'left',-30,-34);
+  const tm=[];for(let i=0;i<=n;i++)tm.push(fmt(r**i));
+  equa(S<2?TX`\sum_{i=0}^{n} r^i=\frac{r^{n+1}-1}{r-1}`:TX`\frac{r^{n+1}-1}{r-1}+r^{n+1}=\frac{r^{n+1}-1+r^{n+2}-r^{n+1}}{r-1}=\frac{r^{n+2}-1}{r-1}`,
+   S<2?TX`r=${fmt(r)},\ n=${n}:\q ${tm.join('+')}=${fmt(sm)}=\frac{${fmt(r)}^{${n+1}}-1}{${fmt(r)}-1}`:TX`${fmt(sm)}+${fmt(nx)}=${fmt(sm+nx)}=\frac{${fmt(r)}^{${n+2}}-1}{${fmt(r)}-1}`)}},
+
+ {id:'dizima',n:['x','10x','10000x','período','resto'],t:'Dízima periódica e fração',p:[
+  'Lista 4, parte zero, questão 1: x = 7,3291291291…, em que o bloco 291 (o período, sublinhado) se repete para sempre.',
+  'Multiplicar por 10 anda a vírgula uma casa para a direita: 10x = 73,291291… Multiplicar por 10000 anda quatro casas: 10000x = 73291,291291… Depois da vírgula, 10x e 10000x têm a mesma sequência infinita de algarismos (faixa destacada).',
+  'Na subtração, a parte depois da vírgula se cancela: 10000x − 10x = 73291 − 73, ou seja, 9990x = 73218 e x = 73218 ÷ 9990, a resposta da lista.',
+  'Questão 2: a expansão decimal de 8 ÷ 15 pela divisão longa. Em cada linha, o resto vezes 10 é dividido pelo denominador: o quociente é o próximo algarismo, e o novo resto vai para a linha de baixo. Os restos possíveis são 0, 1, …, q − 1; quando um resto se repete, os algarismos se repetem a partir dali. Arraste as barras para trocar o numerador p e o denominador q.'],
+ d(){tela();const cm=360,sz=24;g.font=sz+'px ui-monospace,Menlo,Consolas,monospace';const cw=g.measureText('0').width,
+   lin=(lab,I,F,y,c,hi)=>{rot(40,y,lab,c,'left',17,1);mono(cm,y,I,c,sz,'right');mono(cm,y,',',c,sz);if(hi){g.globalAlpha=.2;g.fillStyle=K.b;g.fillRect(cm+cw-3,y-17,cw*F.length+6,34);g.globalAlpha=1}mono(cm+cw,y,F,c,sz)};
+  if(S<3){const tail='291291291291291';lin('x =',' 7','3'+tail+'…',80,K.fg);for(let k=0;k<5;k++){const x0=cm+cw*(2+3*k);g.strokeStyle=k%2?K.a:K.e;g.lineWidth=3;g.beginPath();g.moveTo(x0,97);g.lineTo(x0+3*cw-4,97);g.stroke()}
+   rot(cm+cw*2,120,'período: 291',K.e,'left',14,1);
+   if(S>=1){lin('10x =','73',tail+'…',180,K.a,1);lin('10000x =','73291',tail+'…',230,K.c,1)}
+   if(S===2){g.strokeStyle=K.fg;g.lineWidth=2;g.beginPath();g.moveTo(cm-cw*6,258);g.lineTo(cm+cw*17,258);g.stroke();rot(40,290,'10000x − 10x =',K.fg,'left',17,1);mono(cm,290,'73291 − 73 = 73218',K.d,sz,'left');
+    rot(40,350,'9990x = 73218      x = 73218 ÷ 9990',K.d,'left',22,1)}
+   equa([TX`x=7{,}3\overline{291}`,TX`10x=73{,}\overline{291}\q 10000x=73291{,}\overline{291}`,TX`10000x-10x=73291-73\ \Rightarrow\ 9990x=73218\ \Rightarrow\ x=\frac{73218}{9990}`][S],S?TX`\frac{73218}{9990}=7{,}3291291\dots`:'');return}
+  const q=barra('qd',420,700,472,2,30,15,K.b,1),p=barra('pd',60,340,472,1,29,8,K.a,1);rot(60,446,'numerador p = '+p,K.a,'left',14,1);rot(420,446,'denominador q = '+q,K.b,'left',14,1);
+  const I=Math.floor(p/q);let r=p%q;const vis={},dg=[],rows=[];let ini=-1;
+  while(rows.length<13){if(r===0)break;if(vis[r]!==undefined){ini=vis[r];break}vis[r]=dg.length;const d=Math.floor(10*r/q),r2=10*r%q;rows.push([r,d,r2]);dg.push(d);r=r2}
+  rot(40,30,'resto   →   10 · resto = algarismo · '+q+' + novo resto',K.mut,'left',14,1);
+  rows.forEach((w,i)=>{const rep=ini>=0&&i===ini;mono(40,62+i*27,'resto '+String(w[0]).padStart(2)+'  →  '+String(10*w[0]).padStart(3)+' = '+w[1]+' · '+q+' + '+w[2],rep?K.d:K.fg,17)});
+  if(ini>=0)rot(40,62+rows.length*27,'o resto '+rows[ini][0]+' já apareceu: os algarismos se repetem a partir da linha marcada',K.d,'left',14,1);
+  else if(r===0)rot(40,62+rows.length*27,'resto 0: a divisão termina',K.c,'left',14,1);
+  const pre=dg.slice(0,ini>=0?ini:dg.length).join(''),per=ini>=0?dg.slice(ini).join(''):'',lng=ini<0&&r!==0;
+  rot(500,100,p+' ÷ '+q+' =',K.fg,'left',20,1);const s=I+','+pre;mono(500,140,s+(per+per+per)+'…',K.e,22);
+  if(per){g.font='22px ui-monospace,Menlo,Consolas,monospace';const w0=g.measureText('0').width,x0=500+w0*s.length;g.strokeStyle=K.e;g.lineWidth=2.5;g.beginPath();g.moveTo(x0,124);g.lineTo(x0+w0*per.length-3,124);g.stroke();rot(x0,175,'período: '+per,K.e,'left',14,1)}
+  if(!dg.length)mono(500,140,String(I),K.e,22);
+  equa(TX`\text{resto}\cdot 10=\text{algarismo}\cdot q+\text{novo resto}`,TX`\frac{${p}}{${q}}=`+(dg.length?I+','+pre+(per?'\\overline{'+per+'}':'')+(lng?'\\dots':''):I))}}
+);
+
+// ---------- Lista 4 e 5: funções afins e quadráticas; Lista 6, questão 6: inversa no gráfico ----------
+const PJ=[{nm:'avião (questão 5)',xl:'passageiros n',yl:'preço por passageiro',L:n=>1800-10*n,x1:100,ini:60,st:1,v:90,tx:TX`R(n)=n\,(800+10\,(100-n))=n\,(1800-10n)`},
+ {nm:'sorvete (questão 6)',xl:'preço da caixa p',yl:'caixas vendidas',L:p=>1100-40*p,x1:27.5,ini:18,st:.25,v:13.75,tx:TX`R(p)=p\,(300+40\,(20-p))=p\,(1100-40p)`},
+ {nm:'orquestra (questão 7)',xl:'preço do ingresso p',yl:'público',L:p=>1200-100*p,x1:12,ini:9,st:.25,v:6,tx:TX`R(p)=p\,(300+100\,(9-p))=p\,(1200-100p)`}];
+const PE=[['1a',2,2,-4],['1b',-3,1,0],['1c',1,-4,14],['1d',3,-18,15],['1e',-1,4,-3],['1f',1,0,-9],['2a',1,-8,23],['2b',3,30,48]];
+const PF=[[-8,6],[-5,4],[-4,2],[-1,0],[1,-2],[7,-3]],lin=(P,x)=>{for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];if(x>=Math.min(a[0],b[0])-1e-9&&x<=Math.max(a[0],b[0])+1e-9)return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return NaN};
+const PFi=PF.map(p=>[p[1],p[0]]).reverse();
+const IR=x=>x<=900?0:x<=1800?.15*x-135:.25*x-315,ALC=x=>x<=3?60*x:180+54*(x-3),CP=n=>n*(n<20?.1:n<50?.08:.06),CP2=n=>.1*Math.min(n,19)+.08*Math.max(0,Math.min(n,49)-19)+.06*Math.max(0,n-49);
+
+U1.cenas.push(
+ {id:'afim',n:['P₁','P₂','inclinação a','b = f(0)','raiz'],t:'Função afim: inclinação a partir de dois pontos, coeficiente b e raiz',p:[
+  'Lista 4, parte um. A função afim f(x) = ax + b tem como gráfico uma reta; a lista chama o coeficiente a de inclinação ou declividade. Questão 1: arraste os pontos P₁ e P₂ (eles ficam em coordenadas inteiras e começam em (1; 3) e (3; 7), o item a). A inclinação é a variação de y dividida pela variação de x entre os dois pontos.',
+  'Questões 2 e 3: com a inclinação a e um ponto (x₁; y₁), o coeficiente b sai de y₁ = a · x₁ + b, ou seja, b = y₁ − a · x₁. No gráfico, b é a altura em que a reta corta o eixo y, o valor f(0).',
+  'Questão 4: a raiz de f é o valor de x com f(x) = 0, o ponto em que a reta corta o eixo x: x = −b ÷ a. Com a = 0 a reta é horizontal e não tem raiz (se b ≠ 0) ou é o próprio eixo x (se b = 0).'],
+ d(){painel();plano(-3,8,-4,10,{sx:1,sy:1});const sn=(x,y)=>[Math.round(x),Math.round(y)],A=arr('P1',1,3,{c:K.a,fx:sn}),B=arr('P2',3,7,{c:K.b,fx:sn}),[x1,y1]=A,[x2,y2]=B;
+  nome(x1,y1,'P₁ = ('+nf(x1)+'; '+nf(y1)+')',K.a,'right',-10,-12);nome(x2,y2,'P₂ = ('+nf(x2)+'; '+nf(y2)+')',K.b,'left',10,-12);
+  if(x1===x2){rot(70,34,'x₁ = x₂: a reta é vertical e não é gráfico de função afim',K.d,'left',15,1);equa(TX`f(x)=ax+b`,TX`x_1=x_2=${x1}:\ \text{reta vertical}`);return}
+  const dx=x2-x1,dy=y2-y1,a=Q(dy,dx),b=Q(y1*dx-dy*x1,dx),av=dy/dx,bv=b[0]/b[1];corta(()=>fn(x=>av*x+bv,K.e));
+  seg(x1,y1,x2,y1,K.c,2.5,[5,4]);seg(x2,y1,x2,y2,K.d,2.5,[5,4]);nome((x1+x2)/2,y1,'Δx = '+nf(dx),K.c,'center',0,dy>0?18:-18);nome(x2,(y1+y2)/2,'Δy = '+nf(dy),K.d,dx>0?'left':'right',dx>0?10:-10,0);
+  rot(70,34,'inclinação a = Δy ÷ Δx = '+nf(dy)+' ÷ '+nf(dx)+' = '+qs(a)+(a[1]>1?' ≈ '+fmt(av):''),K.e,'left',15,1);
+  const fs='f(x) = '+(a[0]===0?'':qs(a)+'x')+(b[0]===0&&a[0]!==0?'':(a[0]===0?qs(b):(b[0]<0?' − ':' + ')+qs([Math.abs(b[0]),b[1]])));
+  if(S>=1){pt(0,bv,K.c,'',6);nome(0,bv,'b = f(0) = '+qs(b),K.c,'left',10,-12);rot(70,60,fs,K.e,'left',15,1)}
+  let rt='';if(S===2){if(a[0]!==0){const r=Q(-b[0]*a[1],b[1]*a[0]),rv=r[0]/r[1];rt=TX`x=-\frac{b}{a}=${qt(r)}`;if(rv>-3&&rv<8){pt(rv,0,K.d,'',6);nome(rv,0,'raiz x = '+qs(r),K.d,'center',0,22)}else rot(70,86,'raiz x = '+qs(r)+' (fora do desenho)',K.d,'left',15,1)}else rot(70,86,'a = 0: '+(b[0]?'sem raiz':'f(x) = 0 para todo x'),K.d,'left',15,1)}
+  equa(S===0?TX`a=\frac{\Delta y}{\Delta x}=\frac{y_2-y_1}{x_2-x_1}`:S===1?TX`b=y_1-a\,x_1`:TX`f(x)=0\ \Leftrightarrow\ x=-\frac{b}{a}`,
+   S===0?TX`a=\frac{${y2}-${fp(y1)}}{${x2}-${fp(x1)}}=${qt(a)}`:TX`b=${y1}-${qt(a)}\cdot ${fp(x1)}=${qt(b)}\q `+fs.replace('f(x) = ','f(x)=').replace(/−/g,'-').replace(/(\d+)\/(\d+)/g,'\\frac{$1}{$2}')+(rt?'\\q '+rt:''))}},
+
+ {id:'locadora',n:['A(x) = 100 + x','B(x) = 200 + 0,8x','ponto de encontro','2 · A(x)'],t:'Duas funções afins: qual locadora é mais barata; o táxi com o percurso dobrado',p:[
+  'Lista 4, parte dois, questão 6. A locadora A cobra 1 real por quilômetro mais 100 reais fixos: A(x) = 100 + x, com x em quilômetros. A locadora B cobra 0,80 real por quilômetro mais 200 reais fixos: B(x) = 200 + 0,8x. Arraste x pelo eixo.',
+  'As retas se encontram onde A(x) = B(x): 100 + x = 200 + 0,8x, ou seja, 0,2x = 100 e x = 500. À esquerda de 500 km a reta de A está abaixo (A é mais barata); à direita, a reta de B está abaixo. É a resposta da lista: A se e somente se rodar menos de 500 km.',
+  'Questão 1 (táxi), com o preço da locadora A no lugar do preço do táxi: dobrar o percurso de x para 2x muda o custo de A(x) para A(2x) = 100 + 2x, que é menor que 2 · A(x) = 200 + 2x. A diferença é a taxa fixa de 100 reais, que entra uma vez só. Por isso o custo da corrida dobrada é menor que o dobro.'],
+ d(){painel(64,18,18,40);plano(0,1000,0,1300,{sx:100,sy:200,x:'x (km)',y:'R$'});const A=x=>100+x,B=x=>200+.8*x,xm=S===2?500:1000,x=arr('km'+(S===2?2:''),300,0,{fx:u=>[Math.round(clamp(u,0,xm)/10)*10,0]})[0];
+  fn(A,K.a,0,1000);fn(B,K.b,0,1000);nome(980,A(980),'A(x) = 100 + x',K.a,'right',0,-14);nome(980,B(980),'B(x) = 200 + 0,8x',K.b,'right',0,18);
+  if(S<2){seg(x,0,x,Math.max(A(x),B(x)),K.mut,1,[3,3]);pt(x,A(x),K.a,'',5);pt(x,B(x),K.b,'',5);rot(80,34,'x = '+x+' km:   A = R$ '+fmt(A(x),0)+'   B = R$ '+fmt(B(x),0)+'   →   '+(A(x)<B(x)?'A é mais barata':A(x)>B(x)?'B é mais barata':'mesmo preço'),K.fg,'left',15,1)}
+  if(S===1){pt(500,600,K.d,'',7);nome(500,600,'ponto de encontro (500; 600)',K.d,'left',10,-18);txt(250,1180,'A mais barata',K.a,'center',15,1);txt(750,1180,'B mais barata',K.b,'center',15,1);seg(500,0,500,1300,K.d,1,[5,4])}
+  if(S===2){pt(x,A(x),K.a,'',5);pt(2*x,A(2*x),K.a,'',6);pt(2*x,2*A(x),K.d,'',6);seg(2*x,A(2*x),2*x,2*A(x),K.d,3);nome(2*x,2*A(x),'2 · A(x) = '+fmt(2*A(x),0),K.d,'left',10,-8);nome(2*x,A(2*x),'A(2x) = '+fmt(A(2*x),0),K.a,'left',10,14);
+   nome(2*x,(A(2*x)+2*A(x))/2,'diferença 100',K.d,'right',-10,0);rot(80,34,'x = '+x+' km:  A(x) = '+fmt(A(x),0)+'   A(2x) = '+fmt(A(2*x),0)+' < 2 · A(x) = '+fmt(2*A(x),0),K.fg,'left',15,1)}
+  equa(S===0?TX`A(x)=100+x\q B(x)=200+0{,}8x`:S===1?TX`100+x=200+0{,}8x\ \Leftrightarrow\ 0{,}2x=100\ \Leftrightarrow\ x=500`:TX`A(2x)=100+2x<200+2x=2\,A(x)`,S<2?TX`x=${x}:\q A(${x})=${A(x)}\q B(${x})=${fmt(B(x),0)}`:TX`x=${x}:\q A(${2*x})=${A(2*x)}<${2*A(x)}=2\,A(${x})`)}},
+
+ {id:'escala',n:['escala linear','escala °C','escala °N','volume V(t)','idade i'],t:'Escalas lineares e modelos afins: escala, temperatura, caixa d’água, fórmula 95',p:[
+  'Lista 4, parte dois, questão 2. A escala vai de 17 a 59 e tem 8 intervalos iguais. Escala linear: intervalos de mesmo comprimento correspondem à mesma variação de valor, 42 ÷ 8 = 5,25 por intervalo. O ponto assinalado na lista é a terceira marca depois do 17: 17 + 3 · 5,25 = 32,75. Arraste a seta.',
+  'Questão 3. A escala N tem 0 °N = 18 °C e 100 °N = 43 °C. A correspondência é afim: 25 °C de variação correspondem a 100 °N, então N = (C − 18) · 100 ÷ 25 = 4 · (C − 18). A água ferve a 100 °C, que dá 4 · 82 = 328 °N. Arraste o ponto na escala °C.',
+  'Questão 4. A caixa tem 1000 litros ao meio-dia e 850 litros às 6 da tarde: perde 150 litros em 6 horas, 25 litros por hora. O volume t horas depois do meio-dia é V(t) = 1000 − 25t. Metade da caixa, 500 litros, dá t = 20: 20 horas depois do meio-dia são 8 horas da manhã seguinte. Arraste t.',
+  'Questão 5. Quem começa a trabalhar com 25 anos tem, com a idade i, i − 25 anos de serviço. A soma é i + (i − 25) = 2i − 25, que chega a 95 em i = 60. Arraste i.'],
+ d(){if(S===0){tela();const x0=150,x1=650,y=200,k=barra('tk',x0,x1,300,0,8,3,K.d,1),v=17+5.25*k;seg(x0,y,x1,y,K.fg,2);
+   for(let j=0;j<=8;j++){const x=x0+62.5*j;seg(x,y-12,x,y+12,K.fg,2);rot(x,y+30,fmt(17+5.25*j,2),K.mut,'center',11)}rot(x0,y-34,'17',K.fg,'center',17,1);rot(x1,y-34,'59',K.fg,'center',17,1);
+   seta(x0+62.5*k,288,x0+62.5*k,y+14,K.d,'',2.5);rot(400,90,'escala linear: (59 − 17) ÷ 8 = 5,25 por intervalo',K.fg,'center',15,1);rot(400,380,k+' intervalos: 17 + '+k+' · 5,25 = '+fmt(v,2),K.d,'center',18,1);
+   equa(TX`\text{valor}=17+k\cdot\frac{59-17}{8}=17+5{,}25\,k`,TX`k=${k}:\q 17+${k}\cdot 5{,}25=${fmt(v,2)}`);return}
+  if(S===1){TL();const py=C=>430-(C+20)*380/130,P=arr('tc',300,H-py(100),{c:K.d,fx:(x,y)=>[300,clamp(y,H-430,H-50)]}),yy=H-P[1],Cv=(430-yy)*130/380-20,N=4*(Cv-18);tela();
+   seg(300,50,300,430,K.fg,2);seg(520,50,520,430,K.fg,2);for(let C=-20;C<=110;C+=10){seg(294,py(C),306,py(C),K.fg,1.5);rot(286,py(C),String(C).replace('-','−'),K.mut,'right',11)}
+   for(let N2=-100;N2<=300;N2+=100){const C=N2/4+18;seg(514,py(C),526,py(C),K.fg,1.5);rot(534,py(C),String(N2).replace('-','−'),K.mut,'left',11)}
+   [[18,'0 °N = 18 °C'],[43,'100 °N = 43 °C'],[100,'100 °C = 328 °N']].forEach(([C,s])=>{seg(300,py(C),520,py(C),K.c,1,[4,4]);rot(640,py(C),s,K.c,'left',13,1)});
+   seg(300,yy,520,yy,K.d,2.5);pt(520,yy,K.d,'',6);rot(300,30,'escala °C',K.fg,'center',15,1);rot(520,30,'escala °N',K.fg,'center',15,1);rot(410,yy-14,fmt(Cv,1)+' °C  =  '+fmt(N,1)+' °N',K.d,'center',14,1);
+   equa(TX`N=4\,(C-18)`,TX`C=${fmt(Cv,1)}:\q N=4\cdot(${fmt(Cv,1)}-18)=${fmt(N,1)}`);return}
+  if(S===2){painel(70,20,20,40);plano(0,24,0,1100,{sx:2,sy:100,x:'t (horas depois do meio-dia)',y:'litros'});const Vt=t=>1000-25*t,t=arr('tcx',6,0,{fx:u=>[Math.round(clamp(u,0,24)*2)/2,0]})[0];
+   fn(Vt,K.a,0,24);nome(2,Vt(2),'volume V(t)',K.a,'left',8,-14);[[0,1000],[6,850],[20,500]].forEach(p=>pt(p[0],p[1],K.c,'',5));nome(6,850,'18 h: 850 L',K.c,'left',8,-14);nome(20,500,'8 h do dia seguinte: 500 L',K.c,'right',-10,-14);
+   seg(t,0,t,Vt(t),K.d,1.5,[3,3]);pt(t,Vt(t),K.d,'',6);const hr=(12+t)%24;rot(90,440,'t = '+fmt(t,1)+' h ('+(Math.floor(hr)+'h'+(hr%1?'30':'00'))+(12+t>=24?' do dia seguinte':'')+'):  V = '+fmt(Vt(t),1)+' litros',K.d,'left',15,1);
+   equa(TX`V(t)=1000-25t\q V(t)=500\ \Leftrightarrow\ t=20`,TX`V(${fmt(t,1)})=1000-25\cdot ${fmt(t,1)}=${fmt(Vt(t),1)}`);return}
+  painel(70,20,20,40);plano(20,75,0,130,{sx:5,sy:10,x:'idade i',y:'idade + anos de serviço'});const f=i=>2*i-25,i=arr('id5',40,0,{fx:u=>[Math.round(clamp(u,25,75)),0]})[0];
+  fn(f,K.a,25,75);seg(20,95,75,95,K.d,1.5,[6,4]);nome(21,95,'95',K.d,'left',0,-12);pt(60,95,K.d,'',6);nome(60,95,'i = 60',K.d,'left',10,12);seg(i,0,i,f(i),K.mut,1.5,[3,3]);pt(i,f(i),K.a,'',6);
+  rot(90,40,'i = '+i+':  '+i+' + ('+i+' − 25) = '+f(i)+(f(i)>=95?'   →   já atingiu 95':''),K.a,'left',15,1);equa(TX`i+(i-25)=2i-25=95\ \Leftrightarrow\ i=60`,TX`i=${i}:\q ${i}+${i-25}=${f(i)}`)}},
+
+ {id:'partes',n:['f(x)','0,15x','0,25x','parcela a deduzir','total pago'],t:'Funções afins por partes: imposto de renda e desconto por quantidade',p:[
+  'Lista 4, parte dois, questão 7. O imposto f(x) para uma base de cálculo de x reais (resposta da lista): 0 até 900; 0,15x − 135 de 900 a 1800; 0,25x − 315 acima de 1800. O gráfico tem três partes: uma constante (zero) e duas funções afins. Arraste x.',
+  'A parcela a deduzir. Na faixa de 15%, o imposto fica 135 reais abaixo da reta tracejada 0,15x; na faixa de 25%, fica 315 reais abaixo da reta tracejada 0,25x. A lista diz: a parcela a deduzir é o coeficiente b da função afim, com o sinal trocado. Com essas parcelas o gráfico não salta: 0,15 · 900 − 135 = 0 e 0,15 · 1800 − 135 = 0,25 · 1800 − 315 = 135.',
+  'Questão 8. O quilo da alcatra custa 60 reais, com 10% de desconto na quantidade que passa de 3 kg. O total pago por x kg é 60x até 3 kg e 180 + 54 · (x − 3) acima de 3 kg: a inclinação cai de 60 para 54. A reta horizontal em 450 reais encontra o gráfico em x = 8 kg (180 + 54 · 5 = 450), a resposta da lista. Arraste x.'],
+ d(){if(S<2){painel(64,18,18,40);plano(0,3000,0,500,{sx:500,sy:100,x:'base de cálculo x (R$)',y:'imposto (R$)'});const x=arr('xir',1400,0,{fx:u=>[Math.round(clamp(u,0,3000)/10)*10,0]})[0];
+   if(S===1)corta(()=>{fn(u=>.15*u,K.c,0,1800,1.8,[6,4]);fn(u=>.25*u,K.e,1800,3000,1.8,[6,4])});fn(IR,K.a,0,3000,3);nome(2600,IR(2600),'f(x)',K.a,'left',8,14);
+   [900,1800].forEach(u=>seg(u,0,u,500,K.mut,1,[3,4]));seg(x,0,x,IR(x),K.mut,1.5,[3,3]);pt(x,IR(x),K.d,'',6);
+   const fx=x<=900?'0':x<=1800?'0,15 · '+x+' − 135':'0,25 · '+x+' − 315';rot(80,34,'x = R$ '+x+':   f(x) = '+fx+' = R$ '+fmt(IR(x),2),K.d,'left',15,1);
+   if(S===1){nome(1700,.15*1700,'0,15x',K.c,'right',-6,-10);nome(2900,.25*2900>500?480:.25*2900,'0,25x',K.e,'right',-6,-10);
+    if(x>900){const t=x<=1800?.15*x:.25*x,dd=x<=1800?135:315;if(t<=500){seg(x,IR(x),x,t,K.d,3);nome(x,(t+IR(x))/2,'parcela a deduzir = '+dd,K.d,'right',-10,0)}}
+    rot(80,60,'f(900) = 0      f(1800) = 0,15 · 1800 − 135 = 0,25 · 1800 − 315 = 135',K.fg,'left',14,1)}
+   equa(TX`f(x)=\begin{cases}0&0\le x\le 900\\0{,}15x-135&900<x\le 1800\\0{,}25x-315&x>1800\end{cases}`,TX`f(${x})=${fx.replace(/·/g,'\\cdot').replace(/−/g,'-')}=${fmt(IR(x),2)}`);return}
+  painel(64,18,18,40);plano(0,10,0,600,{sx:1,sy:100,x:'quantidade x (kg)',y:'R$'});const x=arr('xal',5,0,{fx:u=>[Math.round(clamp(u,0,10)*10)/10,0]})[0];
+  fn(u=>60*u,K.mut,3,10,1.5,[6,4]);fn(ALC,K.a,0,10,3);nome(9.8,ALC(9.8),'total pago',K.a,'right',0,18);nome(8.4,504,'sem desconto: 60x',K.mut,'right',0,-14);seg(0,450,10,450,K.d,1.5,[6,4]);pt(8,450,K.d,'',6);nome(8,450,'8 kg: R$ 450',K.d,'left',10,16);
+  seg(x,0,x,ALC(x),K.mut,1.5,[3,3]);pt(x,ALC(x),K.e,'',6);rot(80,34,'x = '+fmt(x,1)+' kg:   total = '+(x<=3?'60 · '+fmt(x,1):'180 + 54 · '+fmt(x-3,1))+' = R$ '+fmt(ALC(x),2),K.e,'left',15,1);
+  equa(TX`T(x)=\begin{cases}60x&0\le x\le 3\\180+54\,(x-3)&x>3\end{cases}\q T(x)=450\ \Leftrightarrow\ x=8`,TX`T(${fmt(x,1)})=${fmt(ALC(x),2)}`)}},
+
+ {id:'copias',n:['custo de n cópias','R$ 1,90','tabela proposta'],t:'Função definida por faixas: a tabela da copiadora',p:[
+  'Lista 4, parte dois, questão 9. Preço por cópia: R$ 0,10 de 1 a 19 cópias, R$ 0,08 de 20 a 49, R$ 0,06 de 50 em diante. O custo de n cópias é n vezes o preço da faixa de n. Cada ponto é um valor de n (o custo só está definido para n natural). Arraste n.',
+  'A distorção apontada na resposta da lista: 19 cópias custam 19 · 0,10 = R$ 1,90, e 20 cópias custam 20 · 0,08 = R$ 1,60. Os pontos vermelhos ficam abaixo da linha de R$ 1,90: de 20 a 23 cópias o custo é menor que o de 19 (23 cópias: R$ 1,84). O mesmo acontece depois da 49ª cópia (R$ 3,92): 50 cópias custam R$ 3,00, e de 50 a 65 cópias o custo é menor que o de 49.',
+  'A tabela proposta na resposta da lista: R$ 0,10 por cópia pelas primeiras 19, R$ 0,08 por cópia adicional até 49 e R$ 0,06 por cópia adicional a partir da 50ª. O custo (pontos verdes) vira uma função afim por partes que só cresce: cada cópia a mais aumenta o custo.'],
+ d(){painel(64,18,18,40);plano(0,70,0,S===2?6:5,{sx:10,sy:1,x:'n (cópias)',y:'custo (R$)'});const n=arr('nc',23,0,{fx:u=>[Math.round(clamp(u,1,70)),0]})[0];
+  if(S===1){seg(0,1.9,70,1.9,K.d,1.5,[6,4]);seg(0,3.92,70,3.92,K.d,1.5,[6,4]);nome(1,1.9,'R$ 1,90',K.d,'left',0,-12);nome(1,3.92,'R$ 3,92',K.d,'left',0,-12)}
+  for(let k=1;k<=70;k++){const ch=S===1&&((k>=20&&k<=23)||(k>=50&&k<=65));g.globalAlpha=S===2?.35:1;pt(k,CP(k),ch?K.d:K.a,'',ch?4:2.8);g.globalAlpha=1;if(S===2)pt(k,CP2(k),K.c,'',2.8)}
+  nome(10,CP(10),'custo de n cópias',K.a,'left',6,-16);if(S===2)nome(60,CP2(60),'tabela proposta',K.c,'right',-8,-16);
+  seg(n,0,n,Math.max(CP(n),S===2?CP2(n):0),K.mut,1,[3,3]);pt(n,CP(n),K.e,'',6);const pr=n<20?'0,10':n<50?'0,08':'0,06';
+  rot(80,34,'n = '+n+':   '+n+' · '+pr+' = R$ '+fmt(CP(n),2)+(S===2?'      tabela proposta: R$ '+fmt(CP2(n),2):''),K.e,'left',15,1);
+  equa(S<2?TX`c(n)=\begin{cases}0{,}10\,n&1\le n\le 19\\0{,}08\,n&20\le n\le 49\\0{,}06\,n&n\ge 50\end{cases}`:TX`c_2(n)=0{,}10\cdot\min(n,19)+0{,}08\cdot\max(0,\min(n,49)-19)+0{,}06\cdot\max(0,n-49)`,
+   S===1?TX`c(19)=1{,}90>c(23)=1{,}84\q c(49)=3{,}92>c(50)=3{,}00`:TX`c(${n})=${fmt(CP(n),2)}`+(S===2?TX`\q c_2(${n})=${fmt(CP2(n),2)}`:''))}},
+
+ {id:'parab',n:['vértice','eixo de simetria','f(0) = c','raízes'],t:'Parábola: vértice, eixo de simetria, raízes e a forma a(x − x_v)² + y_v',p:[
+  'Lista 5, questões 1 e 2. Arraste a barra para escolher uma das funções da lista. O gráfico de f(x) = ax² + bx + c é uma parábola. O vértice é o ponto mais baixo do gráfico (a > 0) ou o mais alto (a < 0). A reta vertical que passa pelo vértice é o eixo de simetria: os dois lados do gráfico são reflexos um do outro nessa reta. O gráfico corta o eixo y no ponto (0; c).',
+  'Completando o quadrado: ax² + bx + c = a(x − x_v)² + y_v, com x_v = −b ÷ (2a) e y_v = f(x_v), as coordenadas do vértice. (A lista, na questão 2, escreve essa forma como a(x − b)² + c; aqui os dois números se chamam x_v e y_v, porque b e c já são os coeficientes de ax² + bx + c.) y_v é o valor mínimo de f se a > 0 e o valor máximo se a < 0.',
+  'As raízes são os x com f(x) = 0: a(x − x_v)² = −y_v, então x = x_v ± √(−y_v ÷ a). Elas existem quando −y_v ÷ a ≥ 0 e ficam à mesma distância do eixo de simetria. Nos itens 1c e 2a, −y_v ÷ a < 0: o gráfico não corta o eixo x.'],
+ d(){tela();const k=barra('ex',60,330,472,0,7,0,K.e,1),[it,a,b,c]=PE[k],f=x=>a*x*x+b*x+c,xv=Q(-b,2*a),yv=Q(4*a*c-b*b,4*a),xvv=-b/(2*a),yvv=f(xvv),D=b*b-4*a*c;
+  rot(350,472,'item '+it+':   f(x) = '+pc(a,b,c),K.e,'left',15,1);const hw=Math.max(2.5,D>0?Math.sqrt(D)/(2*Math.abs(a))+1.2:2.5);let x0=Math.min(xvv-hw,-.8),x1=Math.max(xvv+hw,.8);
+  const ys=[yvv,0,f(x0),f(x1)];if(x0<=0&&x1>=0)ys.push(c);let y0=Math.min(...ys),y1=Math.max(...ys);const pd=(y1-y0)*.1;y0-=pd;y1+=pd;
+  painel(60,20,40,86);plano(x0,x1,y0,y1);fn(f,K.a);seg(xvv,y0,xvv,y1,K.mut,1.5,[6,4]);nome(xvv,y1,'eixo de simetria x = '+qs(xv),K.mut,xvv>(x0+x1)/2?'right':'left',xvv>(x0+x1)/2?-8:8,14);
+  pt(xvv,yvv,K.d,'',6);nome(xvv,yvv,'vértice ('+qs(xv)+'; '+qs(yv)+')',K.d,'left',10,a>0?18:-16);if(x0<=0&&x1>=0){pt(0,c,K.c,'',6);nome(0,c,'f(0) = c = '+nf(c),K.c,'left',10,a>0?-12:14)}
+  if(S>=1){seg(x0,yvv,x1,yvv,K.d,1,[3,4]);rot(80,34,'f(x) = '+nf(a)+'(x '+(xvv<0?'+ '+qs([-xv[0],xv[1]]):'− '+qs(xv))+')² '+(yvv<0?'− '+qs([-yv[0],yv[1]]):'+ '+qs(yv))+'      valor '+(a>0?'mínimo':'máximo')+' y_v = '+qs(yv),K.d,'left',15,1)}
+  let rt='';if(S===2){if(D>=0){const s=Math.sqrt(D),r1=Number.isInteger(s)?Q(-b-s,2*a):null,r2=Number.isInteger(s)?Q(-b+s,2*a):null,v1=(-b-s)/(2*a),v2=(-b+s)/(2*a);
+    [v1,v2].forEach((v,i)=>{pt(v,0,K.b,'',6)});nome(Math.min(v1,v2),0,'raízes',K.b,'right',-8,a>0?-14:14);
+    const rs=r1?[r1,r2].sort((p,q)=>p[0]/p[1]-q[0]/q[1]).map(qs):[fmt(Math.min(v1,v2)),fmt(Math.max(v1,v2))];rot(80,60,'raízes: x = '+rs[0]+' e x = '+rs[1],K.b,'left',15,1);rt=TX`\q x=${rs[0].replace('−','-').replace(/(\d+)\/(\d+)/,'\\frac{$1}{$2}')}\ \text{e}\ x=${rs[1].replace('−','-').replace(/(\d+)\/(\d+)/,'\\frac{$1}{$2}')}`}
+   else{rot(80,60,'−y_v ÷ a = '+qs(Q(-yv[0],yv[1]*a))+' < 0: sem raízes reais',K.b,'left',15,1);rt=TX`\q -\frac{y_v}{a}<0:\ \text{sem raízes reais}`}}
+  equa(S===0?TX`f(x)=ax^2+bx+c\q x_v=-\frac{b}{2a}\q y_v=f(x_v)`:S===1?TX`ax^2+bx+c=a\,(x-x_v)^2+y_v`:TX`x=x_v\pm\sqrt{-\frac{y_v}{a}}`,
+   TX`f(x)=${ptx(a,b,c)}=${a===1?'':a}\left(x${xvv<0?'+'+qt([-xv[0],xv[1]]):'-'+qt(xv)}\right)^2${yvv<0?'':'+'}${qt(yv)}\q x_v=${qt(xv)}\q y_v=${qt(yv)}`+rt)}},
+
+ {id:'sinais',n:['concavidade','(0; c)','reta tangente em x = 0'],t:'Sinais de a, b e c no gráfico de ax² + bx + c',p:[
+  'Lista 5, questão 3. f(x) = ax² + bx + c. Arraste as três barras. O sinal de a decide a concavidade: com a > 0, os dois ramos sobem (concavidade para cima); com a < 0, descem (concavidade para baixo).',
+  'O sinal de c: c = f(0) é a altura em que o gráfico corta o eixo y (ponto verde). Acima do eixo x, c > 0; abaixo, c < 0.',
+  'O sinal de b, pela dica da lista (usar a derivada): f′(x) = 2ax + b, então f′(0) = b. O número b é a inclinação da reta tangente ao gráfico no ponto (0; c) (reta rosa). b > 0 quando o gráfico sobe ao passar pelo eixo y, b < 0 quando desce.',
+  'Os três gráficos da questão 3, com números escolhidos para dar a mesma forma. Respostas da lista: (a) a −, b +, c +; (b) a +, b +, c −; (c) a +, b −, c +. Arraste a barra para trocar o gráfico.'],
+ d(){tela();let a,b,c;const G=[[-1,1,2,'(a)'],[1,.5,-2,'(b)'],[1,-2,2.5,'(c)']];
+  if(S<3){a=barra('sa',60,230,472,-2,2,1,K.a,.1);b=barra('sb',310,480,472,-3,3,-1.5,K.d,.1);c=barra('sc',560,730,472,-3,3,1,K.c,.1);rot(60,446,'a = '+fmt(a,1),K.a,'left',14,1);rot(310,446,'b = '+fmt(b,1),K.d,'left',14,1);rot(560,446,'c = '+fmt(c,1),K.c,'left',14,1);if(Math.abs(a)<.05)a=.05}
+  else{const k=barra('sg',60,300,472,0,2,0,K.e,1);[a,b,c]=G[k];rot(320,472,'gráfico '+G[k][3]+' da lista',K.e,'left',15,1)}
+  painel(60,20,30,96);plano(-4,4,-4,5,{sx:1,sy:1});const f=x=>a*x*x+b*x+c,sg=v=>v>0?'+':v<0?'−':'0';corta(()=>fn(f,K.a));
+  rot(80,34,'concavidade '+(a>0?'para cima: a > 0':'para baixo: a < 0'),K.a,'left',15,1);
+  if(S>=1||S===3){pt(0,c,K.c,'',6);nome(0,c,'(0; c), c = '+fmt(c,1),K.c,'left',10,-14)}
+  if(S>=2){corta(()=>fn(x=>b*x+c,K.d,-4,4,2,[7,5]));nome(2.2,b*2.2+c,'reta tangente em x = 0, inclinação b = '+fmt(b,1),K.d,'left',6,-10)}
+  rot(80,60,'sinais:  a '+sg(a)+'   b '+sg(b)+'   c '+sg(c),K.fg,'left',15,1);
+  equa(TX`f(x)=ax^2+bx+c\q f(0)=c\q f'(x)=2ax+b\q f'(0)=b`,TX`f(x)=${fmt(a,1)}\,x^2${b<0?'':'+'}${fmt(b,1)}\,x${c<0?'':'+'}${fmt(c,1)}\q a\ ${sg(a)}\q b\ ${sg(b)}\q c\ ${sg(c)}`)}},
+
+ {id:'convexa',n:['corda','ponto médio da corda','f((x₁ + x₂) ÷ 2)','diferença'],t:'Com a > 0, a parábola fica abaixo de suas cordas',p:[
+  'Lista 5, questão 4. Arraste os pontos de abscissas x₁ e x₂ do gráfico de f(x) = ax² + 0,4x + 0,5. O segmento que liga (x₁; f(x₁)) a (x₂; f(x₂)) é uma corda do gráfico.',
+  'No ponto médio da corda, a altura é (f(x₁) + f(x₂)) ÷ 2. No gráfico, na mesma abscissa (x₁ + x₂) ÷ 2, a altura é f((x₁ + x₂) ÷ 2). A diferença entre as duas é a · (x₁ − x₂)² ÷ 4, que é maior ou igual a 0 quando a > 0: é a desigualdade da questão. Interpretação geométrica: com a > 0, o ponto médio de toda corda fica acima do gráfico (ou sobre ele, quando x₁ = x₂).',
+  'Arraste a barra de a para um valor negativo: a diferença a · (x₁ − x₂)² ÷ 4 fica negativa, a desigualdade se inverte e o ponto médio da corda fica abaixo do gráfico.'],
+ d(){tela();const a=S===2?barra('ac',60,360,472,-1.5,1.5,.8,K.e,.1):.8;if(S===2)rot(380,472,'a = '+fmt(a,1),K.e,'left',15,1);painel(60,20,30,S===2?86:40);plano(-3,3,-3,6,{sx:1,sy:1});
+  const f=x=>a*x*x+.4*x+.5,fx=u=>{const x=clamp(u,-2.9,2.9);return[x,f(x)]};['x1','x2'].forEach(k=>{if(ST[k])ST[k][1]=f(ST[k][0])});
+  corta(()=>fn(f,K.a));const x1=arr('x1',-2,f(-2),{c:K.a,fx})[0],x2=arr('x2',1.5,f(1.5),{c:K.b,fx})[0],f1=f(x1),f2=f(x2),m=(x1+x2)/2,mc=(f1+f2)/2,fm=f(m),df=a*(x1-x2)**2/4;
+  nome(x1,f1,'x₁',K.a,'right',-12,-10);nome(x2,f2,'x₂',K.b,'left',12,-10);seg(x1,f1,x2,f2,K.e,2.5);nome((x1+x2)/2+(x2-x1)*.3,f1+(f2-f1)*.8,'corda',K.e,'left',8,-12);
+  if(S>=1){seg(m,mc,m,fm,K.d,3);pt(m,mc,K.e,'',6);pt(m,fm,K.a,'',6);nome(m,mc,'ponto médio da corda: '+fmt(mc),K.e,'left',10,df>=0?-12:12);nome(m,fm,'f((x₁ + x₂) ÷ 2) = '+fmt(fm),K.a,'left',10,df>=0?14:-14);
+   rot(80,34,'diferença = '+fmt(mc)+' − '+fmt(fm)+' = '+fmt(df,3)+'   =   a · (x₁ − x₂)² ÷ 4',df>=0?K.c:K.d,'left',15,1)}
+  equa(TX`\frac{f(x_1)+f(x_2)}{2}-f\Big(\frac{x_1+x_2}{2}\Big)=\frac{a\,(x_1-x_2)^2}{4}`,TX`\frac{${fmt(f1)}+${fp(f2)}}{2}-${fp(fm)}=${fmt(df,3)}=\frac{${fmt(a,1)}\cdot(${fmt(x1)}-${fp(x2)})^2}{4}`)}},
+
+ {id:'receita',n:['receita','vértice'],t:'Receita máxima: avião, sorvete e orquestra',p:[
+  'Lista 5, questão 5. Com n passageiros (n ≤ 100), cada um paga 800 + 10 · (100 − n) reais: 800 mais 10 por lugar vago. À esquerda, o preço por passageiro em função de n é uma função afim decrescente; a receita da empresa (a lista fala em rentabilidade) é a área do retângulo de base n e altura igual ao preço. À direita, a receita R(n) = n · (1800 − 10n) é uma função quadrática com a < 0, e o máximo fica no vértice: n = 90 passageiros. Arraste n.',
+  'Questão 6. Com a caixa a p reais, João vende 300 + 40 · (20 − p) = 1100 − 40p caixas (40 caixas a mais por real de desconto). Receita: R(p) = p · (1100 − 40p). As raízes são p = 0 e p = 27,5, e o vértice fica no ponto médio delas: p = 13,75 reais. Arraste p.',
+  'Questão 7. Com o ingresso a p reais, o público é 300 + 100 · (9 − p) = 1200 − 100p. Receita: R(p) = p · (1200 − 100p), com raízes 0 e 12 e vértice em p = 6 reais. Arraste p.'],
+ d(){const P=PJ[S],R=x=>x*P.L(x),Rm=R(P.v);painel(70,440,40,50);plano(0,P.x1,0,P.L(0)*1.05,{x:P.xl,y:P.yl});const x=arr('rx'+S,P.ini,0,{c:K.e,fx:u=>[Math.round(clamp(u,0,P.x1)/P.st)*P.st,0]})[0];
+  fn(P.L,K.b,0,P.x1);ret(0,0,x,P.L(x),K.e,K.e,.25);pt(x,P.L(x),K.b,'',5);nome(x/2,P.L(x)/2,'receita = área',K.e,'center',0,0);
+  painel(470,20,40,50);plano(0,P.x1,0,Rm*1.18,{x:P.xl,y:'receita R'});fn(R,K.a,0,P.x1);seg(P.v,0,P.v,Rm,K.d,1.5,[5,4]);pt(P.v,Rm,K.d,'',6);nome(P.v,Rm,'vértice: '+fmt(P.v,P.st<1?2:0)+' → '+fmt(Rm,P.st<1?2:0),K.d,P.v>P.x1*.6?'right':'left',P.v>P.x1*.6?-8:8,-14);
+  seg(x,0,x,R(x),K.e,1.5,[3,3]);pt(x,R(x),K.e,'',6);
+  rot(70,20,P.nm+':  '+P.xl+' = '+fmt(x,P.st<1?2:0)+'   '+P.yl+' = '+fmt(P.L(x),0)+'   receita = '+fmt(R(x),P.st<1?2:0),K.fg,'left',14,1);
+  equa(P.tx+TX`\q\text{vértice em }${fmt(P.v,2)}`,TX`R(${fmt(x,2)})=${fmt(x,2)}\cdot ${fmt(P.L(x),0)}=${fmt(R(x),2)}\q R(${fmt(P.v,2)})=${fmt(Rm,2)}`)}},
+
+ {id:'invgraf',n:['gráfico de f','gráfico de f⁻¹','reta y = x','domínio de f','imagem de f'],t:'Função inversa lida no gráfico',p:[
+  'Lista 6, questão 6. O gráfico de f é formado por segmentos de reta entre os pontos (−8; 6), (−5; 4), (−4; 2), (−1; 0), (1; −2) e (7; −3), lidos no gráfico da lista. Arraste x pelo eixo x: a altura do gráfico em x é f(x). Itens a a c: f(−4) = 2, f(0) = −1, f(4) = −2,5.',
+  'f⁻¹(y) é o número x com f(x) = y. Arraste y pelo eixo y: a reta horizontal na altura y encontra o gráfico de f em um ponto só (f é decrescente), e a coordenada x desse ponto é f⁻¹(y). Itens d a j: f⁻¹(6) = −8, f⁻¹(4) = −5, f⁻¹(2) = −4, f⁻¹(0) = −1, f⁻¹(−1) = 0, f⁻¹(−2) = 1, f⁻¹(−3) = 7.',
+  'Itens k a n. O domínio de f é [−8; 7] (as coordenadas x dos pontos do gráfico) e a imagem de f é [−3; 6] (as coordenadas y). O gráfico de f⁻¹ é o gráfico de f refletido na reta y = x: os papéis de x e y se trocam, o domínio de f⁻¹ é [−3; 6] e a imagem de f⁻¹ é [−8; 7].'],
+ d(){painel();plano(-9,8,-9,8,{sx:1,sy:1});const f=x=>lin(PF,x),fi=y=>lin(PFi,y);g.strokeStyle=K.a;g.lineWidth=3;g.beginPath();PF.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));g.stroke();nome(-8,6,'gráfico de f',K.a,'left',8,-12);
+  if(S===0){const x=arr('xg',-4,0,{fx:u=>[Math.round(clamp(u,-8,7)*2)/2,0]})[0],y=f(x);seg(x,0,x,y,K.mut,1.5,[3,3]);seg(0,y,x,y,K.mut,1.5,[3,3]);pt(x,y,K.d,'',6);nome(x,y,'f('+fmt(x,1)+') = '+fmt(y,2),K.d,'left',10,-12);
+   equa(TX`f(-4)=2\q f(0)=-1\q f(4)=-2{,}5`,TX`f(${fmt(x,1)})=${fmt(y,2)}`);return}
+  if(S===1){const y=arr('yg',0,2,{fx:(u,v)=>[0,Math.round(clamp(v,-3,6)*2)/2]})[1],x=fi(y);seg(-9,y,8,y,K.d,1.5,[6,4]);seg(x,0,x,y,K.mut,1.5,[3,3]);pt(x,y,K.d,'',6);nome(x,y,'f⁻¹('+fmt(y,1)+') = '+fmt(x,2),K.d,'left',10,-12);
+   equa(TX`f^{-1}(y)=x\ \Leftrightarrow\ f(x)=y`,TX`f^{-1}(${fmt(y,1)})=${fmt(x,2)}\ \text{porque}\ f(${fmt(x,2)})=${fmt(y,1)}`);return}
+  seg(-9,-9,8,8,K.mut,1.5,[6,4]);nome(7.5,7.5,'reta y = x',K.mut,'right',-6,-10);g.strokeStyle=K.b;g.lineWidth=3;g.beginPath();PF.forEach((p,i)=>i?g.lineTo(X(p[1]),Y(p[0])):g.moveTo(X(p[1]),Y(p[0])));g.stroke();nome(-3,7,'gráfico de f⁻¹',K.b,'left',8,0);
+  alfa(ap(2),()=>{seg(-8,.35,7,.35,K.a,5);seg(-.35,-3,-.35,6,K.a,5);seg(-3,-.4,6,-.4,K.b,5);seg(.4,-8,.4,7,K.b,5)});nome(-8,.35,'domínio de f = [−8; 7]',K.a,'left',0,-14);nome(-.35,6,'imagem de f = [−3; 6]',K.a,'right',-10,0);
+  nome(6,-.4,'domínio de f⁻¹ = [−3; 6]',K.b,'left',6,16);nome(.4,-8,'imagem de f⁻¹ = [−8; 7]',K.b,'left',10,0);
+  equa(TX`\mathrm{Dom}\,f=[-8;\,7]\q \mathrm{Im}\,f=[-3;\,6]`,TX`\mathrm{Dom}\,f^{-1}=[-3;\,6]\q \mathrm{Im}\,f^{-1}=[-8;\,7]`)}}
+);
+
+// ---------- Lista 3: dedução ----------
+const fat=n=>{const m={};for(let p=2;p*p<=n;p++)while(n%p===0){m[p]=(m[p]||0)+1;n/=p}if(n>1)m[n]=(m[n]||0)+1;return m};
+const fstr=m=>Object.keys(m).map(p=>p+(m[p]>1?String(m[p]).replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]):'')).join(' · ')||'1';
+const ftx=m=>Object.keys(m).map(p=>p+(m[p]>1?'^{'+m[p]+'}':'')).join('\\cdot ')||'1';
+function colunas(x0,y0,grupos){const ps=[...new Set(grupos.flatMap(g2=>Object.keys(g2[1]).map(Number)))].sort((a,b)=>a-b);
+ grupos.forEach(([lab,m,dest],gi)=>{const gx=x0+gi*360;rot(gx,y0-200,lab,K.fg,'left',15,1);ps.forEach((p,i)=>{const e=m[p]||0,x=gx+i*44,h=e*22,c=e%2?K.d:K.c,hi=dest&&p===dest;
+  g.globalAlpha=.6;g.fillStyle=c;g.fillRect(x,y0-h,32,h);g.globalAlpha=1;if(hi){g.strokeStyle=K.fg;g.lineWidth=2.5;g.strokeRect(x-3,y0-h-3,38,h+6)}rot(x+16,y0+16,String(p),K.fg,'center',13,1);rot(x+16,y0-h-12,String(e),c,'center',13,1)})});
+ rot(x0,y0+42,'altura = expoente do primo na fatoração;   verde: expoente par   vermelho: expoente ímpar',K.mut,'left',13)}
+U6.cenas.push(
+ {id:'divide',n:['a | b','blocos de c','ab'],t:'Divisibilidade: a | b quando existe k inteiro com a · k = b',p:[
+  'Lista 3, questão 1, definição: a | b (lê-se “a divide b”) quando existe um inteiro k com a · k = b. Os b quadrados da fila são separados em blocos de a. Se os blocos fecham sem sobra, k é o número de blocos e a | b; se sobram quadrados (vermelhos), a não divide b. Arraste a e b.',
+  'Item i: c | a ⇒ c | ab. O retângulo tem a colunas e b linhas: ab quadrados. Se c | a, cada linha de a quadrados se separa em blocos de c sem sobra (a = c · k), e o retângulo inteiro fica com k · b blocos de c: ab = c · (k · b). Item ii, b | a ⇒ b | a², é o item i com c = b e o segundo fator igual a a. Arraste c, a e b.',
+  'Questão 2: “c | ab ⇒ c | a ou c | b” é falsa. Contraexemplo: c = 6, a = 4, b = 9. O retângulo 4 × 9 tem 36 quadrados, que se separam em 6 blocos de 6 (cores alternadas, na ordem de leitura), mas 6 não divide 4 nem 9. Arraste as barras para procurar outros contraexemplos. (Quando c é primo, a implicação é verdadeira: é o lema de Euclides, que não está nesta lista.)'],
+ d(){tela();const blk=(x,y,s,i,ok)=>{g.globalAlpha=ok?.55:.7;g.fillStyle=ok?(i%2?K.b:K.a):K.d;g.fillRect(x,y,s-2,s-2);g.globalAlpha=1};
+  if(S===0){const a=barra('a0',60,330,472,1,12,4,K.a,1),b=barra('b0',420,700,472,1,60,18,K.b,1),k=Math.floor(b/a),r=b%a,s=12;rot(60,446,'a = '+a,K.a,'left',14,1);rot(420,446,'b = '+b,K.b,'left',14,1);
+   for(let t=0;t<b;t++)blk(40+t*s,200,s,Math.floor(t/a),t<k*a);rot(40,160,b+' quadrados em blocos de '+a+':  '+k+' blocos'+(r?' e sobram '+r:' sem sobra'),K.fg,'left',16,1);
+   rot(40,280,r?'não existe inteiro k com '+a+' · k = '+b+':   '+a+' não divide '+b:'k = '+k+':   '+a+' · '+k+' = '+b+',  então '+a+' | '+b,r?K.d:K.c,'left',18,1);rot(40,320,'a | b  ⇔  existe k inteiro com a · k = b',K.mut,'left',14);
+   equa(TX`a\mid b\ \Leftrightarrow\ \exists k\in\mathbb{Z}:\ a\,k=b`,r?TX`${b}=${k}\cdot ${a}+${r}:\q ${a}\nmid ${b}`:TX`${a}\cdot ${k}=${b}:\q ${a}\mid ${b}`);return}
+  const id=S===1?'1':'2',c=barra('c'+id,60,240,472,2,9,S===1?3:6,K.e,1),a=barra('a'+id,300,480,472,1,12,S===1?6:4,K.a,1),b=barra('b'+id,540,720,472,1,12,S===1?4:9,K.b,1);
+  rot(60,446,'c = '+c,K.e,'left',14,1);rot(300,446,'a = '+a,K.a,'left',14,1);rot(540,446,'b = '+b,K.b,'left',14,1);const s=Math.min(28,300/b,400/a),x0=40,y0=60,ab=a*b;
+  for(let r=0;r<b;r++)for(let j=0;j<a;j++){const t=r*a+j;if(S===1)blk(x0+j*s,y0+r*s,s,Math.floor(j/c)+r,j<Math.floor(a/c)*c);else blk(x0+j*s,y0+r*s,s,Math.floor(t/c),t<Math.floor(ab/c)*c)}
+  rot(x0,y0-22,a+' colunas × '+b+' linhas = ab = '+ab+' quadrados;  blocos de c = '+c,K.fg,'left',14,1);const tx=Math.max(300,x0+a*s+40),dv=(u,v)=>v%u===0;
+  const L=S===1?[['c | a: '+c+(dv(c,a)?' divide ':' não divide ')+a,dv(c,a)],['c | ab: '+c+(dv(c,ab)?' divide ':' não divide ')+ab,dv(c,ab)],[dv(c,a)?ab+' = '+c+' · '+(ab/c)+' = c · (k · b), k = '+(a/c):'c não divide a: as linhas sobram',dv(c,a)]]
+   :[['c | ab: '+c+(dv(c,ab)?' divide ':' não divide ')+ab,dv(c,ab)],['c | a: '+c+(dv(c,a)?' divide ':' não divide ')+a,dv(c,a)],['c | b: '+c+(dv(c,b)?' divide ':' não divide ')+b,dv(c,b)],[dv(c,ab)&&!dv(c,a)&&!dv(c,b)?'contraexemplo: c | ab, c ∤ a e c ∤ b':'não é contraexemplo',dv(c,ab)&&!dv(c,a)&&!dv(c,b)]];
+  L.forEach((l,i)=>rot(tx,90+i*34,l[0],l[1]?K.c:K.d,'left',15,1));
+  equa(S===1?TX`c\mid a\ \Rightarrow\ c\mid ab:\q a=c\,k\ \Rightarrow\ ab=c\,(k\,b)`:TX`c\mid ab\ \not\Rightarrow\ (c\mid a\ \text{ou}\ c\mid b):\q 6\mid 36,\ 6\nmid 4,\ 6\nmid 9`,TX`c=${c},\ a=${a},\ b=${b}:\q ab=${ab}=${Math.floor(ab/c)}\cdot ${c}+${ab%c}`)}},
+
+ {id:'contrap',n:['P: choveu','Q: a rua ficou molhada','P ⊆ Q','Qᶜ ⊆ Pᶜ','r = q ÷ p'],t:'Contrapositiva e recíproca',p:[
+  'Lista 3, dica da questão 5. Cada ponto do retângulo é uma situação possível. P é o conjunto das situações em que choveu; Q, o das situações em que a rua ficou molhada. “SE choveu ENTÃO a rua ficou molhada” afirma que P está dentro de Q (P ⊆ Q). Arraste o ponto: dentro de P, ele está também dentro de Q.',
+  'A contrapositiva: “SE a rua NÃO ficou molhada, ENTÃO NÃO choveu”. Fora de Q (sombreado) não há ponto de P. É a mesma inclusão P ⊆ Q, dita com os complementares: Qᶜ ⊆ Pᶜ. Por isso a afirmação e a contrapositiva são equivalentes.',
+  'A recíproca: “SE a rua ficou molhada, ENTÃO choveu”, ou seja, Q ⊆ P. Ela não decorre de P ⊆ Q: os pontos da parte sombreada estão em Q e fora de P. Arraste o ponto para lá: é uma situação em que a recíproca falha. Como diz a lista, a recíproca de uma afirmação verdadeira pode ser falsa.',
+  'Questão 5 por contraposição. “Se r é irracional, então 1 ÷ r é irracional” tem a contrapositiva “se 1 ÷ r é racional, então r é racional”. Se 1 ÷ r = p ÷ q, com p e q inteiros positivos, então r = q ÷ p, racional. Do mesmo jeito, se a raiz k-ésima de r é p ÷ q, então r = pᵏ ÷ qᵏ, racional. Arraste p, q e k.'],
+ d(){tela();if(S===3){const p=barra('pp',60,240,472,1,12,3,K.a,1),q=barra('qq',300,480,472,1,12,4,K.b,1),k=barra('kk',540,720,472,2,4,2,K.e,1);rot(60,446,'p = '+p,K.a,'left',14,1);rot(300,446,'q = '+q,K.b,'left',14,1);rot(540,446,'k = '+k,K.e,'left',14,1);
+   const L=[['contrapositiva de “r irracional ⇒ 1 ÷ r irracional”:',K.mut],['se 1 ÷ r = '+p+' ÷ '+q+' (racional), então r = q ÷ p = '+q+' ÷ '+p+' = '+fmt(q/p,4)+' (racional)',K.a],
+    ['contrapositiva de “r irracional ⇒ raiz k-ésima de r irracional”:',K.mut],['se a raiz '+k+'-ésima de r é '+p+' ÷ '+q+', então r = '+p+sobe(k)+' ÷ '+q+sobe(k)+' = '+(p**k)+' ÷ '+(q**k)+' (racional)',K.e]];
+   L.forEach((l,i)=>rot(60,80+i*44,l[0],l[1],'left',16,1));const px=v=>60+v*170;seg(60,330,740,330,K.mut,2);for(let v=0;v<=4;v++){seg(px(v),324,px(v),336,K.mut,1.5);rot(px(v),352,String(v),K.mut,'center',12)}
+   if(p/q<=4){pt(px(p/q),330,K.a,'',6);rot(px(p/q),308,'1 ÷ r',K.a,'center',13,1)}if(q/p<=4){pt(px(q/p),330,K.b,'',6);rot(px(q/p),370,'r = q ÷ p',K.b,'center',13,1)}
+   equa(TX`\frac1r=\frac pq\ \Rightarrow\ r=\frac qp\q \sqrt[k]{r}=\frac pq\ \Rightarrow\ r=\frac{p^k}{q^k}`,TX`\frac1r=\frac{${p}}{${q}}\ \Rightarrow\ r=\frac{${q}}{${p}}\q \sqrt[${k}]{r}=\frac{${p}}{${q}}\ \Rightarrow\ r=\frac{${p**k}}{${q**k}}`);return}
+  const E=[[330,180,270,130],[270,190,120,75]],dentro=(e,x,y)=>((x-e[0])/e[2])**2+((y-e[1])/e[3])**2<1,el=(e,c,f)=>{g.beginPath();g.ellipse(e[0],e[1],e[2],e[3],0,0,7);if(f){g.globalAlpha=.3;g.fillStyle=f;g.fill();g.globalAlpha=1}g.strokeStyle=c;g.lineWidth=2;g.stroke()};
+  if(S===1){g.globalAlpha=.25;g.fillStyle=K.d;g.fillRect(30,30,740,310);g.globalAlpha=1;g.fillStyle=K.bg;g.beginPath();g.ellipse(...E[0].slice(0,4),0,0,7);g.fill()}
+  if(S===2){g.save();g.beginPath();g.ellipse(...E[0].slice(0,4),0,0,7);g.clip();g.beginPath();g.rect(30,30,740,310);g.ellipse(...E[1].slice(0,4),0,0,7);g.clip('evenodd');g.globalAlpha=.35;g.fillStyle=K.b;g.fillRect(30,30,740,310);g.restore()}
+  ret(30,30,740,310,K.fg,null);el(E[0],K.b,S===0?K.b:null);el(E[1],K.a,K.a);rot(50,48,'situações possíveis',K.mut,'left',13);rot(330,80,'Q: a rua ficou molhada',K.b,'center',15,1);rot(270,190,'P: choveu',K.a,'center',15,1);
+  TL();const pt0=arr('dia',540,H-200,{c:K.e}),x=pt0[0],y=H-pt0[1];tela();const iP=dentro(E[1],x,y),iQ=dentro(E[0],x,y);rot(x+14,y-14,'situação',K.e,'left',13,1);
+  const lin=S===0?['SE choveu ENTÃO a rua ficou molhada:   P ⊆ Q','o ponto está '+(iP?'em P e também em Q':iQ?'em Q, fora de P':'fora de Q e fora de P')]:S===1?['SE a rua NÃO ficou molhada, ENTÃO NÃO choveu:   Qᶜ ⊆ Pᶜ','o ponto está '+(iQ?'em Q (fora da parte sombreada)':'fora de Q, e portanto fora de P')]
+   :['recíproca, SE a rua ficou molhada ENTÃO choveu:   Q ⊆ P (falsa)',iQ&&!iP?'o ponto está em Q e fora de P: a recíproca falha nesta situação':'arraste o ponto para a parte sombreada (em Q, fora de P)'];
+  rot(40,385,lin[0],K.fg,'left',16,1);rot(40,420,lin[1],S===2&&iQ&&!iP?K.d:K.e,'left',15,1);
+  equa([TX`P\Rightarrow Q\ \ \leftrightarrow\ \ P\subseteq Q`,TX`P\subseteq Q\ \Leftrightarrow\ Q^c\subseteq P^c\q(\text{contrapositiva})`,TX`Q\subseteq P\ \ \text{(recíproca) não decorre de}\ \ P\subseteq Q`][S],TX`\text{o ponto está}\ ${iP?'\\text{em } P':'\\text{fora de } P'}\ \text{e}\ ${iQ?'\\text{em } Q':'\\text{fora de } Q'}`)}},
+
+ {id:'raizp',n:['m²','p · n²','expoente do primo p','m ÷ n'],t:'√p é irracional: os expoentes da fatoração em primos',p:[
+  'Lista 3, questões 3 e 4, com o teorema fundamental da aritmética citado na dica: todo natural maior que 1 é um produto de primos, de uma única maneira. Cada coluna é um primo, e a altura é o expoente desse primo na fatoração. Arraste m: na fatoração de m², cada expoente é o dobro do expoente em m, então todo expoente de m² é par (verde).',
+  'Questão 4: √p é irracional para p primo. Se √p = m ÷ n com m e n inteiros positivos, então p · n² = m². Em m², o expoente de p é par. Em p · n², o expoente de p é o expoente em n² (par) mais 1, ímpar (vermelho, coluna com contorno). Pela unicidade da fatoração, p · n² ≠ m² para todos m e n. Arraste p e n: m é o inteiro mais próximo de n · √p, e os dois números nunca coincidem.',
+  'Questão 3: se x é racional positivo e x² é natural, então x é natural. Escreva x = m ÷ n como fração irredutível (m e n sem primo em comum). Os primos de m² são os de m, e os de n² são os de n, então m² ÷ n² também é irredutível. Se n > 1, x² = m² ÷ n² não é natural. Logo x² natural obriga n = 1 e x = m. Arraste m e n.'],
+ d(){tela();if(S===0){const m=barra('m0',60,360,472,2,60,12,K.a,1),f=fat(m),f2={};for(const p in f)f2[p]=2*f[p];rot(380,472,'m = '+m,K.a,'left',15,1);
+   colunas(60,330,[['m = '+m+' = '+fstr(f),f],['m² = '+m*m+' = '+fstr(f2),f2]]);equa(TX`m=p_1^{e_1}\cdots p_r^{e_r}\ \Rightarrow\ m^2=p_1^{2e_1}\cdots p_r^{2e_r}`,TX`${m}=${ftx(f)}\q ${m*m}=${ftx(f2)}`);return}
+  if(S===1){const PR=[2,3,5,7,11,13],p=PR[barra('pi',60,240,472,0,5,0,K.d,1)],n=barra('n1',300,560,472,1,30,5,K.b,1),m=Math.round(n*Math.sqrt(p)),A=p*n*n,B=m*m,fa=fat(A),fb=fat(B);
+   rot(60,446,'p = '+p,K.d,'left',14,1);rot(300,446,'n = '+n,K.b,'left',14,1);colunas(60,330,[['p · n² = '+p+' · '+(n*n)+' = '+A,fa,p],['m² = '+m+'² = '+B+'  (m = '+m+')',fb,p]]);
+   rot(60,40,'expoente do primo p = '+p+':  '+(fa[p]||0)+' em p · n² (ímpar)  e  '+(fb[p]||0)+' em m² (par)   →   p · n² ≠ m²',K.d,'left',15,1);rot(60,66,'m ÷ n = '+m+' ÷ '+n+' = '+fmt(m/n,5)+'      √'+p+' = '+fmt(Math.sqrt(p),5),K.fg,'left',15,1);
+   equa(TX`\sqrt p=\frac mn\ \Rightarrow\ p\,n^2=m^2`,TX`${p}\cdot ${n}^2=${A}=${ftx(fa)}\q ${m}^2=${B}=${ftx(fb)}`);return}
+  const m=barra('m2',60,330,472,1,30,6,K.a,1),n=barra('n2',420,700,472,1,30,4,K.b,1),d=gcd(m,n),mm=m/d,nn=n/d;rot(60,446,'m = '+m,K.a,'left',14,1);rot(420,446,'n = '+n,K.b,'left',14,1);
+  const L=[['x = '+m+' ÷ '+n+(d>1?' = '+mm+' ÷ '+nn+'  (dividindo por '+d+')':'  (já irredutível)'),K.fg],['x² = '+mm+'² ÷ '+nn+'² = '+(mm*mm)+' ÷ '+(nn*nn),K.fg],['primos de '+(mm*mm)+': '+(mm>1?Object.keys(fat(mm)).join(', '):'nenhum')+'      primos de '+(nn*nn)+': '+(nn>1?Object.keys(fat(nn)).join(', '):'nenhum'),K.mut],
+   [nn===1?'n = 1 depois de simplificar: x = '+mm+' é natural e x² = '+(mm*mm)+' é natural':'n = '+nn+' > 1 depois de simplificar: x² = '+(mm*mm)+' ÷ '+(nn*nn)+' não é natural',nn===1?K.c:K.d]];
+  L.forEach((l,i)=>rot(60,80+i*48,l[0],l[1],'left',17,1));equa(TX`x=\frac mn\ \text{irredutível}\ \Rightarrow\ x^2=\frac{m^2}{n^2}\ \text{irredutível}`,TX`x=\frac{${mm}}{${nn}}\q x^2=\frac{${mm*mm}}{${nn*nn}}`)}}
+);}
+
+// Matemática Elementar: cenas feitas a partir das Listas 6 a 10 de MAT01123 (2026/2).
+// Exponenciais (Lista 6), transformações de gráficos trigonométricos (Lista 7), números complexos (Listas 8, 9 e 10).
+{const cM=C.find(c=>c.id==='mea'),U3=cM.un.find(u=>u.cenas.some(s=>s.id==='explog')),U4=cM.un.find(u=>u.cenas.some(s=>s.id==='trig')),U5=cM.un.find(u=>u.cenas.some(s=>s.id==='complexo'));
+const z0=v=>Math.abs(v)<5e-4?0:v,cmul=(p,q)=>[p[0]*q[0]-p[1]*q[1],p[0]*q[1]+p[1]*q[0]],cs=(p,d=2)=>(p=p.map(z0),fmt(p[0],d)+(p[1]<0?' − ':' + ')+fmt(Math.abs(p[1]),d)+'i'),ct=(p,d=2)=>(p=p.map(z0),fmt(p[0],d)+(p[1]<0?'-':'+')+fmt(Math.abs(p[1]),d)+TX`\,i`);
+const pq=(cx,cy,R)=>{const k=(W-V.l-V.r)/(H-V.t-V.b);plano(cx-R*k,cx+R*k,cy-R,cy+R,{sx:1,sy:1,x:'parte real',y:'parte imaginária'})};
+const gr=t=>fmt(((t*180/Math.PI)%360+360)%360,0)+'°';
+const piL=(x0,x1,y)=>{for(let k=Math.ceil(x0/(Math.PI/2));k*Math.PI/2<=x1;k++){if(!k)continue;const s=k%2?(Math.abs(k)===1?'':Math.abs(k))+'π/2':(Math.abs(k)===2?'':Math.abs(k/2))+'π';txt(k*Math.PI/2,y,(k<0?'−':'')+s,K.mut,'center',12)}};
+const fv=v=>Math.abs(v)>=100?fmt(v,0):Math.abs(v)>=1?fmt(v,2):fmt(v,4);
+
+// ---------- Lista 6: exponenciais ----------
+const SQ=[[45,54,55,49,43,42,49,57,63],[201,304,456,694,1048,1599,2409,3631,5504,8247],[1,2,6,28,114,941,11694,211452],[104,83,65,50,39,32,26,22,19],[48,54,61,79,98,141,159,162,164],[624,511,481,304,261,94,83,52]];
+const JR=[{nm:'epidemia, 20% ao dia (Q5a e Q5b)',P:4000,f:1.2,u:'dias',tm:22,alvo:100000,pts:[7],yl:'infectados',tx:TX`4000\cdot 1{,}2^{t}`},
+ {nm:'2% ao mês (Q5c e Q5d)',P:2000,f:1.02,u:'meses',tm:80,alvo:4000,pts:[18],yl:'reais',tx:TX`2000\cdot 1{,}02^{t}`},
+ {nm:'4,09% ao ano (Q5e)',P:1000,f:1.0409,u:'anos',tm:60,alvo:6520,pts:[],yl:'reais',tx:TX`1000\cdot 1{,}0409^{t}`},
+ {nm:'sal no tanque, −4% por minuto (Q5f)',P:37,f:.96,u:'minutos',tm:60,alvo:8,pts:[],yl:'kg de sal',tx:TX`37\cdot 0{,}96^{t}`},
+ {nm:'rádio 226 (parte 2, Q3)',P:1,f:Math.pow(.5,1/1620),u:'anos',tm:5000,alvo:null,pts:[1620,3240],yl:'gramas',tx:TX`\left(\tfrac12\right)^{t/1620}`},
+ {nm:'bactérias (parte 2, Q4)',P:1e6,f:Math.pow(2,-1/5),u:'dias',tm:20,alvo:null,pts:[2,7,14],yl:'bactérias',tx:TX`1000000\cdot 2^{-t/5}`}];
+U3.cenas.push(
+ {id:'razao',n:['termos','razão entre termos vizinhos','ln do termo'],t:'Crescimento exponencial: a razão entre termos vizinhos',p:[
+  'Lista 6, parte 1, questão 1. A lista dá seis sequências de números (ela as chama de Lista 1 a Lista 6; aqui, sequência 1 a 6). Arraste a barra para escolher uma. O k-ésimo ponto tem altura igual ao k-ésimo termo.',
+  'Embaixo, cada barra é a razão entre um termo e o termo anterior (dica da lista). Crescimento aproximadamente exponencial: razões aproximadamente constantes e maiores que 1 (sequência 2, razões perto de 1,5). Decrescimento aproximadamente exponencial: razões aproximadamente constantes e menores que 1 (sequência 4, razões perto de 0,8). As outras têm razões que variam muito.',
+  'Em cima, agora, a altura de cada ponto é o logaritmo natural (ln) do termo. Como ln(r · t) = ln r + ln t, multiplicar sempre pela mesma razão r vira somar sempre a mesma parcela ln r: com razões constantes, os pontos ficam sobre uma reta. Nas sequências 2 e 4 eles ficam perto da reta tracejada que liga o primeiro ao último.'],
+ d(){tela();const k=barra('sq',60,300,472,1,6,2,K.e,1),a=SQ[k-1],n=a.length,rz=a.slice(1).map((v,i)=>v/a[i]);rot(320,472,'sequência '+k+':  '+a.join(', '),K.e,'left',13,1);
+  const lg=S===2,v=a.map(x=>lg?Math.log(x):x),y1=Math.max(...v)*1.1,y0=lg?Math.min(0,Math.min(...v)-.5):0;
+  painel(70,20,20,S?250:90);plano(.5,n+.5,y0,y1,{sx:1,x:'k',y:lg?'ln do termo':'termos'});if(lg)seg(1,v[0],n,v[n-1],K.mut,1.5,[6,4]);v.forEach((y,i)=>pt(i+1,y,K.a,'',5));
+  if(!lg&&n<=10)v.forEach((y,i)=>{if(i===n-1||y>y1*.8)txt(i+1,y,String(a[i]),K.a,'center',11,1)});
+  if(S){painel(70,20,280,90);const top=Math.max(2,Math.min(3,Math.max(...rz)*1.1));plano(.5,n+.5,0,top,{sx:1,sy:.5,x:'k',y:'razão'});seg(.5,1,n+.5,1,K.d,1.5,[6,4]);
+   rz.forEach((r,i)=>{ret(i+2-.3,0,.6,Math.min(r,top),r>1?K.c:K.b,r>1?K.c:K.b,.5);txt(i+2,Math.min(r,top)+.12,(r>top?'↑ ':'')+fmt(r,2),K.fg,'center',11)});nome(.6,top*.92,'razão entre termos vizinhos',K.fg,'left',0,0)}
+  equa(S===2?TX`\ln(r\cdot t)=\ln r+\ln t`:TX`r_k=\frac{a_k}{a_{k-1}}`,TX`\text{sequência ${k}}:\q r_2=\frac{${a[1]}}{${a[0]}}=${fmt(rz[0])}\q r_3=\frac{${a[2]}}{${a[1]}}=${fmt(rz[1])}\q r_{${n}}=\frac{${a[n-1]}}{${a[n-2]}}=${fmt(rz[n-2])}`)}},
+
+ {id:'juros',n:['A(t) = P · fᵗ','alvo','tempo para dobrar'],t:'Juros compostos, epidemia, meia-vida: A(t) = P · fᵗ',p:[
+  'Lista 6, parte 1, questão 5, e parte 2, questões 3 e 4. Em todos os itens, a quantidade é multiplicada pelo mesmo fator a cada unidade de tempo: A(t) = P · fᵗ, com P a quantidade inicial e f o fator (1,2 para crescer 20%, 1,02 para 2%, 0,96 para perder 4%). Arraste a barra para escolher o item e arraste t pelo eixo. Os pontos marcados são os instantes que a lista pergunta.',
+  'Quando A(t) chega a um alvo: P · fᵗ = alvo, então fᵗ = alvo ÷ P e, aplicando ln aos dois lados, t = ln(alvo ÷ P) ÷ ln f. A reta horizontal tracejada é o alvo da lista: 100 mil infectados, o dobro de 2000 reais, 6520 reais, 8 kg de sal. No rádio e nas bactérias a lista pergunta só os valores nos pontos marcados.',
+  'O tempo para multiplicar por 2 (ou dividir por 2, quando f < 1) é sempre o mesmo, ln 2 ÷ |ln f|, a partir de qualquer instante. Os degraus mostram isso: todos têm a mesma largura, e cada um dobra (ou divide por 2) a altura. No rádio 226 esse tempo é 1620 anos, o número que divide t no expoente da fórmula da lista; nas bactérias, 5 dias.'],
+ d(){tela();const k=barra('jr',60,300,472,0,5,0,K.e,1),J=JR[k],A=t=>J.P*J.f**t;rot(320,472,J.nm,K.e,'left',14,1);const ym=Math.max(J.P,A(J.tm),J.alvo||0)*1.08;
+  painel(80,20,30,90);plano(0,J.tm,0,ym,{x:'t ('+J.u+')',y:J.yl});fn(A,K.a);nome(J.tm*.04,A(J.tm*.04),'A(t) = P · fᵗ',K.a,'left',8,J.f>1?-14:16);
+  J.pts.forEach(t=>{pt(t,A(t),K.c,'',5);nome(t,A(t),'t = '+t+': '+fv(A(t)),K.c,'left',8,J.f>1?-14:14)});
+  const t=arr('tj'+k,J.tm*.3,0,{fx:u=>[clamp(u,0,J.tm),0]})[0];seg(t,0,t,A(t),K.mut,1.5,[3,3]);pt(t,A(t),K.e,'',6);rot(90,40,'t = '+fmt(t,J.tm>100?0:1)+' '+J.u+':  A = '+fv(A(t)),K.e,'left',15,1);
+  let l2='';if(S===1&&J.alvo){const ta=Math.log(J.alvo/J.P)/Math.log(J.f);seg(0,J.alvo,J.tm,J.alvo,K.d,1.5,[6,4]);nome(J.tm,J.alvo,'alvo '+fv(J.alvo),K.d,'right',-6,-12);pt(ta,J.alvo,K.d,'',6);nome(ta,J.alvo,'t = '+fmt(ta,2),K.d,'left',8,14);
+   l2=TX`t=\frac{\ln(${fv(J.alvo)}/${fv(J.P)})}{\ln ${fmt(J.f,4)}}=${fmt(ta,2)}`}
+  if(S===2){const T=Math.log(2)/Math.abs(Math.log(J.f));let u=t;g.strokeStyle=K.d;g.lineWidth=2;for(let i=0;i<8&&u+T<=J.tm;i++){seg(u,A(u),u+T,A(u),K.d,2);seg(u+T,A(u),u+T,A(u+T),K.d,2);u+=T}
+   nome(t+T/2,A(t),'tempo para dobrar'+(J.f<1?' (para cair à metade)':'')+' = '+fmt(T,2),K.d,'left',0,J.f>1?-14:14);l2=TX`T=\frac{\ln 2}{|\ln ${fmt(J.f,5)}|}=${fmt(T,2)}\ \text{${J.u}}`}
+  equa(TX`A(t)=${J.tx}`,(l2||TX`A(${fmt(t,1)})=${fv(A(t))}`))}},
+
+ {id:'doispts',n:['(x₀; y₀)','(x₁; y₁)','y = b · aˣ','PA','PG'],t:'Função exponencial por dois pontos: população e PA em PG',p:[
+  'Lista 6, parte 2, questões 7 e 8. Arraste os dois pontos (y₀ e y₁ positivos, x₀ ≠ x₁). Existe uma única função y = b · aˣ, com a > 0, cujo gráfico passa pelos dois. Dividindo b · a^(x₁) = y₁ por b · a^(x₀) = y₀ sai a^(x₁ − x₀) = y₁ ÷ y₀, que dá a (dica da lista: dividir as duas equações); depois, b = y₀ ÷ a^(x₀).',
+  'Questão 5. A população da Terra era 2,68 bilhões em 1956 e 3,78 bilhões em 1972. Em períodos de mesma duração ela fica multiplicada pelo mesmo fator: em 16 anos, por 3,78 ÷ 2,68 = 1,41. Respostas da lista, aproximadas: dobra em 32 anos, 10,6 bilhões em 2020 e 1 bilhão por volta de 1910. Arraste o ano.',
+  'Questão 6. Uma função exponencial transforma a progressão aritmética (PA) −4, −1, 2, 5 na progressão geométrica (PG) 10, 12, 14,4, 17,28: somar 3 em x multiplica y por 1,2. Resposta da lista: f(x) = 12,75 · 1,06266ˣ, com 1,06266³ = 1,2.'],
+ d(){painel();if(S===0){plano(-1,6,0,10,{sx:1,sy:1});const fx=(x,y)=>[clamp(x,-1,6),clamp(y,.3,10)],A=arr('e0',0,2,{c:K.a,fx}),B=arr('e1',3,7,{c:K.b,fx});
+   nome(A[0],A[1],'(x₀; y₀)',K.a,'right',-10,-12);nome(B[0],B[1],'(x₁; y₁)',K.b,'left',10,-12);if(Math.abs(A[0]-B[0])<.05){rot(70,34,'x₀ = x₁: não há função',K.d,'left',15,1);equa(TX`y=b\cdot a^x`,TX`x_0=x_1`);return}
+   const a=(B[1]/A[1])**(1/(B[0]-A[0])),b=A[1]/a**A[0];corta(()=>fn(x=>b*a**x,K.e));rot(70,34,'y = b · aˣ   com a = '+fmt(a,4)+' e b = '+fmt(b,4),K.e,'left',15,1);
+   equa(TX`a^{x_1-x_0}=\frac{y_1}{y_0}\q b=\frac{y_0}{a^{x_0}}`,TX`a=\Big(\frac{${fmt(B[1])}}{${fmt(A[1])}}\Big)^{1/(${fmt(B[0])}-${fp(A[0])})}=${fmt(a,4)}\q b=${fmt(b,4)}`);return}
+  if(S===1){painel(64,18,18,40);plano(1900,2030,0,12,{sx:10,sy:1,x:'ano',y:'bilhões'});const r=3.78/2.68,P=y=>2.68*r**((y-1956)/16),T=16*Math.log(2)/Math.log(r);fn(P,K.e);
+   [[1956,2.68],[1972,3.78]].forEach(p=>pt(p[0],p[1],K.a,'',6));nome(1956,2.68,'1956: 2,68',K.a,'right',-8,-10);nome(1972,3.78,'1972: 3,78',K.a,'left',8,14);
+   pt(1956+T,5.36,K.c,'',5);nome(1956+T,5.36,'dobro: '+fmt(1956+T,1),K.c,'right',-8,-10);pt(2020,P(2020),K.d,'',5);nome(2020,P(2020),'2020: '+fmt(P(2020),1),K.d,'right',-8,-10);const y1=1956+16*Math.log(1/2.68)/Math.log(r);pt(y1,1,K.b,'',5);nome(y1,1,'1 bilhão: '+fmt(y1,0),K.b,'left',6,-12);
+   const ano=arr('ano',1990,0,{fx:u=>[Math.round(clamp(u,1900,2030)),0]})[0];seg(ano,0,ano,P(ano),K.mut,1.5,[3,3]);pt(ano,P(ano),K.e,'',5);rot(80,34,'ano '+ano+':  '+fmt(P(ano),2)+' bilhões      y = b · aˣ com a = 1,41 a cada 16 anos',K.e,'left',15,1);
+   equa(TX`P(x)=2{,}68\cdot\Big(\frac{3{,}78}{2{,}68}\Big)^{(x-1956)/16}\q T=\frac{16\,\ln 2}{\ln(3{,}78/2{,}68)}=${fmt(T,1)}`,TX`P(${ano})=${fmt(P(ano),2)}`);return}
+  plano(-6,7,0,20,{sx:1,sy:2});const a=1.2**(1/3),b=10*a**4,f=x=>b*a**x;fn(f,K.e);nome(6,f(6),'y = b · aˣ',K.e,'right',-6,-12);const X4=[-4,-1,2,5];
+  X4.forEach((x,i)=>{pt(x,f(x),K.a,'',6);nome(x,f(x),fmt(f(x),2),K.a,'left',8,-12);if(i){seta(X4[i-1],1,x,1,K.c,'',2);nome((X4[i-1]+x)/2,1,'+ 3',K.c,'center',0,-12);seg(x,f(X4[i-1]),x,f(x),K.d,3);nome(x,(f(x)+f(X4[i-1]))/2,'× 1,2',K.d,'left',8,0)}});
+  rot(80,34,'PA no eixo x: −4, −1, 2, 5        PG no eixo y: 10, 12, 14,4, 17,28',K.fg,'left',15,1);equa(TX`f(x)=b\cdot a^x\q a^3=1{,}2\q a=${fmt(a,5)}\q b=10\cdot a^{4}=${fmt(b,2)}`,TX`f(-4)=10\q f(-1)=12\q f(2)=14{,}4\q f(5)=17{,}28`)}}
+);
+
+// ---------- Lista 7: transformações de gráficos trigonométricos ----------
+const TR=[['a',2,1,1,0,'translação vertical de 2 unidades para cima'],['b',0,3,1,0,'alongamento vertical pelo fator 3'],['c',0,1,2,0,'compressão horizontal pelo fator 0,5'],['d',0,.4,1,0,'compressão vertical pelo fator 0,4'],['e',0,1,.5,0,'alongamento horizontal pelo fator 2'],
+ ['f',2,-1,1,0,'reflexão vertical seguida de translação vertical de 2 unidades para cima'],['g',2,3,1,0,'alongamento vertical pelo fator 3 seguido de translação vertical de 2 unidades para cima'],['h',2,1,1,1,'translação horizontal de 1 unidade para a direita e vertical de 2 para cima'],['i',0,1,-1,0,'reflexão horizontal']];
+const gs=(A,B,C,D)=>{const arg=(C===1?'':C===-1?'−':fmt(C,2).replace(/,?0+$/,''))+(D?'(x '+(D>0?'− ':'+ ')+fmt(Math.abs(D),2).replace(/,?0+$/,'')+')':'x'),b=B===1?'':B===-1?'−':fmt(B,2).replace(/,?0+$/,'');
+ return (A?fmt(A,2).replace(/,?0+$/,'')+(B<0?' − '+(B===-1?'':fmt(-B,2).replace(/,?0+$/,'')):' + '+b):b)+'sen('+arg+')'};
+U4.cenas.push(
+ {id:'transf',n:['g(x)','sen x','imagem','período'],t:'Translações, reflexões, alongamentos e compressões do seno',p:[
+  'Lista 7, questão 3. g(x) = A + B · sen(C · (x − D)); a linha tracejada cinza é sen x. Arraste A e B. Somar A sobe o gráfico (translação vertical; com A < 0, desce). Multiplicar por B estica o gráfico na vertical se |B| > 1 (alongamento) e achata se |B| < 1 (compressão); B < 0 também reflete o gráfico no eixo x. A imagem de g é o intervalo [A − |B|; A + |B|].',
+  'Arraste C e D. Trocar x por C · x comprime o gráfico na horizontal se C > 1 e alonga se C < 1: o período passa de 2π para 2π ÷ C. Trocar x por x − D desloca o gráfico D unidades para a direita (translação horizontal; com D < 0, para a esquerda).',
+  'Os nove itens da questão 3. Arraste a barra para trocar o item; a frase em cima é a resposta da lista.',
+  'Questão 4: o gráfico de sen(x + π ÷ 2) é o gráfico de sen x deslocado π ÷ 2 para a esquerda, e coincide com o gráfico de cos x (tracejado).',
+  'Questão 5: y = 3 − 7 · sen(4x). sen(4x) vai de −1 a 1; multiplicado por −7, vai de −7 a 7; somado a 3, vai de −4 a 10. A imagem é [−4; 10].'],
+ d(){tela();let A=0,B=1,Cc=1,D=0,lab='';
+  if(S<2){A=barra('tA',60,220,472,-3,3,1,K.a,.1);B=barra('tB',250,410,472,-4,4,2,K.b,.1);rot(60,446,'A = '+fmt(A,1),K.a,'left',14,1);rot(250,446,'B = '+fmt(B,1),K.b,'left',14,1);
+   if(S===1){Cc=barra('tC',440,600,472,.25,3,1.5,K.c,.05);D=barra('tD',630,780,472,-3,3,1,K.e,.05);rot(440,446,'C = '+fmt(Cc,2),K.c,'left',14,1);rot(630,446,'D = '+fmt(D,2),K.e,'left',14,1)}}
+  else if(S===2){const k=barra('ti',60,330,472,0,8,0,K.e,1),t=TR[k];[A,B,Cc,D]=t.slice(1,5);lab='item '+t[0]+')  g(x) = '+gs(A,B,Cc,D)+':  '+t[5]}
+  else if(S===3){D=-Math.PI/2;lab='sen(x + π/2) e cos x'}else{A=3;B=-7;Cc=4;lab='y = 3 − 7 sen(4x)'}
+  const ya=S===4?[-6,11]:[-8,8];painel(60,20,40,S<3?96:40);plano(-1,13,ya[0],ya[1],{semNum:true,sy:2});piL(-1,13,-.7);for(let y=ya[0]+(ya[0]%2?1:0);y<=ya[1];y+=2)if(y)txt(-.3,y,String(y).replace('-','−'),K.mut,'right',11);
+  const gf=x=>A+B*Math.sin(Cc*(x-D));fn(Math.sin,K.mut,-1,13,1.5,[6,4]);nome(12.4,Math.sin(12.4),'sen x',K.mut,'left',4,-12);if(S===3)fn(Math.cos,K.b,-1,13,5,[3,8]);fn(gf,K.a);
+  const lo=A-Math.abs(B),hi=A+Math.abs(B);seg(-1,lo,13,lo,K.c,1.2,[4,4]);seg(-1,hi,13,hi,K.c,1.2,[4,4]);nome(13,hi,'imagem ['+fmt(lo,1)+'; '+fmt(hi,1)+']',K.c,'right',-4,-12);
+  const P=2*Math.PI/Math.abs(Cc),x0=D;if(x0+P<13){const yb=hi+.8;seg(x0,yb,x0+P,yb,K.e,2);seg(x0,yb-.3,x0,yb+.3,K.e,2);seg(x0+P,yb-.3,x0+P,yb+.3,K.e,2);nome(x0+P/2,yb,'período '+fmt(P,2),K.e,'center',0,-12)}
+  nome(1.2,gf(1.2),S===3?'g(x) = sen(x + π/2)':'g(x)',K.a,'left',8,-14);if(S===3)nome(5.5,Math.cos(5.5),'cos x',K.b,'left',8,14);
+  rot(70,24,lab||'g(x) = '+gs(Math.round(A*10)/10,Math.round(B*10)/10,Math.round(Cc*100)/100,Math.round(D*100)/100),K.fg,'left',14,1);
+  equa(TX`g(x)=A+B\,\sen\big(C\,(x-D)\big)\q \text{imagem}=[A-|B|;\ A+|B|]\q \text{período}=\frac{2\pi}{|C|}`,
+   TX`A=${fmt(A,2)},\ B=${fmt(B,2)},\ C=${fmt(Cc,2)},\ D=${fmt(D,2)}:\q \text{imagem}=[${fmt(lo,2)};\ ${fmt(hi,2)}]\q \text{período}=${fmt(P,2)}`)}},
+
+ {id:'temp',n:['cos x','T(x)','mês x'],t:'Temperatura ao meio-dia: T(x) = 20 + 8 cos(2π(x − 1) ÷ 12)',p:[
+  'Lista 7, questão 6. O ponto de partida é cos x, com x em meses. O cosseno tem máximo em x = 0 e período 2π ≈ 6,28.',
+  'Período 12: cos(2π · x ÷ 12). Multiplicar x por 2π ÷ 12 faz uma volta completa do cosseno durar 12 meses. (Tracejado: o gráfico do passo anterior.)',
+  'Máximo em x = 1: cos(2π · (x − 1) ÷ 12). Trocar x por x − 1 desloca o gráfico 1 mês para a direita; o mínimo fica meio período depois, em x = 7.',
+  'Amplitude 8: 8 · cos(2π · (x − 1) ÷ 12) vai de −8 a 8. A amplitude é a metade da largura do intervalo pedido: (28 − 12) ÷ 2 = 8.',
+  'Somar 20, o meio do intervalo pedido ((12 + 28) ÷ 2 = 20): T(x) = 20 + 8 · cos(2π · (x − 1) ÷ 12) vai de 12 a 28, com máximo em x = 1 e mínimo em x = 7. É a resposta da lista. Arraste o mês x.'],
+ d(){painel(64,18,18,40);const YR=[[-1.6,1.6,.5],[-1.6,1.6,.5],[-1.6,1.6,.5],[-10,10,2],[-10,30,5]][S];plano(0,13,YR[0],YR[1],{sx:1,sy:YR[2],x:'mês x',y:S>3?'°C':'y'});const w=2*Math.PI/12,F=[x=>Math.cos(x),x=>Math.cos(w*x),x=>Math.cos(w*(x-1)),x=>8*Math.cos(w*(x-1)),x=>20+8*Math.cos(w*(x-1))],
+   L=['cos x','cos(2πx/12)','cos(2π(x − 1)/12)','8 cos(2π(x − 1)/12)','T(x) = 20 + 8 cos(2π(x − 1)/12)'],TXs=[TX`\cos x`,TX`\cos\frac{2\pi x}{12}`,TX`\cos\frac{2\pi(x-1)}{12}`,TX`8\cos\frac{2\pi(x-1)}{12}`,TX`T(x)=20+8\cos\frac{2\pi(x-1)}{12}`];
+  if(S)fn(F[S-1],K.mut,0,13,1.8,[6,4]);fn(F[S],K.a);nome(.3,F[S](.3),L[S],K.a,'left',8,S>3?-16:-14);if(S===0)nome(12,Math.cos(12),'cos x',K.a,'right',0,-12);
+  if(S>=2){pt(1,F[S](1),K.d,'',5);pt(7,F[S](7),K.b,'',5);nome(7,F[S](7),'mínimo em x = 7',K.b,'left',8,14)}
+  if(S===4){seg(0,12,13,12,K.c,1,[4,4]);seg(0,28,13,28,K.c,1,[4,4]);const x=arr('mes',4,0,{fx:u=>[Math.round(clamp(u,0,13)*2)/2,0]})[0],T=F[4](x);seg(x,0,x,T,K.mut,1.5,[3,3]);pt(x,T,K.e,'',6);nome(x,T,'mês x = '+fmt(x,1)+': '+fmt(T,1)+' °C',K.e,'left',10,-12);
+   equa(TXs[4],TX`T(${fmt(x,1)})=20+8\cos\frac{2\pi(${fmt(x,1)}-1)}{12}=${fmt(T,2)}`);return}
+  equa(TXs[S],S?TX`\text{passo anterior: }${TXs[S-1]}`:TX`\cos 0=1\q \text{período } 2\pi`)}},
+
+ {id:'secante',n:['P','θ','sec θ','cossec θ','cotg θ','reta tangente'],t:'Secante, cossecante e cotangente no círculo trigonométrico',p:[
+  'Lista 7, questão 1: sec x = 1 ÷ cos x. No círculo trigonométrico (centro na origem, raio 1), trace a reta tangente ao círculo no ponto P = (cos θ; sen θ). Ela é formada pelos pontos (x; y) com x · cos θ + y · sen θ = 1; com y = 0 sai x = 1 ÷ cos θ = sec θ (segmento azul no eixo x). Arraste P.',
+  'Com x = 0, a mesma reta tangente dá y = 1 ÷ sen θ = cossec θ (segmento laranja no eixo y). A reta que passa pela origem e por P corta a reta horizontal y = 1 no ponto de abscissa cos θ ÷ sen θ = cotg θ (segmento verde), porque nessa reta y ÷ x = sen θ ÷ cos θ.',
+  'Questão 2: sen x = 0,43 e cos x positivo. Pela identidade sen² x + cos² x = 1, cos x = √(1 − 0,43²) = √0,8151 = 0,9028, e tg x = sen x ÷ cos x = 0,43 ÷ 0,9028 = 0,4763 (as respostas da lista).'],
+ d(){painel(20,340,30,30);plano(-2.6,2.6,-2.6,2.6,{semNum:true});circ(0,0,1,K.fg,0,1.5);let c,s;
+  if(S<2){const P=arr('P',.6,.8,{fx:(x,y)=>{const r=Math.hypot(x,y)||1;return[x/r,y/r]}});[c,s]=P}else{s=.43;c=Math.sqrt(1-s*s)}
+  const th=(Math.atan2(s,c)+2*Math.PI)%(2*Math.PI);seg(0,0,c,s,K.fg,1.5);par(t=>.22*Math.cos(t),t=>.22*Math.sin(t),K.e,0,th,2);txt(.34*Math.cos(th/2),.34*Math.sin(th/2),'θ',K.e,'center',14,1);pt(c,s,K.fg,'',5);nome(c,s,'P',K.fg,'left',8,-10);
+  const L=[['θ = '+fmt(th*180/Math.PI,1)+'°',K.e],['cos θ = '+fmt(c,4),K.fg],['sen θ = '+fmt(s,4),K.fg]];
+  if(S<2){corta(()=>seg(c-4*s,s+4*c,c+4*s,s-4*c,K.mut,1.5));nome(c+.9*s,s-.9*c,'reta tangente',K.mut,'left',6,0);
+   if(Math.abs(c)>.05){const se=1/c;corta(()=>seg(0,0,se,0,K.a,5));L.push(['sec θ = 1 ÷ cos θ = '+fmt(se,4),K.a])}else L.push(['sec θ não existe (cos θ = 0)',K.a]);
+   if(S===1){if(Math.abs(s)>.05){const cs2=1/s,ct=c/s;corta(()=>{seg(0,0,0,cs2,K.b,5);seg(-2.6,1,2.6,1,K.mut,1,[4,4]);seg(0,0,ct*1.0,1,K.mut,1,[3,3]);seg(0,1,ct,1,K.c,5)});L.push(['cossec θ = 1 ÷ sen θ = '+fmt(cs2,4),K.b]);L.push(['cotg θ = cos θ ÷ sen θ = '+fmt(ct,4),K.c])}else L.push(['cossec θ e cotg θ não existem (sen θ = 0)',K.b])}}
+  else{seg(0,0,c,0,K.a,4);seg(c,0,c,s,K.b,4);seg(1,0,1,s/c,K.c,4);seg(c,s,1,s/c,K.mut,1,[3,3]);nome(c/2,0,'cos x = 0,9028',K.a,'center',0,16);nome(c,s/2,'sen x = 0,43',K.b,'right',-8,0);nome(1,s/c,'tg x = 0,4763',K.c,'left',8,-6);L.push(['tg θ = 0,43 ÷ 0,9028 = '+fmt(s/c,4),K.c])}
+  L.forEach((l,i)=>rot(490,60+i*34,l[0],l[1],'left',15,1));
+  equa(S===0?TX`\sec\theta=\frac{1}{\cos\theta}\q x\cos\theta+y\,\sen\theta=1`:S===1?TX`\operatorname{cossec}\theta=\frac{1}{\sen\theta}\q \operatorname{cotg}\theta=\frac{\cos\theta}{\sen\theta}`:TX`\cos x=\sqrt{1-0{,}43^2}=\sqrt{0{,}8151}=0{,}9028\q \tg x=\frac{0{,}43}{0{,}9028}=0{,}4763`,
+   TX`\cos\theta=${fmt(c,4)}\q \sen\theta=${fmt(s,4)}`+(Math.abs(c)>.05?TX`\q \sec\theta=${fmt(1/c,4)}`:'')+(S===1&&Math.abs(s)>.05?TX`\q \operatorname{cossec}\theta=${fmt(1/s,4)}\q \operatorname{cotg}\theta=${fmt(c/s,4)}`:''))}}
+);
+
+// ---------- Listas 8, 9 e 10: números complexos ----------
+const IP=['1','i','−1','−i'],IPT=['1','i','-1','-i'],ipw=k=>[[1,0],[0,1],[-1,0],[0,-1]][((k%4)+4)%4];
+U5.cenas.push(
+ {id:'cxpoti',n:['iⁿ','1 + i + … + iⁿ','1 + z + … + zⁿ'],t:'Potências de i e somas de potências',p:[
+  'Lista 9, questão 1b. Multiplicar por i gira 90° no sentido anti-horário, então as potências de i passam por 1, i, −1, −i e voltam a 1: i⁴ = 1. Arraste n: iⁿ só depende do resto da divisão de n por 4.',
+  'i¹⁴⁸³: 1483 = 4 · 370 + 3, então i¹⁴⁸³ = (i⁴)³⁷⁰ · i³ = i³ = −i (resposta da lista). Arraste n perto de 1483.',
+  'Questão 1c: 1 + i + i² + … + iⁿ. Cada seta é uma parcela; a soma é o ponto onde a última seta termina. Quatro parcelas seguidas somam 1 + i − 1 − i = 0 e fecham um quadrado (sugestão da lista: agrupar em blocos de 4). Na soma até i¹⁷⁸⁹ há 1790 parcelas, 1790 = 4 · 447 + 2: sobram as duas primeiras, e a soma é 1 + i. Arraste n.',
+  'Lista 10, parte B, questão 5, com a mesma ideia: z = √3 ÷ 2 + i ÷ 2 = cos 30° + i sen 30°. Cada parcela gira 30° em relação à anterior, e z¹² = 1: doze parcelas seguidas fecham um polígono de 12 lados e somam 0. Até z⁴⁸ há 49 parcelas, 49 = 4 · 12 + 1, e a soma é 1. Arraste n.'],
+ d(){tela();const n=S===1?barra('n1',60,360,472,1480,1490,1483,K.e,1):barra('n'+S,60,360,472,0,S===3?48:12,S===3?13:7,K.e,1);rot(380,472,'n = '+n,K.e,'left',15,1);painel(52,18,18,60);
+  if(S<2){pq(0,0,1.6);circ(0,0,1,K.mut,0,1);for(let k=0;k<4;k++){const p=ipw(k);pt(p[0],p[1],K.a,'',5);nome(p[0],p[1],IP[k],K.a,'left',p[0]<0?-24:8,p[1]<0?16:-12)}const p=ipw(n);seta(0,0,p[0],p[1],K.d,'');
+   g.strokeStyle=K.d;g.lineWidth=2;g.beginPath();g.arc(X(p[0]),Y(p[1]),14,0,7);g.stroke();nome(p[0]*.5,p[1]*.5,'iⁿ',K.d,'left',8,-10);
+   rot(70,34,'n = '+n+' = 4 · '+Math.floor(n/4)+' + '+n%4+'   →   i'+sobe(n)+' = i'+sobe(n%4)+' = '+IP[n%4],K.d,'left',16,1);equa(TX`i^0=1\q i^1=i\q i^2=-1\q i^3=-i\q i^4=1`,TX`i^{${n}}=\left(i^4\right)^{${Math.floor(n/4)}}\cdot i^{${n%4}}=${IPT[n%4]}`);return}
+  const z=S===2?[0,1]:[Math.sqrt(3)/2,.5],c0=S===2?[.5,.5]:[.5,1+Math.sqrt(3)/2];pq(c0[0],c0[1],S===2?1.4:2.4);let s=[0,0],w=[1,0];const per=S===2?4:12;
+  for(let k=0;k<=n;k++){const t=[s[0]+w[0],s[1]+w[1]];g.globalAlpha=k<=n-per?.25:1;seta(s[0],s[1],t[0],t[1],k%2?K.a:K.b,'',2);g.globalAlpha=1;s=t;w=cmul(w,z)}
+  pt(0,0,K.fg,'',4);nome(0,0,'0',K.fg,'right',-8,10);pt(s[0],s[1],K.d,'',6);nome(s[0],s[1],'soma = '+cs(s),K.d,'left',10,-12);
+  const m=n+1,q=Math.floor(m/per),r=m%per;rot(70,34,(S===2?'1 + i + … + iⁿ':'1 + z + … + zⁿ')+':  '+m+' parcelas = '+per+' · '+q+' + '+r+'   →   soma das '+r+' primeiras = '+cs(s),K.d,'left',14,1);
+  equa(S===2?TX`1+i+i^2+i^3=0`:TX`z=\cos 30^\circ+i\,\sen 30^\circ\q z^{12}=1\q 1+z+\dots+z^{11}=0`,TX`${m}=${per}\cdot ${q}+${r}:\q 1+${S===2?'i':'z'}+\dots+${S===2?'i':'z'}^{${n}}=${ct(s)}`)}},
+
+ {id:'cxbhask',n:['Δ = b² − 4c','z₁','z₂','x² + bx + c','z̄'],t:'Equação do 2º grau com Δ < 0: raízes complexas conjugadas',p:[
+  'Lista 8, questão 6, e Lista 9, questão 5. À esquerda, o gráfico de y = x² + bx + c para x real. À direita, o plano complexo com as raízes de z² + bz + c = 0 pela fórmula de Bhaskara: z = (−b ± √Δ) ÷ 2, com Δ = b² − 4c. Arraste b e c. Com Δ ≥ 0 as raízes são reais: os pontos em que a parábola corta o eixo x. Com Δ < 0 a parábola não corta o eixo x, e as raízes saem do eixo real: z = −b ÷ 2 ± i · √(−Δ) ÷ 2, um par de conjugados (um é o reflexo do outro no eixo real).',
+  'As três equações da questão 6 da Lista 8: z² + 1 = 0 (z = ±i), z² − 2z + 2 = 0 (z = 1 ± i; na resolução da lista, √−4 = 2i) e z² + 4z + 13 = 0 (z = −2 ± 3i). Arraste a barra para trocar a equação.',
+  'Lista 9, questão 5. Com coeficientes reais, se z é raiz, o conjugado z̄ também é raiz. Arraste a raiz z: o polinômio de grau 2 com raízes z e z̄ é (x − z)(x − z̄) = x² − (z + z̄) · x + z · z̄ = x² − 2 · Re(z) · x + |z|², em que Re(z) é a parte real de z. Com z = 1 − 3i, dá x² − 2x + 10 (resposta da lista).'],
+ d(){tela();let b,c;const PB=[[0,1],[-2,2],[4,13]];
+  if(S===0){b=barra('bb',60,300,472,-6,6,-2,K.a,.1);c=barra('cb',420,700,472,-4,14,2,K.b,.1);rot(60,446,'b = '+fmt(b,1),K.a,'left',14,1);rot(420,446,'c = '+fmt(c,1),K.b,'left',14,1)}
+  else if(S===1){const k=barra('pb',60,300,472,0,2,1,K.e,1);[b,c]=PB[k];rot(320,472,'z² '+(b?(b<0?'− ':'+ ')+(Math.abs(b)===1?'':Math.abs(b))+'z ':'')+'+ '+c+' = 0',K.e,'left',15,1)}
+  painel(400,20,30,S===2?40:80);pq(0,0,4);let z=null;if(S===2){z=arr('zr',1,-3,{c:K.d,fx:(x,y)=>[Math.round(x*10)/10,Math.round(y*10)/10]});b=-2*z[0];c=z[0]**2+z[1]**2}
+  const D=b*b-4*c,R=D>=0?[[(-b-Math.sqrt(D))/2,0],[(-b+Math.sqrt(D))/2,0]]:[[-b/2,Math.sqrt(-D)/2],[-b/2,-Math.sqrt(-D)/2]];
+  if(D<0)seg(R[0][0],R[0][1],R[1][0],R[1][1],K.mut,1.5,[4,4]);R.forEach((p,i)=>{pt(p[0],p[1],i?K.b:K.a,'',6);nome(p[0],p[1],S===2?(i?'z̄ = ':'z = ')+cs(p,1):'z'+'₁₂'[i]+' = '+cs(p,2),i?K.b:K.a,'left',10,i?14:-12)});
+  painel(60,450,30,S===2?40:80);plano(-6,6,-6,16,{sx:2,sy:2});const f=x=>x*x+b*x+c;corta(()=>fn(f,K.e));nome(-5.5,clamp(f(-5.5),-5,15),'x² + bx + c',K.e,'left',6,-10);if(D>=0)R.forEach(p=>pt(p[0],0,K.a,'',5));
+  rot(70,34,'Δ = b² − 4c = '+fmt(b*b,2)+' − '+fmt(4*c,2)+' = '+fmt(D,2)+(D<0?' < 0':' ≥ 0'),D<0?K.d:K.c,'left',15,1);
+  equa(S===2?TX`(x-z)(x-\bar z)=x^2-2\,\mathrm{Re}(z)\,x+|z|^2`:TX`z=\frac{-b\pm\sqrt{\Delta}}{2}\q \Delta=b^2-4c\q \Delta<0:\ z=-\frac b2\pm i\,\frac{\sqrt{-\Delta}}{2}`,
+   S===2?TX`z=${ct(z,1)}:\q x^2${b<0?'':'+'}${fmt(b,1)}\,x+${fmt(c,2)}`:TX`z^2${b<0?'':'+'}${fmt(b,1)}\,z+${fmt(c,1)}=0:\q \Delta=${fmt(D,2)}\q z=${ct(R[0])},\ ${ct(R[1])}`)}},
+
+ {id:'cxalfa',n:['w = 2 + αi','z = w ÷ (1 − i)','reta Re(w) = 2','reta x + y = 2'],t:'z = (2 + αi) ÷ (1 − i): quando z é real e quando é imaginário puro',p:[
+  'Lista 9, questão 2. Arraste α (um número real). O número w = 2 + αi fica na reta vertical em que a parte real é 2. Dividir por 1 − i é multiplicar pelo conjugado 1 + i e dividir por |1 − i|² = 2: z = w · (1 + i) ÷ 2. Como 1 + i tem módulo √2 e argumento 45°, z é w girado 45° no sentido anti-horário, com o módulo dividido por √2. A conta: z = (2 − α) ÷ 2 + i · (2 + α) ÷ 2.',
+  'Quando α varia, z percorre a reta x + y = 2 (a reta Re(w) = 2 girada). z é real (está no eixo real) quando a parte imaginária (2 + α) ÷ 2 vale 0: α = −2, z = 2. z é imaginário puro (está no eixo imaginário) quando a parte real (2 − α) ÷ 2 vale 0: α = 2, z = 2i. São as respostas da lista.'],
+ d(){tela();const al=barra('al',60,400,472,-5,5,1,K.e,.1);rot(420,472,'α = '+fmt(al,1),K.e,'left',15,1);painel(52,18,18,60);pq(1,1,3.4);const w=[2,al],z=[(2-al)/2,(2+al)/2];
+  seg(2,-3,2,5,K.a,1.2,[6,4]);nome(2,4.2,'reta Re(w) = 2',K.a,'left',8,0);corta(()=>seg(-3,5,5,-3,K.b,1.2,[6,4]));nome(-1.6,3.6,'reta x + y = 2',K.b,'left',8,0);
+  seta(0,0,w[0],w[1],K.a,'');seta(0,0,z[0],z[1],K.b,'');nome(w[0],w[1],'w = 2 + αi = '+cs(w,1),K.a,'left',10,-10);nome(z[0],z[1],'z = w ÷ (1 − i) = '+cs(z,2),K.b,z[0]<1?'right':'left',z[0]<1?-10:10,-12);
+  const tw=Math.atan2(w[1],w[0]);par(t=>.8*Math.cos(t),t=>.8*Math.sin(t),K.d,tw,tw+Math.PI/4,2);nome(.9*Math.cos(tw+Math.PI/8),.9*Math.sin(tw+Math.PI/8),'45°',K.d,'left',4,0);
+  if(S===1){pt(2,0,K.c,'',7);nome(2,0,'α = −2: z = 2 (real)',K.c,'left',10,16);pt(0,2,K.c,'',7);nome(0,2,'α = 2: z = 2i (imaginário puro)',K.c,'right',-10,-10)}
+  rot(70,34,'|w| = '+fmt(Math.hypot(...w))+'   |z| = '+fmt(Math.hypot(...z))+' = |w| ÷ √2',K.fg,'left',14,1);
+  equa(TX`z=\frac{2+\alpha i}{1-i}=\frac{(2+\alpha i)(1+i)}{2}=\frac{2-\alpha}{2}+i\,\frac{2+\alpha}{2}`,TX`\alpha=${fmt(al,1)}:\q z=${ct(z)}`+(S?TX`\q \text{real: }\alpha=-2\q \text{imaginário puro: }\alpha=2`:''))}},
+
+ {id:'cxpotn',n:['zⁿ','argumento n · θ','n que servem'],t:'Para quais n a potência zⁿ é real ou imaginária pura',p:[
+  'Lista 10, parte B, questão 7: para quais inteiros n o número (1 − √3 i)ⁿ é real. Na forma polar, 1 − √3 i = 2 · (cos(−60°) + i sen(−60°)). Pela fórmula de De Moivre, (1 − √3 i)ⁿ tem módulo 2ⁿ e argumento −60° · n. O desenho mostra só a direção (círculo de raio 1; o módulo vai escrito). zⁿ é real quando a direção está no eixo real: −60° · n múltiplo de 180°, ou seja, n múltiplo de 3. Arraste n; os quadrados verdes embaixo são os n que servem.',
+  'Questão 8: (−√3 + i)ⁿ imaginário puro. −√3 + i = 2 · (cos 150° + i sen 150°), e (−√3 + i)ⁿ tem argumento 150° · n. Imaginário puro é direção no eixo imaginário: 150° · n = 90° + 180° · k para algum inteiro k. Isso acontece para n = …, −9, −3, 3, 9, 15, 21, …: os n que deixam resto 3 na divisão por 6.',
+  'Questão 6: (1 + i)ⁿ = (1 − i)ⁿ. Os dois têm módulo (√2)ⁿ; os argumentos são 45° · n e −45° · n, que giram em sentidos opostos. As direções coincidem quando 90° · n é múltiplo de 360°: n múltiplo de 4.'],
+ d(){tela();const n=barra('nn'+S,40,760,472,-12,24,S===2?3:4,K.e,1),Z=[[-60,2,'1 − √3 i',k=>((k%3)+3)%3===0],[150,2,'−√3 + i',k=>((k%6)+6)%6===3],[45,Math.SQRT2,'1 + i',k=>((k%4)+4)%4===0]][S],th=Z[0]*Math.PI/180,ok=Z[3](n);
+  for(let k=-12;k<=24;k++){const x=40+(k+12)*20;g.globalAlpha=Z[3](k)?.6:.15;g.fillStyle=Z[3](k)?K.c:K.mut;g.fillRect(x-8,428,16,16);g.globalAlpha=1;if(k%3===0)rot(x,412,String(k).replace('-','−'),K.mut,'center',11)}rot(40,394,'n que servem (verde), de −12 a 24:',K.mut,'left',12);
+  painel(52,18,18,120);pq(1.15,0,1.4);circ(0,0,1,K.mut,0,1);seg(-1.3,0,1.3,0,S===0?K.c:K.fg,S===0?3:1.4);seg(0,-1.3,0,1.3,S===1?K.c:K.fg,S===1?3:1.4);
+  const dir=t=>[Math.cos(t),Math.sin(t)],u=dir(th),v=dir(n*th);seta(0,0,u[0]*.6,u[1]*.6,K.mut,'',2);nome(u[0]*.6,u[1]*.6,'z = '+Z[2],K.mut,'left',6,-6);seta(0,0,v[0],v[1],ok?K.c:K.a,'',3);nome(v[0],v[1],'zⁿ',ok?K.c:K.a,'left',8,-10);
+  if(S===2){const v2=dir(-n*th);seta(0,0,v2[0],v2[1],K.b,'',3);nome(v2[0],v2[1],'(1 − i)ⁿ',K.b,'left',8,14)}
+  const ag=n*Z[0],red=((ag%360)+360)%360;const ng=v=>String(v).replace('-','−'),TX0=480;rot(TX0,40,'n = '+ng(n),K.e,'left',16,1);rot(TX0,68,'argumento n · θ = '+ng(n)+' · '+(Z[0]<0?'(−'+(-Z[0])+'°)':Z[0]+'°')+' = '+ng(ag)+'°',ok?K.c:K.a,'left',15,1);rot(TX0,94,'= '+red+'° (dando voltas)',ok?K.c:K.a,'left',15,1);
+  rot(TX0,120,'módulo = '+(S===2?'(√2)':'2')+sobe(n),K.fg,'left',15,1);rot(TX0,150,ok?(S===0?'real':S===1?'imaginário puro':'(1 + i)ⁿ = (1 − i)ⁿ'):(S===0?'não é real':S===1?'não é imaginário puro':'(1 + i)ⁿ ≠ (1 − i)ⁿ'),ok?K.c:K.d,'left',16,1);
+  equa([TX`(1-\sqrt3\,i)^n=2^n\big(\cos(-60^\circ n)+i\,\sen(-60^\circ n)\big)\q \text{real}\ \Leftrightarrow\ 3\mid n`,TX`(-\sqrt3+i)^n=2^n\big(\cos(150^\circ n)+i\,\sen(150^\circ n)\big)\q \text{imaginário puro}\ \Leftrightarrow\ n=3+6k`,TX`(1\pm i)^n=(\sqrt2)^n\big(\cos(45^\circ n)\pm i\,\sen(45^\circ n)\big)\q \text{iguais}\ \Leftrightarrow\ 4\mid n`][S],
+   TX`n=${n}:\q n\cdot\theta=${ag}^\circ\equiv ${red}^\circ`)}}
+);}
+
 function niveis(f,ls,c,w=1,n=56){const m=Math.max(8,Math.round(n*(H-V.t-V.b)/(W-V.l-V.r))),dx=(V.x1-V.x0)/n,dy=(V.y1-V.y0)/m,v=[];
  for(let j=0;j<=m;j++){v.push([]);for(let i=0;i<=n;i++)v[j].push(f(V.x0+i*dx,V.y0+j*dy))}
  g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(const L of ls)for(let j=0;j<m;j++)for(let i=0;i<n;i++){const a=v[j][i],b=v[j][i+1],cc=v[j+1][i+1],d=v[j+1][i],x=V.x0+i*dx,y=V.y0+j*dy,p=[];
@@ -3935,6 +4499,55 @@ LIG.push(
 ['mea.cxraiz','mam1.segunda','A equação característica pode ter raízes complexas α ± β · i; elas são números complexos como os desta cena.',''],
 ['mea.cxpot','calB.taylor','A fórmula de Euler e^(ix) = cos x + i sen x é a que se obtém somando as séries de Maclaurin de eˣ, cos e sen.',''],
 ['mea.cxpolar','calC.coords','As coordenadas polares do plano complexo são as coordenadas polares usadas nas integrais duplas de Cálculo C.','']
+);
+
+// Ligações das cenas feitas a partir das Listas 1 a 10 de MAT01123 (src/15c-mea.js e src/15d-mea.js).
+// Primeiro id = base matemática, segundo = aplicação; quinto elemento 1 = mesmo assunto em duas cadeiras.
+LIG.push(
+['mea.venn','algI.conjuntos','A reunião, a interseção e o complementar do diagrama de Venn são as operações com conjuntos de Álgebra I.','',1],
+['mea.venn','mea.quant','“Para todo x, P(x)” é A = U e “existe x com P(x)” é A ≠ ∅: as sentenças com quantificadores viram afirmações sobre conjuntos.',''],
+['mea.venn','mea.contrap','“Se P então Q” é a inclusão P ⊆ Q; a contrapositiva é a mesma inclusão entre os complementares, Qᶜ ⊆ Pᶜ.',''],
+['mea.inducao','mea.fatorial','A demonstração de n! > 2ⁿ tem as mesmas duas partes da indução: caso inicial e passo de indução.',''],
+['mea.inducao','mea.geom','A fórmula da soma 1 + r + … + rⁿ é demonstrada por indução: caso inicial n = 0 e passo somando rⁿ⁺¹ aos dois lados.',''],
+['mea.inducao','mea.forte','A indução forte usa como hipótese todos os casos de 8 até n, e não só o caso n.',''],
+['mea.forte','algI.diofantina','Escrever n = 3a + 5b é achar uma solução da equação diofantina 3a + 5b = n com a e b não negativos.',''],
+['mea.geom','matfin.anuidades','O valor de uma série de pagamentos iguais é uma soma 1 + r + … + rⁿ com r ligado à taxa de juros.',''],
+['mea.geom','calB.series','A soma 1 + r + … + rⁿ é a soma parcial da série geométrica.',''],
+['mea.conj','mea.dizima','Uma dízima periódica é um número racional p ÷ q, e a expansão decimal de todo racional termina ou é periódica.',''],
+['vga.reta','mea.afim','A equação da reta de Vetores e Geometria Analítica é o gráfico da função afim f(x) = ax + b.','',1],
+['mea.afim','mea.locadora','Cada locadora cobra uma função afim: a inclinação é o preço por quilômetro e o coeficiente b é a taxa fixa.',''],
+['mea.afim','mea.escala','A escala linear, a escala N e a caixa d’água são funções afins determinadas por dois pontos.',''],
+['mea.afim','mea.partes','Cada faixa do imposto e do preço da alcatra é uma função afim; a parcela a deduzir é o coeficiente b com o sinal trocado.',''],
+['mea.afim','mea.copias','O custo de n cópias é, em cada faixa, uma função linear de n com inclinação igual ao preço da faixa.',''],
+['mea.afim','calA.derivada','A inclinação Δy ÷ Δx entre dois pontos é a taxa de variação média; a derivada é a inclinação da reta tangente.',''],
+['mea.parab','mea.sinais','O sinal de a dá a concavidade da parábola e c é a altura do ponto (0; c).',''],
+['calA.derivada','mea.sinais','O sinal de b é o sinal de f′(0), a inclinação da reta tangente em x = 0 (dica da Lista 5).',''],
+['mea.parab','mea.convexa','Com a > 0 a parábola fica abaixo de suas cordas: a diferença entre a corda e o gráfico no ponto médio é a · (x₁ − x₂)² ÷ 4.',''],
+['mea.convexa','analise.convexa','A desigualdade f((x₁ + x₂) ÷ 2) ≤ (f(x₁) + f(x₂)) ÷ 2 é a definição de função convexa no ponto médio.',''],
+['mea.parab','mea.receita','A receita máxima está no vértice da parábola R, no ponto médio das raízes.',''],
+['mea.receita','calA.otim','A receita máxima também sai da derivada: R′(p) = 0 no vértice da parábola.',''],
+['mea.inversa','mea.invgraf','f⁻¹(y) é o x com f(x) = y, e o gráfico de f⁻¹ é o gráfico de f refletido na reta y = x.','',1],
+['mea.explog','mea.razao','Multiplicar sempre pela mesma razão é a função exponencial; o ln dos termos fica sobre uma reta porque ln transforma produto em soma.',''],
+['mea.explog','mea.juros','A quantidade P · fᵗ é uma função exponencial; o tempo para chegar a um alvo sai do logaritmo.',''],
+['mea.juros','matfin.compostos','O capital a juros compostos de 2% ao mês é 2000 · 1,02ᵗ, o montante M = C · (1 + i)ⁿ de Matemática Financeira.','',1],
+['mea.juros','sem1.exp','Epidemia, juros e meia-vida são modelos com função exponencial e logaritmo, como no Seminário Integrador I.','',1],
+['mea.explog','mea.doispts','Dois pontos com y positivo determinam uma única função y = b · aˣ.',''],
+['mea.trig','mea.transf','g(x) = A + B sen(C(x − D)) é o seno do círculo trigonométrico transladado, refletido, alongado ou comprimido.',''],
+['mea.transf','mea.temp','A temperatura T(x) = 20 + 8 cos(2π(x − 1) ÷ 12) é obtida de cos x com as transformações da Lista 7.',''],
+['mea.temp','sem1.circular','Um fenômeno periódico descrito por A + B cos(C(x − D)) é uma modelagem com função circular.','',1],
+['mea.transf','fis1.oscila','A posição de um oscilador, A cos(ωt + φ), é um cosseno com amplitude A e período 2π ÷ ω.',''],
+['mea.trig','mea.secante','sec, cossec e cotg são 1 ÷ cos, 1 ÷ sen e cos ÷ sen do círculo trigonométrico.',''],
+['mea.cxi','mea.cxpoti','Multiplicar por i gira 90°, então as potências de i se repetem a cada 4.',''],
+['mea.geom','mea.cxpoti','A soma 1 + z + … + zⁿ é a soma geométrica da Lista 2 com razão complexa.',''],
+['mea.cxconj','mea.cxbhask','As raízes de uma equação de 2º grau com coeficientes reais e Δ < 0 são um número complexo e o conjugado dele.',''],
+['mea.parab','mea.cxbhask','A parábola x² + bx + c que não corta o eixo x corresponde à equação com Δ < 0.',''],
+['mea.cxconj','mea.cxalfa','Dividir por 1 − i é multiplicar pelo conjugado 1 + i e dividir por |1 − i|² = 2.',''],
+['mea.cxprod','mea.cxalfa','Multiplicar por (1 + i) ÷ 2 gira 45° e divide o módulo por √2.',''],
+['mea.cxpot','mea.cxpotn','Pela fórmula de De Moivre, zⁿ tem argumento n · θ; a direção decide se zⁿ é real ou imaginário puro.',''],
+['mea.divide','algI.euclides','a | b quando a divisão euclidiana de b por a tem resto 0.',''],
+['mea.raizp','algI.primos','A irracionalidade de √p usa o teorema fundamental da aritmética: cada natural tem uma única fatoração em primos.','',1],
+['mea.conj','mea.raizp','A cena dos conjuntos numéricos afirma que √2 não é p ÷ q; esta demonstra o mesmo para todo primo p.',''],
+['mea.contrap','mea.raizp','Supor √p = m ÷ n e chegar a uma contradição é uma demonstração por absurdo, da mesma unidade de dedução da contraposição.','']
 );
 
 let MP={q:'',res:null,rl:null,lista:[],sel:null,hov:null,hk:'',fil:'todas',nos:[],cab:[],sep:[],w:0,h:0,ok:false};
