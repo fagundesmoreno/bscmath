@@ -308,15 +308,15 @@ u2.cenas.push(
  {id:'dsen',n:['círculo de raio 1','P','sen θ','cos θ','vetor tangente','gráfico de sen','reta tangente','setor de ângulo θ','sen θ ÷ θ'],t:'Derivada do seno e do cosseno: o círculo de raio 1',p:[
   'À esquerda, o ponto P = (cos θ; sen θ) no círculo de raio 1. Arraste θ na barra. Quando θ aumenta, P anda sobre o círculo, na direção do vetor tangente (−sen θ; cos θ): ele é perpendicular ao raio OP e tem comprimento 1. A segunda coordenada desse vetor, cos θ, é a taxa com que a altura sen θ muda. Este desenho com o vetor tangente é de fora do Stewart; a prova do Stewart está no passo 3.',
   'À direita, o gráfico de sen e a reta tangente a ele em θ. A inclinação dessa reta tangente é o número cos θ: o mesmo número que é a altura do gráfico de cos em θ (segmento azul). A derivada de sen é cos. Do mesmo jeito, a primeira coordenada do vetor tangente, −sen θ, é a derivada de cos (Stewart, p. 175).',
-  'A prova do Stewart (p. 174, Figura 2) usa o setor de ângulo θ no círculo de raio 1. O segmento BC, perpendicular a OA, mede sen θ; o arco AB mede θ; o segmento AE, tangente em A, mede tg θ. Do desenho, sen θ < θ < tg θ. Dividindo por sen θ e invertendo, cos θ < sen θ ÷ θ < 1. Arraste θ para perto de 0: sen θ ÷ θ fica entre cos θ e 1, e os dois se aproximam de 1. Esse limite é o que a conta da derivada de sen precisa (p. 173).'],
+  'A prova do Stewart (p. 174, Figura 2) usa o setor de ângulo θ no círculo de raio 1. O segmento BC, perpendicular a OA, mede sen θ; o arco AB mede θ; o segmento AD, tangente em A, mede tg θ. Do desenho, sen θ < θ < tg θ. Dividindo por sen θ e invertendo, cos θ < sen θ ÷ θ < 1. Arraste θ para perto de 0: sen θ ÷ θ fica entre cos θ e 1, e os dois se aproximam de 1. Esse limite é o que a conta da derivada de sen precisa (p. 173).'],
  d(){tela();const th=barra(S>1?'th2':'th',60,300,478,S>1?.05:0,S>1?1.4:6.28,1,K.e,.01);rot(310,478,'θ = '+fmt(th)+' radianos',K.e,'left',15,1);const c=Math.cos(th),s=Math.sin(th);
   painel(30,480,95,115);plano(-1.35,1.35,-1.35,1.35,{semNum:1});circ(0,0,1,K.fg,0,1.5);nome(-.7,-.95,'círculo de raio 1',K.fg,'right',0,14);
   if(S<2){seg(0,0,c,s,K.mut,1.5);seg(c,0,c,s,K.b,3);seg(0,0,c,0,K.a,3);nome(c,s/2,'sen θ = '+fmt(s,3),K.b,c<0?'right':'left',c<0?-8:8,0);nome(c/2,0,'cos θ = '+fmt(c,3),K.a,'center',0,16);
    seta(c,s,c-.6*s,s+.6*c,K.d,'');nome(c-.6*s,s+.6*c,'vetor tangente',K.d,'left',6,-8);pt(c,s,K.fg,'P',5,8,-12)}
   else{const tg=Math.tan(th);poli([[0,0],...Array.from({length:21},(_,i)=>[Math.cos(th*i/20),Math.sin(th*i/20)])],null,K.c,1,.2);
    seg(0,0,1,0,K.fg,1.5);seg(0,0,c,s,K.fg,1.5);corta(()=>{seg(0,0,1,tg,K.mut,1,[4,3]);seg(1,0,1,tg,K.d,3)});seg(c,0,c,s,K.b,3);
-   txt(-.08,-.1,'O',K.fg,'right',13,1);txt(1.04,-.1,'A',K.fg,'left',13,1);txt(c-.04,s+.1,'B',K.fg,'right',13,1);txt(c,-.12,'C',K.fg,'center',13,1);if(tg<1.3)txt(1.05,tg,'E',K.fg,'left',13,1);
-   nome(.45,.08,'setor de ângulo θ',K.c,'left',0,-8);rot(40,40,'BC = sen θ = '+fmt(s,4),K.b,'left',14,1);rot(40,62,'arco AB = θ = '+fmt(th,4),K.c,'left',14,1);rot(40,84,'AE = tg θ = '+fmt(tg,4),K.d,'left',14,1)}
+   txt(-.08,-.1,'O',K.fg,'right',13,1);txt(1.04,-.1,'A',K.fg,'left',13,1);txt(c-.04,s+.1,'B',K.fg,'right',13,1);txt(c,-.12,'C',K.fg,'center',13,1);if(tg<1.3)txt(1.05,tg,'D',K.fg,'left',13,1);
+   nome(.45,.08,'setor de ângulo θ',K.c,'left',0,-8);rot(40,40,'BC = sen θ = '+fmt(s,4),K.b,'left',14,1);rot(40,62,'arco AB = θ = '+fmt(th,4),K.c,'left',14,1);rot(40,84,'AD = tg θ = '+fmt(tg,4),K.d,'left',14,1)}
   painel(380,18,30,60);if(S<2){plano(-.3,6.6,-1.3,1.3,{sx:1,sy:.5,x:'θ',y:' '});fn(Math.sin,K.b,-.3,6.6,2.5);if(S)fn(Math.cos,K.a,-.3,6.6,1.5,[6,4]);nome(1.6,1,'gráfico de sen',K.b,'left',0,-10);
    tgSeg(th,s,c,.9,K.d);nome(th+.9,s+.9*c,'reta tangente',K.d,'left',4,0);pt(th,s,K.b,'',5);if(S){seg(th,0,th,c,K.a,3);pt(th,c,K.a,'',4)}
    rot(400,40,'inclinação da reta tangente = '+fmt(c,3),K.d,'left',14,1);if(S)rot(400,62,'cos θ = '+fmt(c,3),K.a,'left',14,1)}
@@ -383,6 +383,178 @@ u4.cenas.splice(iT,0,
   seg(q.x0,q.F(q.a),q.x1,q.F(q.a),K.grid,1,[3,4]);seg(x,q.F(q.a),x,q.F(x),K.c,4);pt(x,q.F(x),K.b,'',5);rot(460,34,'F(x) − F(a) = '+fmt(A,4),K.c,'left',14,1);
   if(S){tgSeg(x,q.F(x),q.f(x),.12*(q.x1-q.x0),K.d,2);nome(x+.12*(q.x1-q.x0),q.F(x)+.12*(q.x1-q.x0)*q.f(x),'reta tangente',K.d,'left',4,0);rot(460,56,'inclinação da reta tangente = f(x) = '+fmt(q.f(x),4),K.d,'left',14,1)}
   equa(TX`\int ${q.ft}\dd x=${q.Ft}+C\q \int_a^x f(t)\dd t=F(x)-F(a)`+(S?TX`\q F'(x)=f(x)`:''),TX`\int_{${fmt(q.a,0)}}^{${fmt(x)}}${q.fs()}\dd t=F(${fmt(x)})-F(${fmt(q.a,0)})=${fmt(q.F(x),4)}-${fp(q.F(q.a),4)}=${fmt(A,4)}`)}});}
+
+// De onde saem as derivadas e as integrais das funções trigonométricas (Cálculo A; as potências de sen e cos ficam em src/20b-calB.js).
+// Fonte: Stewart, Cálculo vol. 1, 7ª ed.; páginas impressas nas legendas, conferidas no PDF. Desenho que não está no livro é avisado na legenda.
+const disco=(cx,cy,u)=>{painel(0,0,0,0);Object.assign(V,{x0:-cx/u,x1:(W-cx)/u,y0:-(H-cy)/u,y1:cy/u})};
+const arcoT=(r,a,b,c,w=2.5)=>par(t=>r*Math.cos(t),t=>r*Math.sin(t),c,a,b,w);
+const tgS=(x,y,m,r,c,w=2.5)=>corta(()=>{const k=r/Math.sqrt(1+m*m*.15);seg(x-k,y-m*k,x+k,y+m*k,c,w)});
+const faixas=(f,a,b,n,cs,al=.45)=>{const h=(b-a)/n;for(let i=0;i<n;i++)area(f,a+i*h,a+(i+1)*h,cs(i),al)};
+{const cA=C.find(c=>c.id==='calA'),u2=cA.un.find(u=>/A derivada/.test(u.tit)),u4=cA.un.find(u=>/A integral/.test(u.tit)),PI=Math.PI,{sin,cos,tan}=Math,sec=x=>1/cos(x);
+const barT=(id,x1,x2,mn,mx,ini,st,lab,c,un='')=>{const v=barra(id,x1,x2,478,mn,mx,ini,c,st);rot(x2+12,478,lab+' = '+fmt(v)+un,c,'left',15,1);return v};
+const barN=(id,x1,x2,mx,ini)=>{const n=Math.round(barra(id,x1,x2,478,1,mx,ini,K.mut,1));rot(x2+12,478,'n = '+n,K.fg,'left',15,1);return n};
+const L=(i,s,c,x=20)=>rot(x,20+22*i,s,c,'left',14,1);
+// setor com a reta tangente em A: devolve os pontos D, D′ e F (F está em OD′ com |OF| = |OD|)
+const raioT=(th,dt)=>{const s=sec(th),t2=th+dt;return{D:[1,tan(th)],D2:[1,tan(t2)],F:[s*cos(t2),s*sin(t2)]}};
+const desTg=(th,dt)=>{disco(60,430,200);const{D,D2,F}=raioT(th,dt);seg(0,0,1.25,0,K.mut,1.2);seg(1,0,1,2.02,K.mut,1.5,[5,4]);arcoT(1,0,1.35,K.fg,1.5);
+ seg(0,0,...D,K.a,2.5);seg(0,0,...D2,K.mut,1.5);seg(1,0,...D,K.b,3.5);seg(...D,...D2,K.d,5);arcoT(sec(th),th,th+dt,K.c,3);arcoT(.25,0,th,K.e,2);
+ txt(.3,.1,'θ',K.e,'left',15,1);txt(-.05,-.06,'O',K.fg,'right',13,1);txt(1.03,-.07,'A',K.fg,'left',13,1);pt(...D,K.fg,'D',4,10,4);pt(...D2,K.fg,'D′',4,10,-4);pt(...F,K.c,'',3.5);return{D,D2,F}};
+const zoomTg=(th,dt,q)=>{const{D,D2,F}=raioT(th,dt),k=250/(D2[1]-D[1]),x0=640,y0=400,z=p=>[x0+k*(p[0]-D[0]),y0-k*(p[1]-D[1])],s=sec(th);tela();const d=[x0,y0],d2=z(D2),f=z(F);
+ seg(...d,...d2,K.d,4);seg(...f,...d2,K.a,4);g.strokeStyle=K.c;g.lineWidth=4;g.beginPath();for(let i=0;i<=20;i++){const p=z([s*cos(th+dt*i/20),s*sin(th+dt*i/20)]);i?g.lineTo(...p):g.moveTo(...p)}g.stroke();
+ g.strokeStyle=K.e;g.lineWidth=2;g.beginPath();g.arc(x0,y0,46,-PI/2-th,-PI/2);g.stroke();rot(x0-60*sin(th/2)-4,y0-62*cos(th/2),'θ',K.e,'center',14,1);
+ rot(x0,y0+18,'D',K.fg,'center',13,1);rot(d2[0]+4,d2[1]-16,'D′',K.fg,'center',13,1);rot(x0+10,(d[1]+d2[1])/2,'Δtg = '+fmt(D2[1]-D[1],4),K.d,'left',13,1);
+ rot((d[0]+f[0])/2-14,(d[1]+f[1])/2+14,'sec θ · Δθ = '+fmt(s*dt,4),K.c,'right',13,1);rot((f[0]+d2[0])/2-10,(f[1]+d2[1])/2-12,'Δsec = '+fmt(Math.hypot(...D2)-s,4),K.a,'right',13,1)};
+const iS=u2.cenas.findIndex(s=>s.id==='dsen')+1;
+u2.cenas.splice(iS,0,
+ {id:'dsendef',n:['P','Q','reta secante PQ','quociente','primeira parcela','segunda parcela','(cos h − 1) ÷ h','sen h ÷ h','gráfico de cos'],t:'Derivada do seno pela definição: de onde sai o cosseno',p:[
+  'À esquerda, o gráfico de sen, o ponto P de abscissa x e o ponto Q de abscissa x + h. Arraste x no eixo e h na barra. A inclinação da reta secante PQ é o quociente (sen(x + h) − sen x) ÷ h. À direita, esse quociente desenhado como função de h, com x fixo. A derivada de sen em x é o limite do quociente quando h tende a 0 (Stewart, p. 173).',
+  'A fórmula da adição diz que sen(x + h) = sen x · cos h + cos x · sen h. Trocando sen(x + h) por essa soma, o quociente vira a soma de duas parcelas: sen x · (cos h − 1) ÷ h, em laranja, e cos x · (sen h ÷ h), em verde. À direita, as duas parcelas e a soma delas (roxo) como funções de h. Quando h tende a 0, a parcela laranja tende a 0 e a verde tende a cos x.',
+  'Em cada parcela, sen x e cos x não dependem de h. O que varia com h são os dois fatores desenhados à direita: (cos h − 1) ÷ h, que tende a 0, e sen h ÷ h, que tende a 1 (Stewart, Equações 2 e 3, p. 174 e 175). Arraste h para perto de 0 e leia os dois números.',
+  'Juntando os limites: a derivada de sen em x é sen x · 0 + cos x · 1 = cos x (Stewart, p. 175). O seno de x é multiplicado por 0 e desaparece da conta; o cosseno de x é multiplicado por 1 e fica. Na esquerda, o gráfico de cos, tracejado: a altura dele em x é a inclinação da reta tangente ao gráfico de sen em x.'],
+ d(){tela();let h=barra('h',60,300,478,-1.5,1.5,1,K.e,.01);if(Math.abs(h)<.01)h=.01;rot(312,478,'h = '+fmt(h),K.e,'left',15,1);
+  painel(48,420,64,64);plano(-.4,6.6,-1.4,1.4,{sx:1,sy:.5,y:' '});const x=arr('x',.8,0,{c:K.fg,fx:v=>[clamp(v,0,6.2),0]})[0],s=sin(x),c=cos(x),q=(sin(x+h)-s)/h;
+  fn(sin,K.a);if(S>2){fn(cos,K.c,-.4,6.6,1.8,[6,4]);seg(x,0,x,c,K.c,3);nome(5.4,cos(5.4),'gráfico de cos',K.c,'right',-4,-6);tgS(x,s,c,1.3,K.b)}
+  corta(()=>{const m=q;seg(x-3,s-3*m,x+3,s+3*m,K.e,S>2?1.2:2)});pt(x,s,K.fg,'P',5,-10,-12);corta(()=>pt(x+h,sin(x+h),K.e,'Q',5,8,12));if(S<3)L(0,'reta secante PQ: inclinação '+fmt(q,4),K.e);else{L(0,'inclinação da reta tangente em P = cos x = '+fmt(c,4),K.b)}
+  L(1,'x = '+fmt(x)+'     sen x = '+fmt(s,4)+'     cos x = '+fmt(c,4),K.fg);
+  const A=h=>Math.abs(h)<1e-6?0:(cos(h)-1)/h,B=h=>Math.abs(h)<1e-6?1:sin(h)/h;painel(450,18,64,64);plano(-1.5,1.5,-1.2,1.25,{sx:.5,sy:.5,x:'h',y:' '});seg(h,-1.2,h,1.25,K.mut,1,[3,4]);
+  if(S===0||S===3){fn(h=>s*A(h)+c*B(h),K.e);seg(-1.5,c,1.5,c,K.c,1.5,[6,4]);pt(h,q,K.e,'',5);pt(0,c,K.c,'',4);L(0,'quociente em h: '+fmt(q,4),K.e,450);L(1,'limite quando h tende a 0: cos x = '+fmt(c,4),K.c,450)}
+  if(S===1){fn(h=>s*A(h),K.b);fn(h=>c*B(h),K.c);fn(h=>s*A(h)+c*B(h),K.e,-1.5,1.5,1.5);pt(h,s*A(h),K.b,'',5);pt(h,c*B(h),K.c,'',5);pt(h,q,K.e,'',4);L(0,'primeira parcela = '+fmt(s*A(h),4),K.b,430);L(1,'segunda parcela = '+fmt(c*B(h),4),K.c,430);L(0,'soma = '+fmt(q,4),K.e,650)}
+  if(S===2){fn(A,K.b);fn(B,K.c);pt(h,A(h),K.b,'',5);pt(h,B(h),K.c,'',5);L(0,'(cos h − 1) ÷ h = '+fmt(A(h),4)+'   tende a 0',K.b,450);L(1,'sen h ÷ h = '+fmt(B(h),4)+'   tende a 1',K.c,450)}
+  equa(S?TX`\frac{\sen(x+h)-\sen x}{h}=\sen x\cdot\frac{\cos h-1}{h}+\cos x\cdot\frac{\sen h}{h}`+(S>1?TX`\ \xrightarrow[\,h\to 0\,]{}\ \sen x\cdot 0+\cos x\cdot 1=\cos x`:''):TX`\frac{\mathrm d}{\mathrm dx}\,\sen x=\lim_{h\to 0}\frac{\sen(x+h)-\sen x}{h}`,
+   S?TX`${fp(s,3)}\cdot ${fp(A(h),3)}+${fp(c,3)}\cdot ${fp(B(h),3)}=${fmt(q,3)}\q \cos ${fmt(x)}=${fmt(c,3)}`:TX`x=${fmt(x)},\ h=${fmt(h)}:\q \frac{\sen(${fmt(x+h)})-\sen(${fmt(x)})}{${fmt(h)}}=\frac{${fmt(sin(x+h),4)}-${fp(s,4)}}{${fmt(h)}}=${fmt(q,4)}`)}},
+ {id:'dsentri',n:['P','Q','Δsen','Δcos','arco Δθ','reta tangente em P','θ'],t:'Um arco pequeno no círculo: por que cos tem sinal de menos',p:[
+  'No círculo de raio 1, P é o ponto do ângulo θ e Q é o ponto do ângulo θ + Δθ. O arco verde de P até Q mede Δθ, porque em radianos o arco de um círculo de raio 1 tem a medida do ângulo. De P até Q, a altura aumenta Δsen (laranja) e a abscissa diminui: Δcos (vermelho) é um número negativo, porque Q está à esquerda de P. Este desenho é de fora do Stewart.',
+  'À direita, a região entre P e Q ampliada. A reta tangente em P é perpendicular ao raio OP. O raio OP faz ângulo θ com a horizontal, então a reta tangente em P faz ângulo θ com a vertical. No triângulo de lado inclinado Δθ, o lado vertical mede perto de cos θ · Δθ e o lado horizontal mede perto de sen θ · Δθ.',
+  'Dividindo por Δθ: Δsen ÷ Δθ fica perto de cos θ, e Δcos ÷ Δθ fica perto de −sen θ. O sinal de menos vem de Δcos ser negativo quando θ está entre 0 e π ÷ 2. Diminua Δθ: o arco se aproxima da reta tangente em P, e os dois quocientes se aproximam de cos θ e de −sen θ (Stewart, Fórmulas 4 e 5, p. 175).'],
+ d(){tela();const th=barT('th',60,230,.15,1.1,.7,.01,'θ',K.e),dt=barT('dt',430,600,.02,.45,.4,.01,'Δθ',K.c),s=cos(th+dt)-cos(th),v=sin(th+dt)-sin(th);
+  disco(70,410,310);seg(0,0,1.12,0,K.mut,1.2);seg(0,0,0,1.1,K.mut,1.2);arcoT(1,0,PI/2,K.fg,1.5);const P=[cos(th),sin(th)],Q=[cos(th+dt),sin(th+dt)];poli([[0,0],[P[0],0],P],null,K.a,1,.12);seg(0,0,...P,K.a,2);arcoT(.16,0,th,K.e,2);txt(.2,.07,'θ',K.e,'left',15,1);txt(-.03,-.05,'O',K.fg,'right',13,1);
+  arcoT(1,th,th+dt,K.c,5);seg(...P,P[0],Q[1],K.b,4);seg(P[0],Q[1],...Q,K.d,4);pt(...P,K.fg,'P',5,8,10);pt(...Q,K.fg,'Q',5,-8,-12);
+  L(0,'Δsen = '+fmt(v,4),K.b);L(1,'Δcos = '+fmt(s,4),K.d);
+  const k=250/dt,x0=700,y0=400,z=(a,b)=>[x0+k*(a-P[0]),y0-k*(b-P[1])];tela();
+  if(S){const q=z(...Q),t=[x0-250*sin(th),y0-250*cos(th)];seg(x0,y0,x0,y0-265,K.mut,1,[3,4]);seg(x0,y0,...t,K.fg,1.5,[6,4]);g.strokeStyle=K.c;g.lineWidth=5;g.beginPath();for(let i=0;i<=20;i++){const a=z(cos(th+dt*i/20),sin(th+dt*i/20));i?g.lineTo(...a):g.moveTo(...a)}g.stroke();
+   seg(x0,y0,x0,q[1],K.b,4);seg(x0,q[1],...q,K.d,4);g.strokeStyle=K.e;g.lineWidth=2;g.beginPath();g.arc(x0,y0,50,-PI/2-th,-PI/2);g.stroke();rot(x0-66*sin(th/2),y0-66*cos(th/2),'θ',K.e,'center',14,1);
+   rot(x0+8,(y0+q[1])/2,'Δsen',K.b,'left',14,1);rot((x0+q[0])/2,q[1]-14,'Δcos',K.d,'center',14,1);rot((x0+q[0])/2-20,(y0+q[1])/2+26,'arco Δθ',K.c,'right',14,1);rot(x0+4,y0+16,'P',K.fg,'left',14,1);rot(q[0]-10,q[1]-8,'Q',K.fg,'right',14,1);rot(t[0]-4,t[1]-12,'reta tangente em P',K.fg,'right',12);
+   L(0,'ampliado '+fmt(k/310,1)+' vezes',K.mut,430)}
+  else{rot(P[0]*310+78,410-310*(P[1]+Q[1])/2,'Δsen',K.b,'left',14,1);rot(70+310*(P[0]+Q[0])/2,410-310*Q[1]-14,'Δcos',K.d,'center',14,1);rot(450,180,'arco de P até Q = arco Δθ = '+fmt(dt),K.c,'left',14,1);rot(450,206,'de P até Q a altura aumenta '+fmt(v,4),K.b,'left',14,1);rot(450,232,'de P até Q a abscissa diminui '+fmt(-s,4),K.d,'left',14,1)}
+  if(S>1){L(2,'Δsen ÷ Δθ = '+fmt(v/dt,4)+'     cos θ = '+fmt(cos(th),4),K.b);L(3,'Δcos ÷ Δθ = '+fmt(s/dt,4)+'     −sen θ = '+fmt(-sin(th),4),K.d)}
+  equa(S?TX`\frac{\Delta\sen}{\Delta\theta}\ \xrightarrow[\Delta\theta\to 0]{}\ \cos\theta\q \frac{\Delta\cos}{\Delta\theta}\ \xrightarrow[\Delta\theta\to 0]{}\ -\sen\theta`:TX`\Delta\sen=\sen(\theta+\Delta\theta)-\sen\theta\q \Delta\cos=\cos(\theta+\Delta\theta)-\cos\theta`,
+   S?TX`\frac{${fmt(v,4)}}{${fmt(dt)}}=${fmt(v/dt,4)}\q \cos ${fmt(th)}=${fmt(cos(th),4)}\q \frac{${fmt(s,4)}}{${fmt(dt)}}=${fmt(s/dt,4)}\q -\sen ${fmt(th)}=${fmt(-sin(th),4)}`:TX`\Delta\sen=${fmt(sin(th+dt),4)}-${fmt(sin(th),4)}=${fmt(v,4)}\q \Delta\cos=${fp(cos(th+dt),4)}-${fmt(cos(th),4)}=${fmt(s,4)}`)}},
+ {id:'dgrau',n:['x em radianos','x em graus','reta tangente'],t:'Por que a derivada de sen só é cos com x em radianos',p:[
+  'As duas curvas têm a mesma escala no eixo x. Na curva azul, x é a medida do ângulo em radianos. Na curva laranja, x é a medida do ângulo em graus: de 0 até 6,6 graus o seno quase não sai de 0. Em x = 0, a reta tangente à curva azul tem inclinação 1, e a reta tangente à curva laranja tem inclinação π ÷ 180 = 0,01745.',
+  'O gráfico do seno com x em graus, de 0 até 360. Arraste x. Um ângulo de x graus mede π · x ÷ 180 radianos, então a função é sen(π · x ÷ 180). Pela Regra da Cadeia, a derivada dela é (π ÷ 180) · cos(π · x ÷ 180): aparece o fator 0,01745. Em radianos esse fator é 1. Por isso o Stewart avisa que as fórmulas das derivadas valem apenas quando x está medido em radianos (p. 175).'],
+ d(){if(!S){painel(52,18,40,40);plano(-.3,6.6,-1.2,1.35,{sx:1,sy:.5,y:' '});const x=arr('x',1,0,{c:K.e,fx:v=>[clamp(v,0,6.5),0]})[0],r=PI/180;fn(sin,K.a);fn(x=>sin(r*x),K.b);tgS(0,0,1,1.2,K.a,1.5);seg(-.3,-.3*r,1.4,1.4*r,K.b,1.5);nome(2.2,sin(2.2),'x em radianos',K.a,'left',8,-8);nome(5.2,sin(r*5.2),'x em graus',K.b,'center',0,-16);nome(1.1,1.1,'reta tangente',K.a,'left',8,-6);
+   pt(x,sin(x),K.a);pt(x,sin(r*x),K.b);L(0,'seno de '+fmt(x)+' radianos = '+fmt(sin(x),4),K.a,300);rot(300,42,'seno de '+fmt(x)+' graus = '+fmt(sin(r*x),4),K.b,'left',14,1);
+   equa(TX`\lim_{h\to 0}\frac{\sen h}{h}=1\ \ (h\text{ em radianos})\q \lim_{h\to 0}\frac{\sen(h^\circ)}{h}=\frac{\pi}{180}\approx 0{,}01745\ \ (h\text{ em graus})`,TX`x=${fmt(x)}:\q \sen(${fmt(x)}\ \text{rad})=${fmt(sin(x),4)}\q \sen(${fmt(x)}^\circ)=${fmt(sin(r*x),4)}`);return}
+  painel(52,18,70,40);plano(0,372,-1.2,1.2,{sx:45,sy:.5,y:' '});const r=PI/180,x=arr('xg',50,0,{c:K.e,fx:v=>[clamp(v,0,360),0]})[0],m=r*cos(r*x);fn(x=>sin(r*x),K.b);corta(()=>seg(x-50,sin(r*x)-50*m,x+50,sin(r*x)+50*m,K.d,2.5));nome(x+30,sin(r*x)+30*m,'reta tangente',K.d,'left',12,m>=0?14:-14);pt(x,sin(r*x),K.b);nome(270,-1,'x em graus',K.b,'center',0,-14);
+  L(0,'inclinação da reta tangente em x = '+fmt(x,1)+' graus: '+fmt(m,5),K.d);L(1,'cosseno de '+fmt(x,1)+' graus = '+fmt(cos(r*x),4)+'     inclinação ÷ cosseno = π ÷ 180 = 0,01745',K.c);
+  equa(TX`\frac{\mathrm d}{\mathrm dx}\,\sen\!\Big(\frac{\pi x}{180}\Big)=\frac{\pi}{180}\cos\!\Big(\frac{\pi x}{180}\Big)`,TX`x=${fmt(x,1)}^\circ:\q 0{,}01745\cdot ${fp(cos(r*x),4)}=${fmt(m,5)}`)}},
+ {id:'dciclo',n:['OP','1ª derivada','2ª derivada','3ª derivada','4ª derivada','sen θ'],t:'Derivar quatro vezes: sen, cos, −sen, −cos e sen de novo',p:[
+  'O vetor OP = (cos θ; sen θ) tem comprimento 1. A derivada dele é o vetor (−sen θ; cos θ): é o vetor OP girado 90° no sentido anti-horário, aqui desenhado a partir de O. A segunda coordenada de OP é sen θ, e a segunda coordenada do vetor girado é cos θ. Derivar sen é girar 90° e ler a segunda coordenada. Este desenho é de fora do Stewart.',
+  'Derivando outra vez, o vetor gira mais 90°: (−cos θ; −sen θ), que é o oposto de OP. A segunda coordenada é −sen θ: a derivada de cos é −sen. O sinal de menos aparece porque dois giros de 90° somam 180°, e um giro de 180° troca o sinal das duas coordenadas.',
+  'Com quatro derivadas são quatro giros de 90°, um giro de 360°, e o vetor volta a ser OP. As derivadas de sen se repetem de quatro em quatro: cos, −sen, −cos, sen. À direita, a altura do ponto em θ em cada gráfico é a segunda coordenada do vetor da mesma cor.'],
+ d(){tela();const th=barT('th',60,300,0,6.28,.6,.01,'θ',K.fg,' radianos'),cs=[K.a,K.c,K.b,K.d,K.a],nm=['OP','1ª derivada','2ª derivada','3ª derivada','4ª derivada'],fs=['sen θ','cos θ','−sen θ','−cos θ','sen θ'],m=[1,2,4][S];
+  disco(185,240,140);seg(-1.25,0,1.25,0,K.mut,1.2);seg(0,-1.25,0,1.25,K.mut,1.2);arcoT(1,0,6.2832,K.mut,1.2);
+  for(let k=0;k<=Math.min(m,3);k++){const a=th+k*PI/2,x=cos(a),y=sin(a);seg(x,0,x,y,cs[k],1.2,[3,4]);seta(0,0,x,y,cs[k],'',3);nome(x*1.14,y*1.14,nm[k]+(k===0&&m===4?' = 4ª derivada':''),cs[k],x<-.3?'right':x>.3?'left':'center',0,0);}
+  if(S<2)arcoT(.22,th+(m-1)*PI/2,th+m*PI/2,K.e,2);
+  painel(440,18,64,64);plano(0,6.6,-1.2,1.2,{sx:1,sy:.5,x:'θ',y:' '});for(let k=0;k<=Math.min(m,3);k++){fn(t=>sin(t+k*PI/2),cs[k],0,6.6,k===m||k===m-1?2.8:1.6);pt(th,sin(th+k*PI/2),cs[k],'',5)}seg(th,-1.2,th,1.2,K.mut,1,[3,4]);
+  for(let k=0;k<=Math.min(m,3);k++)rot(440+(k%2)*175,20+22*(k>>1),fs[k]+' = '+fmt(sin(th+k*PI/2),3),cs[k],'left',14,1);
+  equa(TX`\frac{\mathrm d}{\mathrm d\theta}\,\sen\theta=\cos\theta=\sen\!\Big(\theta+\frac{\pi}{2}\Big)`+(S?TX`\q \frac{\mathrm d}{\mathrm d\theta}\,\cos\theta=-\sen\theta=\sen(\theta+\pi)`:''),(S>1?TX`\sen\to\cos\to-\sen\to-\cos\to\sen\q `:'')+TX`\theta=${fmt(th)}:\q OP=${vtx([cos(th),sin(th)],3)}\q \text{1ª derivada}=${vtx([-sin(th),cos(th)],3)}`+(S?TX`\q \text{2ª derivada}=${vtx([-cos(th),-sin(th)],3)}`:''))}},
+ {id:'dtg',n:['O','A','D','D′','Δtg','sec θ · Δθ','tg θ'],t:'Derivada da tangente: por que aparece sec² θ',p:[
+  'No círculo de raio 1, a reta vertical tangente em A encontra o prolongamento do raio no ponto D. O segmento AD mede tg θ e o segmento OD mede sec θ. Quando o ângulo aumenta Δθ, D sobe até D′, e a altura aumenta Δtg (vermelho). O arco verde tem centro O e raio OD = sec θ, então mede sec θ · Δθ. O segmento AD = tg θ é o do Stewart (p. 174, Figura 2); o arco verde é de fora do livro.',
+  'À direita, a região entre D e D′ ampliada. O arco verde sai de D perpendicular a OD, e OD faz ângulo θ com a horizontal; então o arco verde faz ângulo θ com a vertical DD′. No triângulo, cos θ fica perto de (sec θ · Δθ) ÷ Δtg. Logo Δtg fica perto de (sec θ · Δθ) ÷ cos θ = sec² θ · Δθ. Um fator sec θ vem de D estar à distância sec θ de O, e o outro vem da inclinação entre o arco e a vertical.',
+  'Diminua Δθ: Δtg ÷ Δθ se aproxima de sec² θ. O Stewart (p. 175) chega ao mesmo resultado pela Regra do Quociente aplicada a sen x ÷ cos x: o numerador fica cos² x + sen² x, que é 1, e o denominador é cos² x.'],
+ d(){tela();const th=barT('th',60,230,.15,.85,.6,.01,'θ',K.e),dt=barT('dt',430,600,.01,.25,.2,.01,'Δθ',K.c),{D,D2}=desTg(th,dt),v=D2[1]-D[1],s2=sec(th)**2;nome(1,D[1]/2,'tg θ',K.b,'left',8,0);
+  if(!S){nome(1,(D[1]+D2[1])/2,'Δtg',K.d,'left',28,0);rot(400,190,'AD = tg θ = '+fmt(tan(th),4),K.b,'left',14,1);rot(400,214,'OD = sec θ = '+fmt(sec(th),4),K.a,'left',14,1);rot(400,238,'arco verde = sec θ · Δθ = '+fmt(sec(th)*dt,4),K.c,'left',14,1);rot(400,262,'DD′ = Δtg = '+fmt(v,4),K.d,'left',14,1)}else zoomTg(th,dt);
+  if(S>1){rot(330,20,'Δtg ÷ Δθ = '+fmt(v/dt,4),K.d,'left',14,1);rot(530,20,'sec² θ = '+fmt(s2,4),K.c,'left',14,1)}
+  equa(S>1?TX`\frac{\mathrm d}{\mathrm dx}\,\tg x=\frac{\cos x\cdot\cos x-\sen x\cdot(-\sen x)}{\cos^2 x}=\frac{\cos^2x+\sen^2x}{\cos^2x}=\frac{1}{\cos^2 x}=\sec^2x`:S?TX`\cos\theta\approx\frac{\sec\theta\,\Delta\theta}{\Delta\tg}\ \Rightarrow\ \Delta\tg\approx\frac{\sec\theta}{\cos\theta}\,\Delta\theta=\sec^2\theta\,\Delta\theta`:TX`AD=\tg\theta\q OD=\sec\theta=\frac{1}{\cos\theta}\q \Delta\tg=\tg(\theta+\Delta\theta)-\tg\theta`,
+   TX`\theta=${fmt(th)},\ \Delta\theta=${fmt(dt)}:\q \frac{\Delta\tg}{\Delta\theta}=\frac{${fmt(v,4)}}{${fmt(dt)}}=${fmt(v/dt,4)}\q \sec^2\theta=${fmt(s2,4)}`)}},
+ {id:'dsec',n:['O','A','D','D′','Δsec','sec θ · Δθ','θ'],t:'Derivada da secante: por que aparece sec θ · tg θ',p:[
+  'O segmento OD (azul) mede sec θ. Quando o ângulo aumenta Δθ, D sobe até D′, e o segmento OD′ é mais comprido que OD. O arco verde tem centro O e raio OD, e separa em OD′ uma parte de comprimento sec θ. O que sobra de OD′, do arco verde até D′, é Δsec. Este desenho é de fora do Stewart.',
+  'À direita, a região entre D e D′ ampliada. O ângulo em D entre o arco verde e a vertical é θ. No triângulo, tg θ fica perto de Δsec ÷ (sec θ · Δθ), porque Δsec é o cateto oposto a θ e o arco verde é o cateto adjacente. Logo Δsec fica perto de tg θ · sec θ · Δθ: a derivada de sec θ é sec θ · tg θ (Stewart, tabela da p. 176).'],
+ d(){tela();const th=barT('th',60,230,.15,.85,.6,.01,'θ',K.e),dt=barT('dt',430,600,.01,.25,.2,.01,'Δθ',K.c),{D,D2,F}=desTg(th,dt),v=Math.hypot(...D2)-sec(th),m=sec(th)*tan(th);seg(...F,...D2,K.a,6);
+  if(!S){nome((F[0]+D2[0])/2,(F[1]+D2[1])/2,'Δsec',K.a,'right',-10,-8);rot(400,190,'OD = sec θ = '+fmt(sec(th),4),K.a,'left',14,1);rot(400,214,'OD′ = '+fmt(sec(th+dt),4),K.mut,'left',14,1);rot(400,238,'Δsec = OD′ − OD = '+fmt(v,4),K.a,'left',14,1);rot(400,262,'arco verde = sec θ · Δθ = '+fmt(sec(th)*dt,4),K.c,'left',14,1)}
+  else{zoomTg(th,dt);rot(330,20,'Δsec ÷ Δθ = '+fmt(v/dt,4),K.a,'left',14,1);rot(530,20,'sec θ · tg θ = '+fmt(m,4),K.c,'left',14,1)}
+  equa(S?TX`\tg\theta\approx\frac{\Delta\sec}{\sec\theta\,\Delta\theta}\ \Rightarrow\ \frac{\mathrm d}{\mathrm d\theta}\,\sec\theta=\sec\theta\cdot\tg\theta`:TX`OD=\sec\theta\q \Delta\sec=\sec(\theta+\Delta\theta)-\sec\theta`,
+   TX`\theta=${fmt(th)},\ \Delta\theta=${fmt(dt)}:\q \frac{\Delta\sec}{\Delta\theta}=\frac{${fmt(v,4)}}{${fmt(dt)}}=${fmt(v/dt,4)}\q \sec\theta\cdot\tg\theta=${fmt(sec(th),4)}\cdot ${fmt(tan(th),4)}=${fmt(m,4)}`)}},
+ {id:'dco',n:['x','π ÷ 2 − x','reta x = π ÷ 4','reta tangente'],t:'Cosseno, cotangente e cossecante: por que as três têm sinal de menos',p:[
+  'Num triângulo retângulo, se um ângulo agudo mede x, o outro mede π ÷ 2 − x. O cateto oposto a um é o cateto adjacente ao outro. Por isso cos x = sen(π ÷ 2 − x), cotg x = tg(π ÷ 2 − x) e cossec x = sec(π ÷ 2 − x). Arraste x na barra e compare os números.',
+  'Escolha o par na barra da direita. O gráfico da função com "co" no nome (laranja) é o gráfico da outra (azul) refletido na reta vertical x = π ÷ 4. A reflexão numa reta vertical troca subir por descer: a reta tangente laranja em x tem a inclinação da reta tangente azul em π ÷ 2 − x, com o sinal trocado.',
+  'Então a derivada da função com "co" em x é menos a derivada da outra calculada em π ÷ 2 − x. É a Regra da Cadeia: a derivada de π ÷ 2 − x é −1. Escrevendo o resultado de novo em x, cada função troca pela sua par: cos vira −sen, cotg vira −cossec², cossec vira −cossec · cotg. O Stewart (p. 176) observa que o sinal de menos aparece nas derivadas das funções que têm "co" no nome.'],
+ d(){const F=[{a:'sen',b:'cos',f:sin,d:cos,y:1.25,df:TX`-\cos\!\big(\tfrac{\pi}{2}-x\big)=-\sen x`,B:TX`\cos x`,A:TX`\sen`},{a:'tg',b:'cotg',f:tan,d:x=>sec(x)**2,y:4.4,df:TX`-\sec^2\!\big(\tfrac{\pi}{2}-x\big)=-\operatorname{cossec}^2x`,B:TX`\operatorname{cotg} x`,A:TX`\tg`},{a:'sec',b:'cossec',f:sec,d:x=>sec(x)*tan(x),y:4.4,df:TX`-\sec\!\big(\tfrac{\pi}{2}-x\big)\tg\!\big(\tfrac{\pi}{2}-x\big)=-\operatorname{cossec}x\cdot\operatorname{cotg}x`,B:TX`\operatorname{cossec} x`,A:TX`\sec`}];
+  tela();const x=barT('x',60,230,.25,1.32,.5,.01,'x',K.e),y=PI/2-x;
+  if(!S){const k=330,x0=60,y0=400,b=k*cos(x),a=k*sin(x);poli([[x0,y0],[x0+b,y0],[x0+b,y0-a]],K.fg,K.a,2.5,.1);g.lineWidth=2.5;g.strokeStyle=K.e;g.beginPath();g.arc(x0,y0,46,-x,0);g.stroke();g.strokeStyle=K.c;g.beginPath();g.arc(x0+b,y0-a,40,PI/2,PI/2+y);g.stroke();
+   rot(x0+62*cos(x/2),y0-62*sin(x/2),'x',K.e,'center',15,1);rot(x0+b-54*sin(y/2)-8,y0-a+58*cos(y/2),'π ÷ 2 − x',K.c,'right',14,1);rot(x0+b/2,y0+20,'cos x = '+fmt(cos(x),4),K.b,'center',14,1);rot(x0+b+10,y0-a/2,'sen x = '+fmt(sin(x),4),K.a,'left',14,1);rot(x0+b/2-14,y0-a/2-18,'1',K.fg,'right',14,1);
+   F.forEach((q,i)=>rot(520,90+i*62,q.b+' x = '+fmt(q.f(y),4),K.b,'left',15,1));F.forEach((q,i)=>rot(520,112+i*62,q.a+'(π ÷ 2 − x) = '+fmt(q.f(y),4),K.a,'left',15,1));rot(520,290,'π ÷ 2 − x = '+fmt(y,4),K.c,'left',14,1);
+   equa(TX`\cos x=\sen\!\Big(\frac{\pi}{2}-x\Big)\q \operatorname{cotg}x=\tg\!\Big(\frac{\pi}{2}-x\Big)\q \operatorname{cossec}x=\sec\!\Big(\frac{\pi}{2}-x\Big)`,TX`x=${fmt(x)}:\q \cos ${fmt(x)}=${fmt(cos(x),4)}\q \sen(${fmt(PI/2,4)}-${fmt(x)})=\sen ${fmt(y,4)}=${fmt(sin(y),4)}`);return}
+  const i=Math.round(barra('p',430,560,478,0,2,0,K.b,1)),q=F[i];rot(572,478,q.b+' x = '+q.a+'(π ÷ 2 − x)',K.b,'left',14,1);painel(52,18,66,64);plano(0,1.66,0,q.y,{sx:.2,sy:i?1:.5,y:' '});
+  corta(()=>{fn(q.f,K.a,0,1.55);fn(t=>q.f(PI/2-t),K.b,.02,1.57)});seg(PI/4,0,PI/4,q.y,K.mut,1.5,[6,4]);nome(PI/4,q.y*.96,'reta x = π ÷ 4',K.mut,'center',0,0);const v=q.f(y),m=q.d(y);
+  seg(x,v,y,v,K.mut,1,[3,4]);tgS(y,v,m,.28,K.c);tgS(x,v,-m,.28,K.d);pt(y,v,K.a);pt(x,v,K.b);pt(x,0,K.e,'',4);pt(y,0,K.c,'',4);nome(x,0,'x',K.e,'center',0,-14);nome(y,0,'π ÷ 2 − x',K.c,'center',0,-14);
+  L(0,'reta tangente ao gráfico de '+q.b+' em x: inclinação '+fmt(-m,4),K.d);L(1,'reta tangente ao gráfico de '+q.a+' em π ÷ 2 − x: inclinação '+fmt(m,4),K.c);
+  equa(S>1?TX`\frac{\mathrm d}{\mathrm dx}\,${q.B}=${q.df}`:TX`${q.B}=${q.A}\!\Big(\frac{\pi}{2}-x\Big)`,TX`x=${fmt(x)}:\q \text{inclinação em }x=${fmt(-m,4)}\q \text{inclinação em }\tfrac{\pi}{2}-x=${fmt(y,4)}\text{ é }${fmt(m,4)}`)}},
+ {id:'darcsen',n:['arcsen x','P','Q','Δx','Δy','gráfico de arcsen','gráfico de arccos','reta tangente'],t:'Derivada do arco seno e do arco cosseno',p:[
+  'No círculo de raio 1, x é a altura do ponto P e y = arcsen x é o arco de A até P, com sinal: y é o ângulo entre −π ÷ 2 e π ÷ 2 cujo seno é x (Stewart, p. 193). Arraste a altura x na barra. No triângulo OCP, a hipotenusa mede 1 e o cateto vertical mede |x|, então o cateto horizontal OC mede √(1 − x²): esse número é cos y.',
+  'A altura aumenta Δx e o ponto passa de P para Q; o arco aumenta Δy. À direita, a região entre P e Q ampliada. A reta tangente em P faz ângulo y com a vertical, então cos y fica perto de Δx ÷ Δy, e Δy ÷ Δx fica perto de 1 ÷ cos y = 1 ÷ √(1 − x²). Este desenho é de fora do Stewart, que faz a conta por derivação implícita: de sen y = x vem cos y · y′ = 1 (p. 193).',
+  'O gráfico de arcsen e a reta tangente em x. Em x = 0 a inclinação é 1. Perto de x = 1 e de x = −1 a inclinação cresce sem limite, porque no alto do círculo o arco é quase horizontal: um aumento pequeno na altura corresponde a um arco comprido.',
+  'arccos x é o ângulo entre 0 e π cujo cosseno é x, e arccos x = π ÷ 2 − arcsen x. O π ÷ 2 é constante e tem derivada 0, então a derivada de arccos é a derivada de arcsen com o sinal trocado: −1 ÷ √(1 − x²) (Stewart, tabela da p. 193).'],
+ d(){tela();const z=S===1,x=barT(z?'xz':'x',60,230,z?.05:-.97,z?.85:.97,.6,.01,'x',K.b),dx=z?barT('dx',430,600,.01,.12,.1,.01,'Δx',K.d):0,y=Math.asin(x),m=1/Math.sqrt(1-x*x);
+  if(S<2){disco(z?70:220,z?410:240,z?330:180);seg(0,0,1.12,0,K.mut,1.2);if(z){arcoT(1,0,PI/2,K.fg,1.5);seg(0,0,0,1.08,K.mut,1.2)}else{seg(-1.1,0,0,0,K.mut,1.2);seg(0,-1.12,0,1.12,K.mut,1.2);arcoT(1,-PI/2,PI/2,K.fg,1.8);arcoT(1,PI/2,1.5*PI,K.grid,1.5)}
+   const P=[cos(y),x];poli([[0,0],[P[0],0],P],null,K.a,1,.12);seg(0,0,...P,K.fg,2);seg(P[0],0,...P,K.b,3.5);seg(0,0,P[0],0,K.a,3);arcoT(1,0,y,K.c,5);txt(-.03,-.05,'O',K.fg,'right',13,1);txt(1.03,-.06,'A',K.fg,'left',13,1);txt(P[0]-.02,x<0?.07:-.06,'C',K.fg,'center',13,1);
+   if(!z){pt(...P,K.fg,'P',5,10,x<0?12:-8);nome(cos(y/2),sin(y/2),'arcsen x = '+fmt(y,4),K.c,'left',14,0);rot(470,60,'altura de P: x = '+fmt(x),K.b,'left',14,1);rot(470,84,'arco de A até P: y = arcsen x = '+fmt(y,4),K.c,'left',14,1);rot(470,108,'OC = cos y = √(1 − x²) = '+fmt(cos(y),4),K.a,'left',14,1)}
+   else{const y2=Math.asin(x+dx),dy=y2-y,Q=[cos(y2),x+dx];seg(...P,P[0],Q[1],K.d,4);arcoT(1,y,y2,K.e,5);pt(...P,K.fg,'P',5,10,8);pt(...Q,K.fg,'Q',5,8,-10);const k=240/dy,x0=690,y0=405,q=[x0+k*(Q[0]-P[0]),y0-k*dx];tela();seg(x0,y0,x0,y0-255,K.mut,1,[3,4]);seg(x0,q[1],...q,K.mut,1.5,[4,4]);seg(x0,y0,x0,q[1],K.d,4);
+    g.strokeStyle=K.e;g.lineWidth=5;g.beginPath();for(let i=0;i<=20;i++){const a=y+dy*i/20;i?g.lineTo(x0+k*(cos(a)-P[0]),y0-k*(sin(a)-x)):g.moveTo(x0,y0)}g.stroke();g.strokeStyle=K.c;g.lineWidth=2;g.beginPath();g.arc(x0,y0,48,-PI/2-y,-PI/2);g.stroke();rot(x0-64*sin(y/2),y0-64*cos(y/2),'y',K.c,'center',14,1);
+    rot(x0+8,(y0+q[1])/2,'Δx',K.d,'left',14,1);rot((x0+q[0])/2-16,(y0+q[1])/2+20,'Δy = '+fmt(dy,4),K.e,'right',14,1);rot(x0+4,y0+16,'P',K.fg,'left',14,1);rot(q[0]-10,q[1]-8,'Q',K.fg,'right',14,1);
+    L(0,'Δy ÷ Δx = '+fmt(dy/dx,4),K.e,330);L(0,'1 ÷ √(1 − x²) = '+fmt(m,4),K.c,540)}}
+  else{painel(52,18,66,64);const cc=S>2;plano(-1.6,1.6,cc?-1.8:-1.8,cc?3.4:1.8,{sx:.5,sy:.5,y:' '});fn(Math.asin,K.c,-1,1);fn(v=>Math.acos(v),cc?K.d:'transparent',-1,1);nome(-.5,Math.asin(-.5),'gráfico de arcsen',K.c,'left',14,8);tgS(x,y,m,.45,K.b);pt(x,y,K.c);if(!cc)nome(x+.3,Math.min(y+.3*m,1.6),'reta tangente',K.b,'left',10,8);
+   L(0,'reta tangente ao gráfico de arcsen: inclinação 1 ÷ √(1 − x²) = '+fmt(m,4),K.b);
+   if(cc){const w=Math.acos(x);tgS(x,w,-m,.45,K.e);pt(x,w,K.d);nome(-.5,Math.acos(-.5),'gráfico de arccos',K.d,'left',14,-8);L(1,'reta tangente ao gráfico de arccos: inclinação '+fmt(-m,4),K.e);rot(560,20,'arcsen x + arccos x = π ÷ 2',K.fg,'left',14,1)}else L(1,'x = '+fmt(x)+'     arcsen x = '+fmt(y,4),K.c)}
+  equa(S>2?TX`\operatorname{arccos}x=\frac{\pi}{2}-\operatorname{arcsen}x\ \Rightarrow\ \frac{\mathrm d}{\mathrm dx}\operatorname{arccos}x=-\frac{1}{\sqrt{1-x^2}}`:S?TX`\sen y=x\ \Rightarrow\ \cos y\cdot\frac{\mathrm dy}{\mathrm dx}=1\ \Rightarrow\ \frac{\mathrm d}{\mathrm dx}\operatorname{arcsen}x=\frac{1}{\cos y}=\frac{1}{\sqrt{1-x^2}}`:TX`y=\operatorname{arcsen}x\iff \sen y=x,\ \ -\tfrac{\pi}{2}\le y\le\tfrac{\pi}{2}\q \cos y=\sqrt{1-x^2}`,
+   TX`x=${fmt(x)}:\q y=${fmt(y,4)}\q \cos y=\sqrt{1-${fp(x)}^2}=${fmt(cos(y),4)}`+(S?TX`\q ${S>2?'-':''}\frac{1}{${fmt(cos(y),4)}}=${S>2?'-':''}${fmt(m,4)}`:''))}});
+const iI=u4.cenas.findIndex(s=>s.id==='iprim')+1;
+const par2=i=>i%2?K.a:K.c;
+u4.cenas.splice(iI,0,
+ {id:'isen',n:['último arco','último retângulo','gráfico de sen','gráfico de cos'],t:'Integral do seno e do cosseno: somar deslocamentos no círculo',p:[
+  'À direita, a área abaixo do gráfico de sen de 0 até θ, aproximada por n retângulos de largura Δt. À esquerda, o arco de 0 até θ no círculo de raio 1, dividido em n arcos de comprimento Δt. Quando o ponto percorre um arco pequeno na altura sen t, ele se desloca na horizontal perto de sen t · Δt para a esquerda. Esse produto é a área do retângulo de altura sen t e largura Δt. O último arco e o último retângulo estão em vermelho. Este desenho é de fora do Stewart.',
+  'Somar as áreas dos n retângulos é somar os n deslocamentos horizontais, marcados embaixo do círculo. O ponto sai da abscissa 1 e chega à abscissa cos θ: o deslocamento total para a esquerda é 1 − cos θ. Por isso a integral de sen de 0 até θ é 1 − cos θ, e uma primitiva de sen é −cos (Stewart, tabela da p. 361). O sinal de menos aparece porque a abscissa diminui enquanto a área aumenta.',
+  'Em θ = π = 3,14 o ponto foi de 1 até −1: a área de sen de 0 até π é 2, o diâmetro do círculo. De π até 2π o ponto volta para a direita, e o seno é negativo: a área conta com sinal negativo. Em θ = 2π o ponto voltou ao começo e a integral é 0.',
+  'Com o cosseno, o que se soma é o deslocamento vertical: num arco pequeno na abscissa cos t, a altura do ponto aumenta perto de cos t · Δt. O ponto sai da altura 0 e chega à altura sen θ. Por isso a integral de cos de 0 até θ é sen θ, sem sinal de menos.'],
+ d(){tela();const th=barT(S===2?'t2':'t',60,230,.1,6.28,S===2?3.14:2,.01,'θ',K.e),n=barN('n',430,600,40,10),dt=th/n,cc=S===3,f=cc?cos:sin,F=cc?sin:t=>1-cos(t);let som=0;for(let i=0;i<n;i++)som+=f((i+.5)*dt)*dt;
+  const cor=i=>i===n-1?K.d:par2(i);disco(190,232,140);seg(-1.15,0,1.2,0,K.mut,1.2);seg(0,-1.1,0,1.15,K.mut,1.2);arcoT(1,0,6.2832,K.grid,1.5);
+  for(let i=0;i<n;i++){const a=i*dt,b=a+dt;arcoT(1,a,b,cor(i),i===n-1?6:4);if(cc){const X0=(a+b)/2<PI/2||(a+b)/2>1.5*PI?1.13:1.22;seg(X0,sin(a),X0,sin(b),cor(i),4);if(n<=16)seg(cos(b),sin(b),X0,sin(b),cor(i),.8,[2,4])}else{const Y0=(a+b)/2<PI?-1.12:-1.21;seg(cos(a),Y0,cos(b),Y0,cor(i),4);if(n<=16)seg(cos(b),sin(b),cos(b),Y0,cor(i),.8,[2,4])}}
+  pt(cos(th),sin(th),K.d,'',6);const a=th-dt/2;nome(cos(a)*.68,sin(a)*.8,'último arco',K.d,'center',0,0);
+  painel(430,18,66,64);plano(0,6.6,-1.2,1.2,{sx:1,sy:.5,x:'t',y:' '});for(let i=0;i<n;i++){const v=f((i+.5)*dt);ret(i*dt,0,dt,v,cor(i),cor(i),.4)}fn(f,K.fg,0,6.6,2);nome(cc?5.6:4.6,f(cc?5.6:4.6),cc?'gráfico de cos':'gráfico de sen',K.fg,'center',0,cc?-14:18);
+  L(0,'último retângulo: '+fmt(f(a)*dt,4),K.d);L(1,(cc?'aumento da altura no último arco: ':'deslocamento no último arco: ')+fmt(F(th)-F(th-dt),4),K.d);L(0,'soma dos '+n+' retângulos = '+fmt(som,4),K.a,430);if(S)L(1,(cc?'sen θ = ':'1 − cos θ = ')+fmt(F(th),4),K.c,430);
+  equa(cc?TX`\int_0^\theta\cos t\dd t=\sen\theta-\sen 0=\sen\theta`:S?TX`\int_0^\theta\sen t\dd t=(-\cos\theta)-(-\cos 0)=1-\cos\theta`:TX`\int_0^\theta\sen t\dd t\approx\sum_{i=1}^{n}\sen t_i\,\Delta t\q \Delta t=\frac{\theta}{n}`,
+   TX`\theta=${fmt(th)},\ n=${n}:\q \text{soma}=${fmt(som,4)}`+(S?(cc?TX`\q \sen ${fmt(th)}=${fmt(sin(th),4)}`:TX`\q 1-${fp(cos(th),4)}=${fmt(1-cos(th),4)}`):TX`\q \Delta t=${fmt(dt,4)}`))}},
+ {id:'isec2',n:['A','D','gráfico de sec²','gráfico de sec · tg','tg θ','sec θ'],t:'Integrais de sec² x e de sec x · tg x: a derivada lida ao contrário',p:[
+  'O ângulo de 0 até θ está dividido em n ângulos iguais a Δt. Cada raio prolongado encontra a reta tangente em A, e os segmentos coloridos nessa reta são os aumentos da tangente. A cena da derivada da tangente mostra que cada aumento fica perto de sec² t · Δt, que é a área do retângulo da mesma cor à direita. A soma dos aumentos é o segmento AD inteiro, que mede tg θ. Por isso a integral de sec² de 0 até θ é tg θ (Stewart, tabela da p. 361).',
+  'O mesmo com o comprimento OD. Os segmentos coloridos no último raio são os aumentos da secante, e cada um fica perto de sec t · tg t · Δt. O comprimento começa em OA = 1 e termina em OD = sec θ. A soma dos aumentos é sec θ − 1: uma primitiva de sec x · tg x é sec x (Stewart, tabela da p. 361).'],
+ d(){tela();const th=barT('t',60,230,.1,1.08,.95,.01,'θ',K.e),n=barN('n',430,600,30,6),dt=th/n,s=S>0,f=s?t=>sec(t)*tan(t):t=>sec(t)**2,F=s?t=>sec(t)-1:tan;let som=0;for(let i=0;i<n;i++)som+=f((i+.5)*dt)*dt;
+  disco(60,430,200);seg(0,0,1.25,0,K.mut,1.2);seg(1,0,1,2.02,K.mut,1.5,[5,4]);arcoT(1,0,1.4,K.fg,1.5);for(let i=0;i<n;i++){const a=i*dt,b=a+dt;seg(0,0,1,tan(b),K.grid,1.2);if(!s)seg(1,tan(a),1,tan(b),par2(i),6)}
+  if(s){const u=[cos(th),sin(th)];seg(0,0,...u,K.mut,2);for(let i=0;i<n;i++){const a=sec(i*dt),b=sec((i+1)*dt);seg(u[0]*a,u[1]*a,u[0]*b,u[1]*b,par2(i),6);arcoT(b,(i+1)*dt,th,par2(i),.8)}}
+  txt(-.05,-.06,'O',K.fg,'right',13,1);txt(1.03,-.07,'A',K.fg,'left',13,1);pt(1,tan(th),K.fg,'D',5,10,0);
+  painel(400,18,66,64);plano(0,1.2,0,5,{sx:.2,sy:1,x:'t',y:' '});for(let i=0;i<n;i++)ret(i*dt,0,dt,f((i+.5)*dt),par2(i),par2(i),.4);corta(()=>fn(f,K.fg,0,1.15,2));nome(.8,f(.8),s?'gráfico de sec · tg':'gráfico de sec²',K.fg,'right',-6,-14);
+  L(0,'soma dos '+n+' retângulos = '+fmt(som,4),K.a,400);L(1,s?'sec θ − 1 = '+fmt(sec(th)-1,4):'tg θ = '+fmt(tan(th),4),K.c,400);
+  equa(s?TX`\int_0^\theta\sec t\,\tg t\dd t=\sec\theta-\sec 0=\sec\theta-1`:TX`\int_0^\theta\sec^2t\dd t=\tg\theta-\tg 0=\tg\theta`,TX`\theta=${fmt(th)},\ n=${n}:\q \text{soma}=${fmt(som,4)}\q `+(s?TX`${fmt(sec(th),4)}-1=${fmt(sec(th)-1,4)}`:TX`\tg ${fmt(th)}=${fmt(tan(th),4)}`))}},
+ {id:'itg',n:['gráfico de tg x','gráfico de 1 ÷ u','cos x','área'],t:'Integral da tangente: por que aparece um logaritmo',p:[
+  'À esquerda, a área abaixo do gráfico de tg de 0 até x, dividida em n faixas. Como tg x = sen x ÷ cos x e a derivada de cos x é −sen x, o Stewart (Exemplo 6, p. 371) substitui u = cos x, du = −sen x dx. Então tg x dx = −(1 ÷ u) du. À direita, o gráfico de 1 ÷ u. Arraste x no eixo da esquerda.',
+  'A cada faixa da esquerda, de t até t + Δt, corresponde a faixa da mesma cor da direita, de cos(t + Δt) até cos t. As duas faixas da mesma cor têm a mesma área: a da direita é mais estreita e mais alta. Quando x aumenta, cos x diminui de 1 em direção a 0; por isso a região da direita começa em u = 1 e cresce para a esquerda. É dessa inversão que vem o sinal de menos em du.',
+  'A área abaixo de 1 ÷ u, de cos x até 1, é ln 1 − ln(cos x) = −ln(cos x) = ln(1 ÷ cos x) = ln(sec x). Por isso a integral de tg x é ln|sec x| + C (Stewart, Fórmula 5, p. 372). O logaritmo aparece porque a substituição transforma a tangente em 1 ÷ u. Quando x se aproxima de π ÷ 2, cos x se aproxima de 0 e as duas áreas crescem sem limite.'],
+ d(){tela();const n=barN('n',60,230,16,6);painel(48,420,66,64);plano(0,1.5,0,5,{sx:.5,sy:1,y:' '});const x=arr('x',1.15,0,{c:K.e,fx:v=>[clamp(v,.1,1.37),0]})[0],c=cos(x),A=-Math.log(c),h=x/n,cs=i=>[K.c,K.a,K.e][i%3];
+  if(S)faixas(tan,0,x,n,cs);else area(tan,0,x,K.c,.4);corta(()=>fn(tan,K.b,0,1.48));nome(.75,tan(.75),'gráfico de tg x',K.b,'right',0,-16);
+  painel(450,18,66,64);plano(0,1.15,0,5,{sx:.2,sy:1,x:'u',y:' '});const r=u=>1/u;if(S)for(let i=0;i<n;i++)area(r,cos((i+1)*h),cos(i*h),cs(i),.45);else area(r,c,1,K.c,.4);corta(()=>fn(r,K.b,.15,1.15));nome(.62,1/.62,'gráfico de 1 ÷ u',K.b,'left',4,-14);seg(c,0,c,1/c,K.e,2);pt(c,0,K.e,'',5);nome(c,0,'cos x',K.e,'right',-6,-14);
+  L(0,'área de 0 até x = '+fmt(integ(tan,0,x,2000),4),K.c);L(0,'área de cos x = '+fmt(c,4)+' até 1 = '+fmt(A,4),K.c,450);
+  if(S===1){const j=n-1;L(1,'última faixa: '+fmt(Math.log(cos(j*h)/c),4),cs(j));L(1,'última faixa: '+fmt(Math.log(cos(j*h)/c),4),cs(j),450)}if(S>1)L(1,'ln(sec x) = ln '+fmt(1/c,4)+' = '+fmt(A,4),K.fg,450);
+  equa(S>1?TX`\int\tg x\dd x=-\ln|\cos x|+C=\ln|\sec x|+C`:TX`\int\tg x\dd x=\int\frac{\sen x}{\cos x}\dd x=-\int\frac{1}{u}\dd u\q u=\cos x,\ \ \mathrm du=-\sen x\dd x`,TX`\int_0^{${fmt(x)}}\tg t\dd t=\int_{${fmt(c,4)}}^{1}\frac{1}{u}\dd u=\ln\frac{1}{${fmt(c,4)}}=${fmt(A,4)}`)}},
+ {id:'isec',n:['gráfico de u = sec x + tg x','reta tangente','gráfico de sec x','área','gráfico de ln u'],t:'Integral da secante: de onde vem sec x + tg x',p:[
+  'À esquerda, o gráfico de u = sec x + tg x. Arraste x. A derivada de tg x é sec² x e a derivada de sec x é sec x · tg x. Somando as duas e colocando sec x em evidência, a derivada de u é sec x · (tg x + sec x) = sec x · u. A inclinação da reta tangente é a altura u multiplicada por sec x.',
+  'Dividindo os dois lados por u: a derivada de u dividida por u é sec x. E a derivada de ln u é a derivada de u dividida por u. Então a derivada de ln(sec x + tg x) é sec x. À esquerda, o gráfico de ln u; a inclinação da reta tangente a ele em x é a altura sec x do gráfico da direita.',
+  'Por isso a área abaixo do gráfico de sec de 0 até x é ln(sec x + tg x). O Stewart (p. 428 e 429) escreve a mesma conta multiplicando e dividindo sec x por sec x + tg x: o numerador vira sec² x + sec x · tg x, que é a derivada do denominador.'],
+ d(){const u=t=>sec(t)+tan(t),ln=S>0;painel(52,420,66,40);plano(0,1.4,0,ln?2.4:8,{sx:.2,sy:ln?.5:1,y:' '});const x=arr('x',.8,0,{c:K.e,fx:v=>[clamp(v,0,1.25),0]})[0],U0=u(x),s=sec(x),f=ln?t=>Math.log(u(t)):u,m=ln?s:s*U0;
+  corta(()=>fn(f,K.a,0,1.38));seg(x,0,x,f(x),K.c,3);tgS(x,f(x),m,.35,K.b);pt(x,f(x),K.a);if(ln)nome(.5,f(.5),'gráfico de ln u',K.a,'right',4,-24);else nome(.62,u(.62),'gráfico de u = sec x + tg x',K.a,'right',30,-34);
+  L(0,(ln?'ln u = ':'altura u = ')+fmt(f(x),4),K.c);L(1,'reta tangente: inclinação '+fmt(m,4),K.b);if(!ln)L(0,'sec x · u = '+fmt(s*U0,4),K.b,210);
+  painel(450,18,66,40);plano(0,1.4,0,4,{sx:.2,sy:.5,y:' '});if(S>1)area(sec,0,x,K.c,.35);corta(()=>fn(sec,K.d,0,1.38));nome(.9,sec(.9),'gráfico de sec x',K.d,'right',-6,-14);seg(x,0,x,s,K.b,3);pt(x,s,K.d);L(0,'sec x = '+fmt(s,4),K.b,450);if(S>1)L(1,'área de 0 até x = '+fmt(integ(sec,0,x,2000),4)+'     ln u = '+fmt(Math.log(U0),4),K.c,450);
+  equa(S>1?TX`\int\sec x\dd x=\int\frac{\sec^2x+\sec x\,\tg x}{\sec x+\tg x}\dd x=\int\frac{1}{u}\dd u=\ln|\sec x+\tg x|+C`:S?TX`\frac{\mathrm d}{\mathrm dx}\,\ln u=\frac{1}{u}\cdot\frac{\mathrm du}{\mathrm dx}=\frac{\sec x\cdot u}{u}=\sec x`:TX`u=\sec x+\tg x\q \frac{\mathrm du}{\mathrm dx}=\sec x\,\tg x+\sec^2x=\sec x\cdot u`,
+   TX`x=${fmt(x)}:\q u=${fmt(s,4)}+${fmt(tan(x),4)}=${fmt(U0,4)}\q `+(ln?TX`\ln u=${fmt(Math.log(U0),4)}\q \sec x=${fmt(s,4)}`:TX`\frac{\mathrm du}{\mathrm dx}=${fmt(s,4)}\cdot ${fmt(U0,4)}=${fmt(s*U0,4)}`))}});}
 
 const snap=(x,y)=>[Math.round(x*4)/4,Math.round(y*4)/4];
 curso({id:'vga',cod:'MAT01191',nome:'Vetores e Geometria Analítica',sem:1,
@@ -1958,6 +2130,34 @@ un:[
   const x=arr('x',1.5,0,{c:K.e,fx:x=>[clamp(x,V.x0+.2,V.x1-.2),0]})[0];seg(x,F[0](x),x,P(x),K.d,2.5);pt(x,clamp(P(x),V.y0,V.y1),K.b,'',5);if(isFinite(F[0](x)))pt(x,clamp(F[0](x),V.y0,V.y1),K.a,'',5);
   rot(110,34,'x = '+fmt(x)+'        f(x) = '+fmt(F[0](x),4)+'        polinômio em x = '+fmt(P(x),4),K.fg,'left',15,1);rot(110,58,'diferença = '+fmt(Math.abs(F[0](x)-P(x)),4),K.d,'left',15,1);equa([TX`\sen x=\sum_{k=0}^{\infty}\frac{(-1)^k\,x^{2k+1}}{(2k+1)!}=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots`,TX`e^x=\sum_{k=0}^{\infty}\frac{x^k}{k!}=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\dots`,TX`\frac{1}{1-x}=\sum_{k=0}^{\infty}x^k=1+x+x^2+\dots\ \text{ quando } |x|<1`][S],TX`n=${n},\ x=${fmt(x)}:\q \text{polinômio de grau } n=${fmt(P(x),4)}\q f(x)=${fmt(F[0](x),4)}\q \text{diferença}=${fmt(Math.abs(F[0](x)-P(x)),4)}`)}}]}
 ]});
+
+// Cálculo B: integrais de potências de sen e cos. Fonte: Stewart, Cálculo vol. 1, 7ª ed., Seção 7.2 (p. 425–427).
+{const cB=C.find(c=>c.id==='calB'),PI=Math.PI,{sin,cos}=Math,L=(i,s,c,x=60)=>rot(x,20+22*i,s,c,'left',14,1);
+cB.un[0].cenas.unshift(
+ {id:'isen2',n:['gráfico de sen² x','área de sen²','área de cos²','altura 1 ÷ 2','reta y = x ÷ 2'],t:'Integral de sen² x e de cos² x: o ângulo-metade',p:[
+  'Como sen² x + cos² x = 1, a faixa de altura 1 se divide em duas partes: abaixo do gráfico, a área de sen² (verde); acima do gráfico, a área de cos² (azul). Arraste x até π = 3,14: a faixa tem área π, e as duas partes têm a mesma área, π ÷ 2. O gráfico de cos² é o gráfico de sen² deslocado de π ÷ 2, por isso de 0 até π as áreas são iguais.',
+  'De cos 2x = cos² x − sen² x = 1 − 2 sen² x vem sen² x = (1 − cos 2x) ÷ 2, a identidade do ângulo-metade (Stewart, p. 426). O gráfico de sen² oscila em torno da altura 1 ÷ 2 e se repete de π em π. A integral de 1 ÷ 2 é x ÷ 2, e a integral de (cos 2x) ÷ 2 é (sen 2x) ÷ 4.',
+  'Embaixo, a área de sen² de 0 até x como função de x: x ÷ 2 − (sen 2x) ÷ 4. A reta y = x ÷ 2 é a área que o retângulo de altura 1 ÷ 2 tem de 0 até x. A diferença entre as duas é (sen 2x) ÷ 4, que nunca passa de 1 ÷ 4. Em x = π a área é π ÷ 2 (Stewart, Exemplo 3, p. 426).'],
+ d(){const f=t=>sin(t)**2,F=t=>t/2-sin(2*t)/4;painel(52,18,66,S>1?250:40);plano(0,6.6,0,1.15,{sx:1,sy:.5,y:' '});const x=arr('x',PI,0,{c:K.e,fx:v=>[Math.abs(v-PI)<.04?PI:clamp(v,.05,6.5),0]})[0];area(f,0,x,K.c,.4);
+  if(!S)poli([[0,1],...Array.from({length:121},(_,i)=>[x*i/120,f(x*i/120)]),[x,1]],null,K.a,1,.3);fn(f,K.b);nome(4.71,1,'gráfico de sen² x',K.b,'center',0,14);seg(0,1,6.6,1,K.mut,1,[4,4]);if(S){seg(0,.5,6.6,.5,K.d,2,[7,4]);nome(6.5,.5,'altura 1 ÷ 2',K.d,'right',0,-12)}
+  L(0,'área de sen² de 0 até x = '+fmt(F(x),4),K.c);if(!S){L(1,'área de cos² de 0 até x = '+fmt(x-F(x),4),K.a);L(0,'soma das duas = x = '+fmt(x,4),K.fg,400)}else{L(1,'x ÷ 2 = '+fmt(x/2,4)+'     (sen 2x) ÷ 4 = '+fmt(sin(2*x)/4,4),K.d)}
+  if(S>1){painel(52,18,280,24);plano(0,6.6,0,3.5,{sx:1,sy:1,y:' '});seg(0,0,6.6,3.3,K.d,2,[7,4]);fn(F,K.c);seg(x,F(x),x,x/2,K.e,3);pt(x,F(x),K.c);nome(5.5,2.75,'reta y = x ÷ 2',K.d,'right',-6,-12)}
+  equa(S?TX`\int\sen^2x\dd x=\int\frac{1-\cos 2x}{2}\dd x=\frac{x}{2}-\frac{\sen 2x}{4}+C\q \int\cos^2x\dd x=\frac{x}{2}+\frac{\sen 2x}{4}+C`:TX`\sen^2x+\cos^2x=1\ \Rightarrow\ \int_0^x\sen^2t\dd t+\int_0^x\cos^2t\dd t=x`,
+   S?TX`x=${fmt(x)}:\q \frac{${fmt(x)}}{2}-\frac{${fmt(sin(2*x),4)}}{4}=${fmt(F(x),4)}`:TX`x=${fmt(x)}:\q ${fmt(F(x),4)}+${fmt(x-F(x),4)}=${fmt(x,4)}`)}},
+ {id:'ipot',n:['última faixa','área de 0 até x','u'],t:'Integral de cos³ x e outras potências ímpares',p:[
+  'Escolha a função na barra. A potência ímpar permite separar um fator: cos³ x = cos² x · cos x = (1 − sen² x) · cos x. O fator separado, cos x, é a derivada de sen x. Com u = sen x, du = cos x dx, a integral de cos³ x vira a integral de 1 − u² (Stewart, Exemplo 1, p. 425). À esquerda, a função de x; à direita, a função de u. Arraste x.',
+  'Cada faixa da esquerda, de t até t + Δt, corresponde à faixa da mesma cor da direita. As duas faixas da mesma cor têm a mesma área. A largura da faixa da direita é a largura da faixa da esquerda multiplicada, aproximadamente, pelo fator separado; a altura da faixa da direita é a altura da faixa da esquerda dividida por esse fator.',
+  'À direita ficou um polinômio em u, que se integra termo a termo. Para sen³ x, o fator separado é sen x e u = cos x, du = −sen x dx: quando x aumenta, u diminui a partir de 1, e a região da direita cresce para a esquerda. Com potência par não sobra fator para separar, e o Stewart usa as identidades do ângulo-metade (p. 426 e 427).'],
+ d(){const Q=[{n:'cos³ x',f:t=>cos(t)**3,h:u=>1-u*u,G:u=>u-u**3/3,U:sin,hn:'1 − u²',y:1.1,e:TX`\int\cos^3x\dd x=\int(1-\sen^2x)\cos x\dd x=\int(1-u^2)\dd u=\sen x-\tfrac13\sen^3x+C`,u:TX`u=\sen x`},
+   {n:'sen² x · cos³ x',f:t=>sin(t)**2*cos(t)**3,h:u=>u*u-u**4,G:u=>u**3/3-u**5/5,U:sin,hn:'u² − u⁴',y:.32,e:TX`\int\sen^2x\cos^3x\dd x=\int\sen^2x(1-\sen^2x)\cos x\dd x=\int(u^2-u^4)\dd u=\tfrac13\sen^3x-\tfrac15\sen^5x+C`,u:TX`u=\sen x`},
+   {n:'sen³ x',f:t=>sin(t)**3,h:u=>1-u*u,G:u=>u-u**3/3,U:cos,hn:'1 − u²',y:1.1,e:TX`\int\sen^3x\dd x=\int(1-\cos^2x)\sen x\dd x=-\int(1-u^2)\dd u=-\cos x+\tfrac13\cos^3x+C`,u:TX`u=\cos x`}];
+  tela();const k=Math.round(barra('k',60,200,478,0,2,0,K.b,1)),q=Q[k];rot(212,478,q.n,K.b,'left',15,1);const n=Math.round(barra('n',470,620,478,1,16,6,K.mut,1));rot(632,478,'n = '+n,K.fg,'left',15,1);
+  const cs=i=>i===n-1?K.d:i%2?K.a:K.c,sy=q.y>1?.5:.1;painel(48,420,66,64);plano(0,1.66,0,q.y,{sx:.5,sy,y:' '});const x=arr('x',1.1,0,{c:K.e,fx:v=>[clamp(v,.1,1.57),0]})[0],h=x/n,u0=q.U(0),u1=q.U(x),A=Math.abs(q.G(u1)-q.G(u0));
+  if(S)faixas(q.f,0,x,n,cs);else area(q.f,0,x,K.c,.4);fn(q.f,K.b,0,1.5708);
+  painel(450,18,66,64);plano(0,1.1,0,q.y,{sx:.2,sy,x:'u',y:' '});if(S)for(let i=0;i<n;i++)area(q.h,q.U(i*h),q.U((i+1)*h),cs(i),.45);else area(q.h,u0,u1,K.c,.4);fn(q.h,K.b,0,1);pt(u1,0,K.e,'',5);
+  L(0,'área de 0 até x = '+fmt(integ(q.f,0,x,1000),4),K.c);L(0,'área de '+q.hn+', de u = '+fmt(Math.min(u0,u1),3)+' até '+fmt(Math.max(u0,u1),3)+' = '+fmt(A,4),K.c,430);
+  if(S){const a=fmt(Math.abs(q.G(q.U(x))-q.G(q.U(x-h))),4);L(1,'última faixa: '+a,K.d);L(1,'última faixa: '+a,K.d,430)}
+  equa(q.e,TX`${q.u}=${fmt(u1,4)}:\q \int_{${fmt(Math.min(u0,u1),4)}}^{${fmt(Math.max(u0,u1),4)}}${k===1?'(u^2-u^4)':'(1-u^2)'}\dd u=${fmt(A,4)}`)}});}
 
 const fc=n=>Math.abs(n)<.005?'0':fmt(n).replace(/,?0+$/,''),pn=n=>n<-.004?'('+fc(n)+')':fc(n);
 const m2=(a,b,c,d)=>[[fc(a),fc(b)],[fc(c),fc(d)]],col2=(x,y)=>[[fc(x)],[fc(y)]];
@@ -4912,6 +5112,38 @@ LIG.push(
 ['vga.quadricas','vga.l6quad','O corte de uma quádrica por um plano coordenado é uma cônica, obtida fixando uma variável.',''],
 ['vga.l6quad','calB.extremos','O paraboloide z = 4x² + y² tem mínimo na origem e o paraboloide hiperbólico z = x² − 4y² tem ponto de sela.',''],
 ['vga.l6quad','calB.parciais','Os cortes x = 0 e y = 0 de uma superfície z = f(x, y) são as curvas cujas inclinações são as derivadas parciais.','']
+);
+
+// Ligações das cenas de derivadas e integrais trigonométricas (src/10c-calA.js e src/20b-calB.js). Primeiro id = base matemática, segundo = aplicação.
+LIG.push(
+['mea.cxadicao','calA.dsendef','A fórmula da adição do seno é o que separa o quociente (sen(x + h) − sen x) ÷ h em duas parcelas.',''],
+['calA.derivada','calA.dsendef','A derivada de sen é calculada pela definição: o limite do quociente (sen(x + h) − sen x) ÷ h quando h tende a 0.',''],
+['calA.dsen','calA.dsendef','O limite de sen h ÷ h, provado com o setor do círculo de raio 1, é o limite que faz cos x ficar na derivada de sen.',''],
+['mea.trig','calA.dsentri','P = (cos θ; sen θ) e Q = (cos(θ + Δθ); sen(θ + Δθ)) são dois pontos do círculo trigonométrico; Δcos e Δsen são as diferenças das coordenadas.',''],
+['calA.dsen','calA.dgrau','Em graus, o limite de sen h ÷ h é π ÷ 180 em vez de 1, e esse fator aparece na derivada.',''],
+['mea.cxi','calA.dciclo','Multiplicar por i gira 90°, e derivar o vetor (cos θ; sen θ) também gira 90°: por isso as derivadas de sen se repetem de quatro em quatro.',''],
+['calA.dsentri','calA.dciclo','A derivada de sen é cos e a derivada de cos é −sen; repetindo as duas, volta-se a sen na quarta derivada.',''],
+['calA.dciclo','calB.taylor','As derivadas de sen em 0 são 0, 1, 0, −1 e se repetem; são elas que dão os coeficientes do polinômio de Maclaurin de sen.',''],
+['calA.dciclo','mam1.segunda','A segunda derivada de sen é −sen: por isso sen e cos são soluções da equação y″ = −y.',''],
+['mea.secante','calA.dtg','Os segmentos que medem tg θ e sec θ na reta tangente em A são os que aumentam na cena da derivada da tangente.',''],
+['calA.dsentri','calA.dtg','A Regra do Quociente aplicada a sen ÷ cos usa a derivada de sen e a derivada de cos.',''],
+['calA.dtg','calA.dsec','O mesmo triângulo pequeno entre D e D′ dá a derivada da tangente e a derivada da secante.',''],
+['mea.trig','calA.dco','cos x = sen(π ÷ 2 − x) relaciona os dois ângulos agudos de um triângulo retângulo.',''],
+['calA.dsec','calA.dco','As derivadas de cotg e cossec são as de tg e sec no ângulo π ÷ 2 − x, com o sinal trocado.',''],
+['mea.inversa','calA.darcsen','arcsen é a função inversa de sen restrita ao intervalo de −π ÷ 2 a π ÷ 2.',''],
+['calA.dsentri','calA.darcsen','O aumento Δsen fica perto de cos y · Δy; lido ao contrário, Δy fica perto de Δx ÷ cos y.',''],
+['calA.dtg','calA.darctg','A derivada de tg é sec²; a derivada de arctg é 1 ÷ sec² y = 1 ÷ (1 + x²).',''],
+['calA.riemann','calA.isen','A integral de sen é o limite das somas de retângulos, e cada retângulo é um deslocamento horizontal no círculo.',''],
+['calA.dsentri','calA.isen','Num arco pequeno, Δcos fica perto de −sen θ · Δθ; somando os arcos de 0 até θ aparece 1 − cos θ.',''],
+['calA.tfc','calA.isen','Pelo Teorema Fundamental do Cálculo, a integral de sen de 0 até θ é a variação da primitiva −cos.',''],
+['calA.dtg','calA.isec2','Cada aumento da tangente fica perto de sec² t · Δt; a soma dos aumentos é a integral de sec².',''],
+['calA.dsec','calA.isec2','Cada aumento da secante fica perto de sec t · tg t · Δt; a soma dos aumentos é a integral de sec · tg.',''],
+['calA.iln','calA.itg','A substituição u = cos x transforma a área abaixo de tg na área abaixo de 1 ÷ u, que é um logaritmo.',''],
+['calA.dlog','calA.isec','A derivada de ln u é a derivada de u dividida por u; com u = sec x + tg x o quociente é sec x.',''],
+['calA.dsec','calA.isec','A derivada de sec x + tg x é sec x · tg x + sec² x, que é sec x multiplicado por sec x + tg x.',''],
+['mea.cxadicao','calB.isen2','cos 2x = cos² x − sen² x é a fórmula da adição do cosseno com dois ângulos iguais.',''],
+['calA.isen','calB.isen2','Depois da identidade do ângulo-metade, sobra integrar cos 2x.',''],
+['calA.itg','calB.ipot','As duas integrais são feitas por substituição: a derivada de sen ou de cos aparece como fator da função integrada.','']
 );
 
 let MP={q:'',res:null,rl:null,lista:[],sel:null,hov:null,hk:'',fil:'todas',nos:[],cab:[],sep:[],w:0,h:0,ok:false};
